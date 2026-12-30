@@ -707,30 +707,94 @@ PanelWindow {
                         }
                     }
 
-                    // Agents / Lab Summary Card
+                    // Localhost Services Card (live uptime + service name + port with word wrap)
                     Rectangle {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 68
+                        Layout.fillHeight: true
+                        Layout.minimumHeight: 96
                         radius: 8
                         color: Theme.bgCanvas
                         border.color: Theme.borderDim
                         border.width: 1
-                        Column {
+
+                        ColumnLayout {
                             anchors.fill: parent
-                            anchors.margins: 12
-                            spacing: 4
-                            Text {
-                                text: "LAB & AGENTS"
-                                color: Theme.accentBrass
-                                font.family: Theme.fontDisplay
-                                font.pixelSize: 10
-                                font.letterSpacing: 1.5
+                            anchors.margins: 10
+                            spacing: 6
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Text {
+                                    text: "LOCALHOST SERVICES"
+                                    color: Theme.accentBrass
+                                    font.family: Theme.fontDisplay
+                                    font.pixelSize: 10
+                                    font.letterSpacing: 1.4
+                                }
+                                Item { Layout.fillWidth: true }
+                                Text {
+                                    text: "● up " + dash.telemetry.uptime
+                                    color: Theme.statusOk
+                                    font.family: Theme.fontMono
+                                    font.pixelSize: 9
+                                }
                             }
-                            Text {
-                                text: "● uptime: " + dash.telemetry.uptime + "  •  " + dash.telemetry.dockerTotal + " containers"
-                                color: Theme.statusOk
-                                font.family: Theme.fontMono
-                                font.pixelSize: 10
+
+                            Flickable {
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                                clip: true
+                                contentWidth: width
+                                contentHeight: svcCol.implicitHeight
+                                boundsBehavior: Flickable.StopAtBounds
+
+                                Column {
+                                    id: svcCol
+                                    width: parent.width
+                                    spacing: 6
+
+                                    Repeater {
+                                        model: dash.telemetry.localServices
+
+                                        delegate: Rectangle {
+                                            width: svcCol.width
+                                            implicitHeight: svcText.implicitHeight + 10
+                                            radius: 4
+                                            color: Theme.bgSurface
+                                            border.color: Theme.borderDim
+                                            border.width: 1
+
+                                            Text {
+                                                id: svcText
+                                                anchors {
+                                                    left: parent.left
+                                                    right: parent.right
+                                                    verticalCenter: parent.verticalCenter
+                                                    leftMargin: 8
+                                                    rightMargin: 8
+                                                }
+                                                wrapMode: Text.Wrap
+                                                textFormat: Text.StyledText
+                                                font.family: Theme.fontMono
+                                                font.pixelSize: 10
+                                                lineHeight: 1.25
+                                                color: Theme.fgPrimary
+                                                text: "<font color='" + Theme.statusOk + "'>uptime : " + modelData.uptime + "</font>"
+                                                    + " - " + modelData.name
+                                                    + " - <font color='" + Theme.accentCyan + "'>" + modelData.port + "</font>"
+                                            }
+                                        }
+                                    }
+
+                                    Text {
+                                        visible: !dash.telemetry.localServices || dash.telemetry.localServices.length === 0
+                                        width: svcCol.width
+                                        text: "No active localhost services"
+                                        color: Theme.fgMuted
+                                        font.family: Theme.fontMono
+                                        font.pixelSize: 10
+                                    }
+                                }
                             }
                         }
                     }
@@ -823,8 +887,6 @@ PanelWindow {
                             }
                         }
                     }
-
-                    Item { Layout.fillHeight: true }
                 }
 
                 // Engraved CORE SYSTEM label inside marble pedestal plaque

@@ -36,6 +36,8 @@ Item {
     property int tunnelCode: 0
     property string tunnelState: "warn"
 
+    property var localServices: []
+
     // ── GPU / VRAM Guard (3s interval) ──────────────────────────────────────
     Process {
         id: gpuProc
@@ -117,6 +119,21 @@ Item {
         }
     }
 
+    // ── Localhost Listening Services (10s interval) ─────────────────────────
+    Process {
+        id: localServicesProc
+        command: [root.scriptsDir + "/localhost_services.sh"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const d = JSON.parse(this.text.trim())
+                    root.localServices = Array.isArray(d.services) ? d.services : []
+                } catch (e) {}
+            }
+        }
+    }
+
     Timer {
         interval: 3000
         running: true
@@ -138,6 +155,8 @@ Item {
             dockerProc.running = true
             tunnelProc.running = false
             tunnelProc.running = true
+            localServicesProc.running = false
+            localServicesProc.running = true
         }
     }
 }
