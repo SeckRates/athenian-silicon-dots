@@ -36,6 +36,7 @@ QtObject {
     readonly property string philosopherPng: assetsDir + "philosopher_seated.png"
     readonly property string medallionPng: assetsDir + (isLight ? "sr_medallion_light.png" : "sr_medallion.png")
     readonly property string srLogoMedallionPng: assetsDir + (isLight ? "sr_logo_dark.png" : "sr_medallion.png")
+    readonly property string nowPlayingPng: assetsDir + "now_playing_icon.png"
     readonly property string socratesPng: assetsDir + "socrates_arch.png"
     readonly property string marbleGrainPng: assetsDir + (isLight ? "marble_grain_light.jpg" : "marble_grain.png")
     readonly property string wallpaperPng: assetsDir + (isLight ? "colonnade_wallpaper_light.jpg" : "colonnade_wallpaper.png")

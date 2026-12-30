@@ -816,7 +816,7 @@ PanelWindow {
                             spacing: 10
 
                             Image {
-                                source: Theme.medallionPng
+                                source: Theme.nowPlayingPng
                                 Layout.preferredWidth: 40
                                 Layout.preferredHeight: 40
                                 fillMode: Image.PreserveAspectFit
