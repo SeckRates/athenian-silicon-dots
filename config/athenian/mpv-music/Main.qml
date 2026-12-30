@@ -315,11 +315,10 @@ Window {
                             anchors.centerIn: parent
                             spacing: 5
                             Text {
-                                text: "↺"
+                                text: "󰑐"
                                 color: theme.accentCyan
-                                font.family: theme.fontMono
-                                font.pixelSize: 12
-                                font.bold: true
+                                font.family: theme.fontIcons
+                                font.pixelSize: 13
                             }
                             Text {
                                 text: "HYPE"
@@ -342,20 +341,29 @@ Window {
                     // Live Dark / Light toggle pill
                     Rectangle {
                         Layout.preferredHeight: 32
-                        Layout.preferredWidth: modeLbl.implicitWidth + 22
+                        Layout.preferredWidth: modeRow.implicitWidth + 22
                         radius: 5
                         color: modeMa.containsMouse ? theme.bgElevated : theme.bgInput
                         border.color: modeMa.containsMouse ? theme.accentCyan : theme.accentBrassDim
                         border.width: 1
 
-                        Text {
-                            id: modeLbl
+                        Row {
+                            id: modeRow
                             anchors.centerIn: parent
-                            text: theme.isLight ? "☀ LIGHT" : "☾ DARK"
-                            color: theme.accentBrass
-                            font.family: theme.fontMono
-                            font.pixelSize: 11
-                            font.bold: true
+                            spacing: 5
+                            Text {
+                                text: theme.isLight ? "󰖙" : "󰖔"
+                                color: theme.accentBrass
+                                font.family: theme.fontIcons
+                                font.pixelSize: 13
+                            }
+                            Text {
+                                text: theme.isLight ? "LIGHT" : "DARK"
+                                color: theme.accentBrass
+                                font.family: theme.fontMono
+                                font.pixelSize: 11
+                                font.bold: true
+                            }
                         }
                         MouseArea {
                             id: modeMa
@@ -791,11 +799,10 @@ Window {
                                 border.width: 1
                                 Text {
                                     anchors.centerIn: parent
-                                    text: "⟳"
+                                    text: "󰑐"
                                     color: theme.accentBrass
-                                    font.family: theme.fontMono
+                                    font.family: theme.fontIcons
                                     font.pixelSize: 14
-                                    font.bold: true
                                 }
                                 MouseArea {
                                     id: refMa

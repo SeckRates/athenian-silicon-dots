@@ -60,7 +60,8 @@ TITLE_NOISE_RE = re.compile(
     r")\s*[\)\]]\s*",
     re.IGNORECASE,
 )
-LRC_LINE_RE = re.compile(r"\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)")
+LRC_TAG_RE = re.compile(r"\[(\d+):(\d+(?:\.\d+)?)\]")
+INLINE_TIME_RE = re.compile(r"<\d+:\d+(?:\.\d+)?>")
 META_TAG_RE = re.compile(r"^\[[a-zA-Z]{2,}:.*\]$")
 SPLIT_ARTIST_RE = re.compile(r"\s*(?:,|&|\bfeat\.?|\bft\.?|\bx\b|\bwith\b)\s*", re.IGNORECASE)
 
@@ -153,10 +154,12 @@ def parse_lrc(lrc_text: str) -> list[dict[str, Any]]:
         line = raw_line.strip()
         if not line or META_TAG_RE.match(line):
             continue
-        matches = list(LRC_LINE_RE.finditer(line))
+        matches = list(LRC_TAG_RE.finditer(line))
         if not matches:
             continue
         lyric_text = line[matches[-1].end():].strip()
+        lyric_text = INLINE_TIME_RE.sub("", lyric_text)
+        lyric_text = re.sub(r"\s{2,}", " ", lyric_text).strip()
         if not lyric_text:
             lyric_text = "♪"
         for m in matches:
@@ -1079,10 +1082,15 @@ class AthenianMusicBackend(QObject):
         self._set_status("")
         self.playlistMetaChanged.emit()
 
-        # Auto-start track 0 on initial load or after loading a new playlist/search
+        # Auto-start last saved track on initial startup, or track 0 on subsequent loads
         if tracks:
-            self._has_auto_started = True
-            self.playIndex(0)
+            if not self._has_auto_started:
+                self._has_auto_started = True
+                saved_idx = int(self._state.get("last_index", 0) or 0)
+                start_idx = saved_idx if 0 <= saved_idx < len(tracks) else 0
+            else:
+                start_idx = 0
+            self.playIndex(start_idx)
 
     # ── Lyrics Engine ────────────────────────────────────────────────────────
     def _fetch_lyrics_for_current(self, force_refresh: bool = False) -> None:
@@ -1112,13 +1120,14 @@ class AthenianMusicBackend(QObject):
         if not force_refresh and cache_path.exists():
             try:
                 cached = json.loads(cache_path.read_text(encoding="utf-8"))
-                self._lyricsLoaded.emit(
-                    vid,
-                    cached.get("lines") or [],
-                    cached.get("status") or "NO LYRICS",
-                    bool(cached.get("synced", False)),
-                )
-                return
+                if cached.get("v") == 2:
+                    self._lyricsLoaded.emit(
+                        vid,
+                        cached.get("lines") or [],
+                        cached.get("status") or "NO LYRICS",
+                        bool(cached.get("synced", False)),
+                    )
+                    return
             except Exception:
                 pass
 
@@ -1168,7 +1177,7 @@ class AthenianMusicBackend(QObject):
 
         try:
             cache_path.write_text(
-                json.dumps({"lines": lines, "status": status, "synced": synced}, ensure_ascii=False),
+                json.dumps({"v": 2, "lines": lines, "status": status, "synced": synced}, ensure_ascii=False),
                 encoding="utf-8",
             )
         except Exception:
@@ -1245,6 +1254,8 @@ class AthenianMusicBackend(QObject):
         self._load_id += 1
         self._pending_load = True
         self._current_index = index
+        self._state["last_index"] = index
+        self._save_state()
         if index in self._play_order:
             self._order_pos = self._play_order.index(index)
         else:
