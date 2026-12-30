@@ -6,6 +6,7 @@ import ".."
 PanelWindow {
     id: dock
     property bool dockVisible: true
+    property bool elevateOverDashboard: false
     signal toggleDashboard()
     signal toggleLauncher()
 
@@ -18,7 +19,7 @@ PanelWindow {
 
     implicitWidth: Theme.dockWidth + 56
     color: "transparent"
-    WlrLayershell.layer: WlrLayer.Top
+    WlrLayershell.layer: dock.elevateOverDashboard ? WlrLayer.Overlay : WlrLayer.Top
     WlrLayershell.namespace: "quickshell"
     exclusiveZone: dockVisible ? Theme.dockWidth : 0
     mask: Region {

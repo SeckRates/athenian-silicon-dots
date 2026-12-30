@@ -41,6 +41,7 @@ ShellRoot {
     Dock {
         id: dock
         dockVisible: true
+        elevateOverDashboard: dashboard.shown
         onToggleDashboard: {
             launcher.shown = false
             dashboard.shown = !dashboard.shown
