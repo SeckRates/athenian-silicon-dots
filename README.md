@@ -35,6 +35,7 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 | ↳ `ScenePreview.qml` | | `500ms` hover `192×108` live scene thumbnail previews on TopBar tabs. |
 | ↳ `ScreenshotOverlay.qml` | | Multi-monitor interactive region selector (`Super + Shift + D`) that remembers the last box, waits for `Enter`, and preserves active overlays. |
 | ↳ `ThemeTransition.qml` | | Multi-monitor frozen-frame right-to-left morning/dusk horizon wipe triggered on Dark ↔ Light toggles. |
+| ↳ `NotificationCenter.qml` | | Native Dark & Light marble notification toasts (`Quickshell.Services.Notifications`) with Greek-key meander frames, cloud+scroll emblems, and urgency accents. |
 | **Athenian MPV Music** | `config/athenian/mpv-music/` | Standalone Qt6/QML (`PySide6`) player driving headless `mpv` + `yt-dlp`, with album art + ambient glow, animated visualizer, `lrclib.net` + YouTube captions time-synced scrolling lyrics, interactive "Up Next" queue, MPRIS2 D-Bus integration, and live Dark/Light theme sync. |
 | **SDDM Theme** | `config/athenian/sddm-theme-athenian/` | Custom Qt6 greeter (Dark & Light) with built-in QWERTY On-Screen Keyboard and Hyprland session default (`install_sddm_theme.sh`). |
 | **GTK4 / Nautilus** | `config/gtk-4.0/` | Mode-matched Dark basalt / Light alabaster PCB CSS themes for GNOME Files (`nautilus`). |
@@ -51,6 +52,7 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 | `Super + D` / `Super + Alt + D` | Pediment Launcher / Rofi fallback |
 | `Super + B` | Toggle Pillar Dock & Vitrail Frame |
 | `Super + Shift + T` | Toggle Dark ↔ Light Mode live (Quickshell, wallpaper, Hyprlock, GTK4, Kitty, MPV Music) |
+| `Super + N` | Trigger 3 sample notifications (Normal message, Low info, Critical alert) |
 | `Super + Return` / `Super + E` | Kitty terminal / Nautilus (Files) |
 | `Super + 1..6` | Switch paired scenes on both monitors |
 | `Super + Shift + 1..6` | Move window to paired scene (auto-floats on `06: FFA`) |

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 146" preserveAspectRatio="none" fill="none">
+  <!-- Dark Mode Athenian Notification Frame (Aged Brass + Glowing Cyan) -->
+  <!-- Outer double hairline border -->
+  <rect x="3" y="3" width="394" height="140" rx="8" stroke="#C8A464" stroke-opacity="0.72" stroke-width="1.4"/>
+  <rect x="8" y="8" width="384" height="130" rx="5" stroke="#4FB3C4" stroke-opacity="0.48" stroke-width="1.0"/>
+
+  <!-- Top-Left Greek-Key Meander + Cyan Accent -->
+  <path d="M8 38 V14 L14 8 H42" stroke="#4FB3C4" stroke-opacity="0.92" stroke-width="1.4"/>
+  <path d="M12 30 V16 H20 V22 H16 V19 M12 16 H26 V12 H12" stroke="#C8A464" stroke-width="1.25" stroke-linecap="square"/>
+  <circle cx="42" cy="8" r="1.8" fill="#4FB3C4"/>
+  <circle cx="8" cy="38" r="1.8" fill="#4FB3C4"/>
+
+  <!-- Top-Right Greek-Key Meander + Cyan Accent -->
+  <g transform="translate(400,0) scale(-1,1)">
+    <path d="M8 38 V14 L14 8 H42" stroke="#4FB3C4" stroke-opacity="0.92" stroke-width="1.4"/>
+    <path d="M12 30 V16 H20 V22 H16 V19 M12 16 H26 V12 H12" stroke="#C8A464" stroke-width="1.25" stroke-linecap="square"/>
+    <circle cx="42" cy="8" r="1.8" fill="#4FB3C4"/>
+    <circle cx="8" cy="38" r="1.8" fill="#4FB3C4"/>
+  </g>
+
+  <!-- Bottom-Left Greek-Key Meander + Cyan Accent -->
+  <g transform="translate(0,146) scale(1,-1)">
+    <path d="M8 38 V14 L14 8 H42" stroke="#4FB3C4" stroke-opacity="0.92" stroke-width="1.4"/>
+    <path d="M12 30 V16 H20 V22 H16 V19 M12 16 H26 V12 H12" stroke="#C8A464" stroke-width="1.25" stroke-linecap="square"/>
+    <circle cx="42" cy="8" r="1.8" fill="#4FB3C4"/>
+    <circle cx="8" cy="38" r="1.8" fill="#4FB3C4"/>
+  </g>
+
+  <!-- Bottom-Right Greek-Key Meander + Cyan Accent -->
+  <g transform="translate(400,146) scale(-1,-1)">
+    <path d="M8 38 V14 L14 8 H42" stroke="#4FB3C4" stroke-opacity="0.92" stroke-width="1.4"/>
+    <path d="M12 30 V16 H20 V22 H16 V19 M12 16 H26 V12 H12" stroke="#C8A464" stroke-width="1.25" stroke-linecap="square"/>
+    <circle cx="42" cy="8" r="1.8" fill="#4FB3C4"/>
+    <circle cx="8" cy="38" r="1.8" fill="#4FB3C4"/>
+  </g>
+</svg>

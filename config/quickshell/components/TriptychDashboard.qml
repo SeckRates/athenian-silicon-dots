@@ -283,11 +283,11 @@ PanelWindow {
                                     readonly property bool hasPng: Boolean(modelData.iconFile)
                                     Layout.preferredWidth: 36
                                     Layout.preferredHeight: 36
-                                    scale: appRow.isActive ? 1.18 : 1.0
+                                    scale: appRow.isActive ? 1.16 : 1.0
                                     z: appRow.isActive ? 2 : 1
 
                                     Behavior on scale {
-                                        NumberAnimation { duration: 150; easing.type: Easing.OutBack }
+                                        NumberAnimation { duration: 260; easing.type: Easing.OutQuint }
                                     }
 
                                     CircuitPulseRing {

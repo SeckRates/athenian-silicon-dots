@@ -58,13 +58,16 @@ PanelWindow {
         opacity: dock.popActive ? 1.0 : 0.0
 
         Behavior on x {
-            NumberAnimation { duration: 180; easing.type: Easing.OutBack }
+            NumberAnimation { duration: 280; easing.type: Easing.OutQuint }
+        }
+        Behavior on y {
+            NumberAnimation { duration: 220; easing.type: Easing.OutQuint }
         }
         Behavior on scale {
-            NumberAnimation { duration: 180; easing.type: Easing.OutBack }
+            NumberAnimation { duration: 280; easing.type: Easing.OutQuint }
         }
         Behavior on opacity {
-            NumberAnimation { duration: 140; easing.type: Easing.OutCubic }
+            NumberAnimation { duration: 220; easing.type: Easing.OutQuint }
         }
     }
 
@@ -169,12 +172,12 @@ PanelWindow {
                             transform: Translate {
                                 x: btnArea.containsMouse ? 24 : 0
                                 Behavior on x {
-                                    NumberAnimation { duration: 180; easing.type: Easing.OutBack }
+                                    NumberAnimation { duration: 280; easing.type: Easing.OutQuint }
                                 }
                             }
 
                             Behavior on scale {
-                                NumberAnimation { duration: 180; easing.type: Easing.OutBack }
+                                NumberAnimation { duration: 280; easing.type: Easing.OutQuint }
                             }
 
                             CircuitPulseRing {
@@ -201,9 +204,12 @@ PanelWindow {
                                 anchors.fill: parent
                                 anchors.margins: 7
                                 radius: 24
-                                color: btnArea.containsMouse ? Theme.bgElevated : "transparent"
-                                border.color: btnArea.containsMouse ? Theme.accentCyan : "transparent"
+                                color: "transparent"
+                                border.color: btnArea.containsMouse ? Theme.accentCyanDim : "transparent"
                                 border.width: 1
+                                Behavior on border.color {
+                                    ColorAnimation { duration: 220 }
+                                }
                             }
 
                             Image {
@@ -278,12 +284,12 @@ PanelWindow {
                         transform: Translate {
                             x: srArea.containsMouse ? 24 : 0
                             Behavior on x {
-                                NumberAnimation { duration: 180; easing.type: Easing.OutBack }
+                                NumberAnimation { duration: 280; easing.type: Easing.OutQuint }
                             }
                         }
 
                         Behavior on scale {
-                            NumberAnimation { duration: 180; easing.type: Easing.OutBack }
+                            NumberAnimation { duration: 280; easing.type: Easing.OutQuint }
                         }
 
                         CircuitPulseRing {

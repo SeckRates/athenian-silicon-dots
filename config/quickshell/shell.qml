@@ -134,6 +134,11 @@ ShellRoot {
         id: themeTransition
     }
 
+    NotificationCenter {
+        id: notifications
+        screen: topBar.screen
+    }
+
     IpcHandler {
         target: "athenian"
 

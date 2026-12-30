@@ -10,9 +10,11 @@ LOG_FILE="/tmp/athenian-quickshell.log"
 # If Quickshell is missing or exits non-zero, falls through automatically to Waybar.
 if command -v quickshell >/dev/null 2>&1; then
     pkill -x waybar 2>/dev/null || true
+    pkill -x swaync 2>/dev/null || true
     quickshell >"$LOG_FILE" 2>&1 && exit 0
 elif command -v qs >/dev/null 2>&1; then
     pkill -x waybar 2>/dev/null || true
+    pkill -x swaync 2>/dev/null || true
     qs >"$LOG_FILE" 2>&1 && exit 0
 fi
 
