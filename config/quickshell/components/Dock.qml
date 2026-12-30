@@ -150,7 +150,7 @@ PanelWindow {
                         { icon: "", tip: "Terminal (kitty)", action: "terminal", img: Theme.iconsDir + "kitty.png" },
                         { icon: "󰆼", tip: "System & Docker", action: "btop", img: Theme.iconsDir + "docker.png" },
                         { icon: "󰍉", tip: "App Launcher", action: "launcher", img: Theme.iconsDir + "search.png" },
-                        { icon: "󰉋", tip: "Files", action: "files", img: Theme.iconsDir + "yazi.png" },
+                        { icon: "󰉋", tip: "Nautilus", action: "files", img: Theme.iconsDir + "nautilus.png" },
                         { icon: "", tip: "Spotify", action: "spotify", img: Theme.iconsDir + "spotify.png" },
                         { icon: "󰝚", tip: "YouTube Music", action: "ytmusic", img: Theme.iconsDir + "ytmusic.png" }
                     ]

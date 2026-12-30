@@ -51,7 +51,7 @@ PanelWindow {
         { name: "Kitty", sub: "TERMINAL EMULATOR", cmd: ["kitty"], iconFile: "kitty.png" },
         { name: "OBS Studio", sub: "STREAMING", cmd: ["obs"], iconFile: "obs.png" },
         { name: "VS Code", sub: "CODE EDITOR", cmd: ["code"], iconFile: "vscode.png" },
-        { name: "Files", sub: "FILE MANAGER", cmd: ["nautilus"], iconFile: "yazi.png" },
+        { name: "Nautilus", sub: "FILE MANAGER", cmd: ["nautilus"], iconFile: "nautilus.png" },
         { name: "Vesktop", sub: "COMMUNICATION (DISCORD)", cmd: ["vesktop"], iconFile: "vesktop.png" },
         { name: "Docker Mgr", sub: "CONTAINERS", cmd: ["kitty", "sh", "-c", "docker ps -a; exec zsh"], iconFile: "docker.png" },
         { name: "Hubstaff", sub: "TIME TRACKER", cmd: ["sh", "-c", "cd \"$HOME/.local/bin/hubstaff\" && ./HubstaffClient.bin.x86_64"], iconFile: "hubstaff.png" },

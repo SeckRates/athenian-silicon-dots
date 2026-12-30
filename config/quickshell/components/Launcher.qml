@@ -31,7 +31,7 @@ PanelWindow {
         { name: "Kitty", sub: "TERMINAL EMULATOR", exec: "kitty", ws: "Active", gpu: "OpenGL / Wayland", icon: "", iconFile: "kitty.png" },
         { name: "OBS Studio", sub: "STREAMING", exec: "obs", ws: "04: GFX", gpu: "NVENC Ready", icon: "󰕧", iconFile: "obs.png" },
         { name: "VS Code", sub: "CODE EDITOR", exec: "code", ws: "01: DEV (240Hz)", gpu: "Wayland Ready", icon: "󰨞", iconFile: "vscode.png" },
-        { name: "Files", sub: "FILE MANAGER", exec: "nautilus", ws: "Active", gpu: "GTK4 / Wayland", icon: "󰉋", iconFile: "yazi.png" },
+        { name: "Nautilus", sub: "FILE MANAGER", exec: "nautilus", ws: "Active", gpu: "GTK4 / Wayland", icon: "󰉋", iconFile: "nautilus.png" },
         { name: "Vesktop", sub: "COMMUNICATION (DISCORD)", exec: "vesktop", ws: "06: COMM (LG 32\")", gpu: "Wayland Ready", icon: "󰙯", iconFile: "vesktop.png" },
         { name: "Docker Mgr", sub: "CONTAINERS", exec: "kitty sh -c 'docker ps -a; exec zsh'", ws: "03: LAB", gpu: "Docker Engine", icon: "", iconFile: "docker.png" },
         { name: "Hubstaff", sub: "TIME TRACKER", exec: "cd \"$HOME/.local/bin/hubstaff\" && ./HubstaffClient.bin.x86_64", ws: "06: COMM (LG 32\")", gpu: "Desktop Client", icon: "󱑆", iconFile: "hubstaff.png" },
@@ -42,8 +42,7 @@ PanelWindow {
         { name: "Aseprite", sub: "PIXEL ART • PIN 04:GFX", exec: "aseprite", ws: "04: GFX", gpu: "RTX 3070 Ready", icon: "󰏘", iconFile: "" },
         { name: "Blender", sub: "3D MODELING • PIN 04:GFX", exec: "blender", ws: "04: GFX", gpu: "CUDA / OptiX", icon: "󰂫", iconFile: "" },
         { name: "btop++", sub: "SYSTEM MONITOR", exec: "kitty btop", ws: "03: LAB", gpu: "CUDA Probe", icon: "󰍛", iconFile: "" },
-        { name: "Albion Online", sub: "GAMING • DIRECT SCANOUT", exec: "albion-online", ws: "05: PLAY (Tearing)", gpu: "RTX 3070 240Hz", icon: "󰊗", iconFile: "" },
-        { name: "Yazi (Terminal)", sub: "CLI FILE MANAGER", exec: "kitty --title \"kitty: yazi\" yazi", ws: "Active", gpu: "Kitty Graphics", icon: "󰉋", iconFile: "" }
+        { name: "Albion Online", sub: "GAMING • DIRECT SCANOUT", exec: "albion-online", ws: "05: PLAY (Tearing)", gpu: "RTX 3070 240Hz", icon: "󰊗", iconFile: "" }
     ]
 
     function results() {
