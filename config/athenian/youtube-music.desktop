@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=YouTube Music
-Comment=YouTube Music Standalone Web App
-Exec=google-chrome-stable --app=https://music.youtube.com/playlist?list=PLfUxJtuBlb0o
+Comment=Athenian Silicon MPV Music Player (Thumbnails, Synced Lyrics & Queue)
+Exec=/home/SeckRates/.local/bin/athenian-music %U
 Icon=/home/SeckRates/.config/athenian/assets/ytmusic_active.png
 Terminal=false
 Categories=AudioVideo;Audio;Player;
-StartupWMClass=chrome-music.youtube.com__-Default
+StartupWMClass=youtube-music

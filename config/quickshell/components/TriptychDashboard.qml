@@ -57,7 +57,7 @@ PanelWindow {
         { name: "Hubstaff", sub: "TIME TRACKER", cmd: ["sh", "-c", "cd \"$HOME/.local/bin/hubstaff\" && ./HubstaffClient.bin.x86_64"], iconFile: "hubstaff.png" },
         { name: "Slack", sub: "TEAM COMMUNICATION", cmd: ["flatpak", "run", "com.slack.Slack"], iconFile: "slack.png" },
         { name: "Spotify", sub: "MUSIC STREAMING", cmd: ["flatpak", "run", "com.spotify.Client"], icon: "", iconFile: "spotify.png" },
-        { name: "YouTube Music", sub: "MUSIC STREAMING", cmd: ["google-chrome-stable", "--app=https://music.youtube.com/playlist?list=PLfUxJtuBlb0o"], icon: "󰝚", iconFile: "ytmusic.png" }
+        { name: "YouTube Music", sub: "ATHENIAN MPV PLAYER", cmd: [Quickshell.env("HOME") + "/.local/bin/athenian-music"], icon: "󰝚", iconFile: "ytmusic.png" }
     ]
 
     function filteredApps() {

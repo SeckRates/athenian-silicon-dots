@@ -173,8 +173,8 @@ hl.window_rule({
 
 hl.window_rule({
     name = "ytmusic-athenian",
-    match = { class = "^(chrome-music\\.youtube\\.com.*)$" },
-    opacity = "0.96 override 0.92 override",
+    match = { class = "^(youtube-music|athenian-music|chrome-music\\.youtube\\.com.*)$" },
+    opacity = "0.97 override 0.94 override",
 })
 
 hl.window_rule({

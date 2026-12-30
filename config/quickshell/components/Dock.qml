@@ -152,7 +152,7 @@ PanelWindow {
                         { icon: "󰍉", tip: "App Launcher", action: "launcher", img: Theme.iconsDir + "search.png" },
                         { icon: "󰉋", tip: "Nautilus", action: "files", img: Theme.iconsDir + "nautilus.png" },
                         { icon: "", tip: "Spotify", action: "spotify", img: Theme.iconsDir + "spotify.png" },
-                        { icon: "󰝚", tip: "YouTube Music", action: "ytmusic", img: Theme.iconsDir + "ytmusic.png" }
+                        { icon: "󰝚", tip: "YouTube Music (MPV)", action: "ytmusic", img: Theme.iconsDir + "ytmusic.png" }
                     ]
                     delegate: Item {
                         id: slotItem
@@ -246,7 +246,7 @@ PanelWindow {
                                 else if (modelData.action === "btop") Quickshell.execDetached(["kitty", "btop"])
                                 else if (modelData.action === "files") Quickshell.execDetached(["nautilus"])
                                 else if (modelData.action === "spotify") Quickshell.execDetached(["flatpak", "run", "com.spotify.Client"])
-                                else if (modelData.action === "ytmusic") Quickshell.execDetached(["google-chrome-stable", "--app=https://music.youtube.com/playlist?list=PLfUxJtuBlb0o"])
+                                else if (modelData.action === "ytmusic") Quickshell.execDetached([Quickshell.env("HOME") + "/.local/bin/athenian-music"])
                             }
                         }
                     }

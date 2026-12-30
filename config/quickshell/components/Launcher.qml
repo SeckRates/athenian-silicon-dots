@@ -37,7 +37,7 @@ PanelWindow {
         { name: "Hubstaff", sub: "TIME TRACKER", exec: "cd \"$HOME/.local/bin/hubstaff\" && ./HubstaffClient.bin.x86_64", ws: "06: COMM (LG 32\")", gpu: "Desktop Client", icon: "󱑆", iconFile: "hubstaff.png" },
         { name: "Slack", sub: "TEAM COMMUNICATION", exec: "flatpak run com.slack.Slack", ws: "06: COMM (LG 32\")", gpu: "Flatpak / Wayland", icon: "󰒱", iconFile: "slack.png" },
         { name: "Spotify", sub: "MUSIC STREAMING", exec: "flatpak run com.spotify.Client", ws: "06: COMM (LG 32\")", gpu: "Flatpak / MPRIS", icon: "", iconFile: "spotify.png" },
-        { name: "YouTube Music", sub: "MUSIC STREAMING", exec: "google-chrome-stable --app=https://music.youtube.com/playlist?list=PLfUxJtuBlb0o", ws: "06: COMM (LG 32\")", gpu: "Chrome App / MPRIS", icon: "󰝚", iconFile: "ytmusic.png" },
+        { name: "YouTube Music", sub: "ATHENIAN MPV PLAYER", exec: "\"$HOME/.local/bin/athenian-music\"", ws: "Active", gpu: "MPV + YT-DLP • MPRIS", icon: "󰝚", iconFile: "ytmusic.png" },
         { name: "Antigravity IDE", sub: "DEVELOPMENT • PIN 01:DEV", exec: "antigravity", ws: "01: DEV (240Hz)", gpu: "RTX 3070 Ready", icon: "󰅩", iconFile: "" },
         { name: "Aseprite", sub: "PIXEL ART • PIN 04:GFX", exec: "aseprite", ws: "04: GFX", gpu: "RTX 3070 Ready", icon: "󰏘", iconFile: "" },
         { name: "Blender", sub: "3D MODELING • PIN 04:GFX", exec: "blender", ws: "04: GFX", gpu: "CUDA / OptiX", icon: "󰂫", iconFile: "" },
