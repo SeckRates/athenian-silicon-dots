@@ -43,6 +43,7 @@ PanelWindow {
         const entry = {
             uid: uid,
             notif: notif,
+            desktopEntry: notif.desktopEntry || "",
             appName: notif.appName || "SYSTEM",
             summary: notif.summary || "",
             body: notif.body || "",
@@ -50,13 +51,15 @@ PanelWindow {
             timeoutMs: timeoutMs,
             actions: notif.actions || [],
             dismissFn: null,
-            expireFn: null
+            expireFn: null,
+            openFn: null
         }
         entry.dismissFn = function() { notifWin.dismissToast(entry) }
         entry.expireFn = function() {
             notifWin.removeToastByUid(uid)
             try { if (notif) notif.expire() } catch (e) {}
         }
+        entry.openFn = function(actionObj) { notifWin.openToast(entry, actionObj) }
 
         // Remove if same notification ID already exists
         let next = notifWin.activeToasts.filter(t => t.notif !== notif)
@@ -84,6 +87,27 @@ PanelWindow {
     function dismissToast(entry) {
         removeToastByUid(entry.uid)
         try { if (entry.notif) entry.notif.dismiss() } catch (e) {}
+    }
+
+    function openToast(entry, actionObj) {
+        if (!entry) return
+        if (actionObj) {
+            try { actionObj.invoke() } catch (e) {}
+        } else if (entry.actions && entry.actions.length > 0) {
+            for (let i = 0; i < entry.actions.length; i++) {
+                if (entry.actions[i] && entry.actions[i].identifier === "default") {
+                    try { entry.actions[i].invoke() } catch (e) {}
+                    break
+                }
+            }
+        }
+        Quickshell.execDetached([
+            Quickshell.env("HOME") + "/.config/hypr/scripts/focus_notification_app.sh",
+            entry.desktopEntry || "",
+            entry.appName || "",
+            entry.summary || ""
+        ])
+        dismissToast(entry)
     }
 
     NotificationServer {
@@ -219,13 +243,19 @@ PanelWindow {
                         opacity: cardWrapper.isCritical ? 0.90 : 0.72
                     }
 
-                    // Right-click anywhere on card to dismiss
+                    // Left-click to open & focus originating app; right-click to dismiss
                     MouseArea {
                         anchors.fill: parent
-                        acceptedButtons: Qt.RightButton
-                        onClicked: {
-                            const fn = cardWrapper.modelData.dismissFn
-                            if (fn) fn()
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: function(mouse) {
+                            if (mouse.button === Qt.RightButton) {
+                                const fn = cardWrapper.modelData.dismissFn
+                                if (fn) fn()
+                            } else {
+                                const fn = cardWrapper.modelData.openFn
+                                if (fn) fn(null)
+                            }
                         }
                     }
 
@@ -352,9 +382,8 @@ PanelWindow {
                                                 hoverEnabled: true
                                                 cursorShape: Qt.PointingHandCursor
                                                 onClicked: {
-                                                    const fn = cardWrapper.modelData.dismissFn
-                                                    try { modelData.invoke() } catch (e) {}
-                                                    if (fn) fn()
+                                                    const fn = cardWrapper.modelData.openFn
+                                                    if (fn) fn(modelData)
                                                 }
                                             }
                                         }
