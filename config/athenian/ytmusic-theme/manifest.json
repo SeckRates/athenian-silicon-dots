@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Athenian Silicon — YouTube Music",
+  "version": "1.0.0",
+  "description": "Obsidian, Silicon Cyan, and Aged Brass theme matching the Athenian Silicon Hyprland desktop rice.",
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "css": ["athenian.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

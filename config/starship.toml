@@ -1,0 +1,45 @@
+# Athenian Silicon — Two-Line Starship Prompt
+add_newline = false
+format = """
+$directory$git_branch$git_status$python$nodejs$rust$golang
+$character"""
+
+[directory]
+style = "bold #E8E6E1"
+truncation_length = 4
+truncate_to_repo = true
+format = "[$path]($style) "
+
+[git_branch]
+symbol = " "
+style = "#C8A464"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "#C8A464"
+format = "([$all_status$ahead_behind]($style) )"
+
+[python]
+symbol = " "
+style = "#4FB3C4"
+format = "[${symbol}${virtualenv}]($style) "
+
+[nodejs]
+symbol = " "
+style = "#4FB3C4"
+format = "[${symbol}${version}]($style) "
+
+[rust]
+symbol = " "
+style = "#4FB3C4"
+format = "[${symbol}${version}]($style) "
+
+[golang]
+symbol = " "
+style = "#4FB3C4"
+format = "[${symbol}${version}]($style) "
+
+[character]
+success_symbol = "[❯](bold #4FB3C4)"
+error_symbol = "[❯](bold #D16969)"
+vimcmd_symbol = "[❮](bold #C8A464)"

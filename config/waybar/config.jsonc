@@ -1,0 +1,72 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 38,
+  "spacing": 8,
+  "modules-left": ["custom/sr", "hyprland/workspaces"],
+  "modules-center": ["hyprland/window"],
+  "modules-right": [
+    "cpu",
+    "custom/vram",
+    "custom/docker",
+    "custom/tunnel",
+    "custom/hz",
+    "clock"
+  ],
+
+  "custom/sr": {
+    "format": "SeckRates",
+    "tooltip-format": "Athenian Silicon — Open Launcher",
+    "on-click": "~/.config/hypr/scripts/toggle_dashboard.sh"
+  },
+
+  "hyprland/workspaces": {
+    "format": "[ {name} ]",
+    "on-click": "activate",
+    "sort-by-number": true,
+    "persistent-workspaces": {
+      "DP-1": [1, 2, 3, 4, 5]
+    }
+  },
+
+  "hyprland/window": {
+    "format": "{}",
+    "max-length": 48,
+    "rewrite": {
+      "": "~/src/seckrates • hyprland"
+    }
+  },
+
+  "cpu": {
+    "interval": 3,
+    "format": "CPU {usage}%"
+  },
+
+  "custom/vram": {
+    "exec": "~/.config/scripts/telemetry/gpu_vram.sh --waybar",
+    "return-type": "json",
+    "interval": 3
+  },
+
+  "custom/docker": {
+    "exec": "~/.config/scripts/telemetry/docker_status.sh --waybar",
+    "return-type": "json",
+    "interval": 10
+  },
+
+  "custom/tunnel": {
+    "exec": "~/.config/scripts/telemetry/tunnel_probe.sh --waybar",
+    "return-type": "json",
+    "interval": 12
+  },
+
+  "custom/hz": {
+    "format": "240Hz",
+    "tooltip": false
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A, %d %B %Y}"
+  }
+}

@@ -1,0 +1,63 @@
+# Athenian Silicon — Yazi Theme (Obsidian + Aged Brass + Alabaster Active Row)
+
+[mgr]
+cwd = { fg = "#4FB3C4", bold = true }
+find_keyword = { fg = "#C8A464", bold = true, italic = true, underline = true }
+find_position = { fg = "#4FB3C4", bg = "reset", bold = true }
+marker_copied = { fg = "#7EC699", bg = "#7EC699" }
+marker_cut = { fg = "#D16969", bg = "#D16969" }
+marker_marked = { fg = "#4FB3C4", bg = "#4FB3C4" }
+marker_selected = { fg = "#C8A464", bg = "#C8A464" }
+count_copied = { fg = "#0D1014", bg = "#7EC699" }
+count_cut = { fg = "#0D1014", bg = "#D16969" }
+count_selected = { fg = "#0D1014", bg = "#C8A464" }
+border_symbol = "│"
+border_style = { fg = "#C8A464" }
+
+[indicator]
+parent  = { fg = "#0D1014", bg = "#C8A464", bold = true }
+current = { fg = "#0D1014", bg = "#E8E6E1", bold = true }
+preview = { underline = true }
+
+[mode]
+normal_main = { fg = "#0D1014", bg = "#C8A464", bold = true }
+normal_alt  = { fg = "#E8E6E1", bg = "#1C232E" }
+select_main = { fg = "#0D1014", bg = "#4FB3C4", bold = true }
+select_alt  = { fg = "#E8E6E1", bg = "#1C232E" }
+unset_main  = { fg = "#0D1014", bg = "#D16969", bold = true }
+unset_alt   = { fg = "#E8E6E1", bg = "#1C232E" }
+
+[status]
+overall = { fg = "#E8E6E1", bg = "#151A22" }
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+perm_sep = { fg = "#232A36" }
+perm_type = { fg = "#4FB3C4" }
+perm_read = { fg = "#C8A464" }
+perm_write = { fg = "#D16969" }
+perm_exec = { fg = "#7EC699" }
+progress_label = { fg = "#E8E6E1", bold = true }
+progress_normal = { fg = "#4FB3C4", bg = "#1C232E" }
+progress_error = { fg = "#D16969", bg = "#1C232E" }
+
+[input]
+border = { fg = "#4FB3C4" }
+title = { fg = "#C8A464", bold = true }
+value = { fg = "#E8E6E1" }
+selected = { reversed = true }
+
+[help]
+on = { fg = "#4FB3C4" }
+run = { fg = "#C8A464" }
+desc = { fg = "#7B8494" }
+hovered = { fg = "#0D1014", bg = "#E8E6E1", bold = true }
+footer = { fg = "#E8E6E1", bg = "#151A22" }
+
+[filetype]
+rules = [
+    { url = "*/", fg = "#4FB3C4", bold = true },
+    { mime = "image/*", fg = "#C8A464" },
+    { mime = "{audio,video}/*", fg = "#7EC699" },
+    { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*}", fg = "#D16969" },
+    { url = "*", fg = "#E8E6E1" },
+]

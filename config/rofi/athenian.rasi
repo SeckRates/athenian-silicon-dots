@@ -1,0 +1,126 @@
+/* ╔══════════════════════════════════════════════════════════════════════════╗
+ * ║  Athenian Silicon — Rofi-Wayland Theme (athenian.rasi)                   ║
+ * ║  Standalone / Fallback App Search matching Reference Layout 3            ║
+ * ╚══════════════════════════════════════════════════════════════════════════╝ */
+
+* {
+    bg-canvas:    #0D1014;
+    bg-surface:   #151A22F0;
+    bg-elevated:  #1C232E;
+    border-dim:   #232A36;
+    fg-primary:   #E8E6E1;
+    fg-muted:     #7B8494;
+    accent-cyan:  #4FB3C4;
+    accent-brass: #C8A464;
+    status-ok:    #7EC699;
+    status-err:   #D16969;
+
+    background-color: transparent;
+    text-color: @fg-primary;
+    font: "JetBrainsMono Nerd Font Propo 11";
+    margin: 0;
+    padding: 0;
+}
+
+window {
+    width: 680px;
+    background-color: @bg-surface;
+    border: 2px solid;
+    border-color: @accent-brass;
+    border-radius: 10px;
+    padding: 18px;
+}
+
+mainbox {
+    spacing: 12px;
+    children: [ textbox-header, inputbar, listview, textbox-footer ];
+}
+
+textbox-header {
+    expand: false;
+    content: "ATHENIAN ARCH  •  APPLICATIONS";
+    font: "Cinzel 13";
+    text-color: @accent-brass;
+    horizontal-align: 0.5;
+    padding: 4px 0px 8px 0px;
+    border: 0px 0px 1px 0px;
+    border-color: @border-dim;
+}
+
+inputbar {
+    background-color: @bg-canvas;
+    border: 1px solid;
+    border-color: @accent-cyan;
+    border-radius: 5px;
+    padding: 10px 14px;
+    spacing: 10px;
+    children: [ prompt, entry, num-filtered-rows, textbox-slash, num-rows ];
+}
+
+prompt {
+    text-color: @accent-cyan;
+    font: "JetBrainsMono Nerd Font Propo 13";
+}
+
+entry {
+    text-color: @fg-primary;
+    placeholder: "Search applications...";
+    placeholder-color: @fg-muted;
+}
+
+num-filtered-rows, textbox-slash, num-rows {
+    expand: false;
+    text-color: @fg-muted;
+    font: "JetBrainsMono Nerd Font 10";
+}
+
+textbox-slash {
+    content: "/";
+}
+
+listview {
+    lines: 8;
+    columns: 1;
+    fixed-height: true;
+    spacing: 4px;
+    scrollbar: false;
+}
+
+element {
+    padding: 10px 14px;
+    border-radius: 5px;
+    spacing: 12px;
+    text-color: @fg-primary;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color: @fg-primary;
+}
+
+element selected.normal {
+    background-color: @fg-primary;
+    text-color: @bg-canvas;
+    border: 1px solid;
+    border-color: @accent-brass;
+}
+
+element-icon {
+    size: 24px;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+
+textbox-footer {
+    expand: false;
+    content: "APPLICATIONS    •    ↵ Launch    Esc Close    •    CORE SYSTEM";
+    font: "Cinzel 10";
+    text-color: @fg-muted;
+    horizontal-align: 0.5;
+    padding: 8px 0px 0px 0px;
+    border: 1px 0px 0px 0px;
+    border-color: @border-dim;
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="460" viewBox="0 0 460 460" fill="none">
+  <!-- Subtle Astrolabe Arcs anchored in bottom-right corner -->
+  <circle cx="380" cy="380" r="220" stroke="#C8A464" stroke-opacity="0.12" stroke-width="1.2"/>
+  <circle cx="380" cy="380" r="190" stroke="#4FB3C4" stroke-opacity="0.10" stroke-width="0.9" stroke-dasharray="6 8"/>
+  <circle cx="380" cy="380" r="136" stroke="#C8A464" stroke-opacity="0.11" stroke-width="1.0"/>
+  <circle cx="380" cy="380" r="82" stroke="#4FB3C4" stroke-opacity="0.13" stroke-width="1.0"/>
+  <ellipse cx="380" cy="380" rx="188" ry="64" transform="rotate(-32 380 380)" stroke="#4FB3C4" stroke-opacity="0.10" stroke-width="0.9"/>
+  <ellipse cx="380" cy="380" rx="188" ry="64" transform="rotate(24 380 380)" stroke="#C8A464" stroke-opacity="0.09" stroke-width="0.9"/>
+
+  <!-- Athenian Silicon PCB Trace Network -->
+  <path d="M460 88 H372 L340 120 V204 L298 246 H196 L160 282 V372 L124 408 H0" stroke="#4FB3C4" stroke-opacity="0.18" stroke-width="1.3"/>
+  <path d="M460 154 H396 L362 188 V264 L322 304 H228 L194 338 V460" stroke="#4FB3C4" stroke-opacity="0.14" stroke-width="1.1"/>
+  <path d="M460 242 H410 L376 276 H286 L252 310 V398 L216 434 H68" stroke="#C8A464" stroke-opacity="0.14" stroke-width="1.1"/>
+  <path d="M460 330 H428 L398 360 V420 L358 460" stroke="#4FB3C4" stroke-opacity="0.16" stroke-width="1.1"/>
+  <path d="M108 460 V366 L142 332 H214" stroke="#C8A464" stroke-opacity="0.13" stroke-width="1.0"/>
+  <path d="M262 192 H316 L348 160 V58 L382 24 H460" stroke="#4FB3C4" stroke-opacity="0.13" stroke-width="1.0"/>
+
+  <!-- Circular PCB Via Pads -->
+  <circle cx="340" cy="120" r="3.4" fill="#0D1014" stroke="#4FB3C4" stroke-opacity="0.32" stroke-width="1.2"/>
+  <circle cx="298" cy="246" r="3.0" fill="#4FB3C4" fill-opacity="0.22"/>
+  <circle cx="196" cy="246" r="3.4" fill="#0D1014" stroke="#4FB3C4" stroke-opacity="0.30" stroke-width="1.2"/>
+  <circle cx="160" cy="372" r="3.0" fill="#4FB3C4" fill-opacity="0.20"/>
+  <circle cx="376" cy="276" r="3.4" fill="#0D1014" stroke="#C8A464" stroke-opacity="0.28" stroke-width="1.2"/>
+  <circle cx="252" cy="310" r="3.0" fill="#C8A464" fill-opacity="0.22"/>
+  <circle cx="214" cy="332" r="2.8" fill="#C8A464" fill-opacity="0.24"/>
+  <circle cx="262" cy="192" r="3.0" fill="#0D1014" stroke="#4FB3C4" stroke-opacity="0.28" stroke-width="1.2"/>
+  <circle cx="380" cy="380" r="7" stroke="#C8A464" stroke-opacity="0.24" stroke-width="1.3"/>
+  <circle cx="380" cy="380" r="2.5" fill="#4FB3C4" fill-opacity="0.28"/>
+</svg>

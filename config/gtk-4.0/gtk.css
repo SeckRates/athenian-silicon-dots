@@ -1,0 +1,250 @@
+/* ╔══════════════════════════════════════════════════════════════════════════╗
+ * ║  Athenian Silicon — GTK4 / libadwaita Theme (GNOME Files / Nautilus)     ║
+ * ║  Obsidian #0D1014 • Basalt #151A22 • Cyan #4FB3C4 • Brass #C8A464        ║
+ * ╚══════════════════════════════════════════════════════════════════════════╝ */
+
+:root {
+  --accent-bg-color: #4FB3C4;
+  --accent-fg-color: #0D1014;
+  --accent-color: #4FB3C4;
+  --destructive-bg-color: #D16969;
+  --destructive-fg-color: #0D1014;
+  --destructive-color: #D16969;
+  --success-bg-color: #7EC699;
+  --success-fg-color: #0D1014;
+  --success-color: #7EC699;
+  --warning-bg-color: #C8A464;
+  --warning-fg-color: #0D1014;
+  --warning-color: #C8A464;
+  --error-bg-color: #D16969;
+  --error-fg-color: #0D1014;
+  --error-color: #D16969;
+
+  --window-bg-color: #0D1014;
+  --window-fg-color: #E8E6E1;
+  --view-bg-color: #0D1014;
+  --view-fg-color: #E8E6E1;
+  --headerbar-bg-color: #151A22;
+  --headerbar-fg-color: #E8E6E1;
+  --headerbar-border-color: rgba(200, 164, 100, 0.42);
+  --headerbar-backdrop-color: #11161C;
+  --sidebar-bg-color: #151A22;
+  --sidebar-fg-color: #E8E6E1;
+  --sidebar-backdrop-color: #11161C;
+  --sidebar-border-color: #232A36;
+  --card-bg-color: #151A22;
+  --card-fg-color: #E8E6E1;
+  --dialog-bg-color: #151A22;
+  --dialog-fg-color: #E8E6E1;
+  --popover-bg-color: #151A22;
+  --popover-fg-color: #E8E6E1;
+  --thumbnail-bg-color: #1C232E;
+  --thumbnail-fg-color: #E8E6E1;
+  --shade-color: rgba(5, 7, 9, 0.60);
+  --scrollbar-outline-color: #0D1014;
+}
+
+/* Legacy libadwaita @define-color compatibility */
+@define-color accent_color #4FB3C4;
+@define-color accent_bg_color #4FB3C4;
+@define-color accent_fg_color #0D1014;
+@define-color destructive_color #D16969;
+@define-color destructive_bg_color #D16969;
+@define-color destructive_fg_color #0D1014;
+@define-color success_color #7EC699;
+@define-color warning_color #C8A464;
+@define-color error_color #D16969;
+@define-color window_bg_color #0D1014;
+@define-color window_fg_color #E8E6E1;
+@define-color view_bg_color #0D1014;
+@define-color view_fg_color #E8E6E1;
+@define-color headerbar_bg_color #151A22;
+@define-color headerbar_fg_color #E8E6E1;
+@define-color headerbar_border_color #C8A464;
+@define-color headerbar_backdrop_color #11161C;
+@define-color sidebar_bg_color #151A22;
+@define-color sidebar_fg_color #E8E6E1;
+@define-color sidebar_backdrop_color #11161C;
+@define-color sidebar_border_color #232A36;
+@define-color card_bg_color #151A22;
+@define-color card_fg_color #E8E6E1;
+@define-color dialog_bg_color #151A22;
+@define-color dialog_fg_color #E8E6E1;
+@define-color popover_bg_color #151A22;
+@define-color popover_fg_color #E8E6E1;
+
+/* Window & Content Backdrop */
+window,
+.nautilus-window {
+  background-color: #0D1014;
+  color: #E8E6E1;
+}
+
+/* Header Bar (Basalt Slate + Horizontal PCB Traces + Aged Brass Hairline) */
+headerbar {
+  background-color: #151A22;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/nautilus_pcb_header.svg");
+  background-repeat: repeat-x;
+  background-position: left center;
+  color: #E8E6E1;
+  border-bottom: 1px solid rgba(200, 164, 100, 0.42);
+  box-shadow: none;
+}
+
+headerbar:backdrop {
+  background-color: #11161C;
+  border-bottom: 1px solid #232A36;
+}
+
+/* Nautilus Pathbar & Toolbar Buttons */
+.nautilus-path-bar,
+.path-bar-box {
+  background-color: #0D1014;
+  border: 1px solid #232A36;
+  border-radius: 6px;
+}
+
+.nautilus-path-bar button:hover,
+headerbar button:hover {
+  background-color: #1C232E;
+  border-color: rgba(200, 164, 100, 0.55);
+}
+
+.nautilus-path-bar button.current-dir,
+headerbar button:checked {
+  background-color: rgba(79, 179, 196, 0.16);
+  color: #4FB3C4;
+}
+
+/* Left Sidebar Navigation (Basalt Slate + Vertical PCB Traces) */
+.navigation-sidebar,
+placessidebar {
+  background-color: #151A22;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/nautilus_pcb_sidebar.svg");
+  background-repeat: repeat-y;
+  background-position: left top;
+  border-right: 1px solid #232A36;
+  color: #E8E6E1;
+}
+
+.navigation-sidebar row {
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  margin: 1px 6px;
+  padding: 2px 4px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.navigation-sidebar row:hover {
+  background-color: #1C232E;
+}
+
+.navigation-sidebar row:selected,
+.navigation-sidebar row:selected:focus {
+  background-color: rgba(79, 179, 196, 0.14);
+  border-left: 2px solid #4FB3C4;
+  color: #E8E6E1;
+}
+
+.navigation-sidebar row:selected image {
+  color: #C8A464;
+}
+
+/* Main File View Backdrop (Obsidian + Bottom-Right PCB Circuit & Astrolabe) */
+.nautilus-window .view,
+.nautilus-grid-view,
+.nautilus-list-view,
+.nautilus-window scrolledwindow > viewport,
+.nautilus-window gridview,
+.nautilus-window listview {
+  background-color: #0D1014;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/nautilus_pcb_view.svg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+}
+
+/* File Grid & List View Selection */
+gridview child,
+listview row,
+.nautilus-list-view row,
+.nautilus-grid-view child {
+  border-radius: 6px;
+  transition: background-color 100ms ease;
+}
+
+gridview child:hover,
+listview row:hover,
+.nautilus-list-view row:hover,
+.nautilus-grid-view child:hover {
+  background-color: rgba(28, 35, 46, 0.72);
+}
+
+gridview child:selected,
+listview row:selected,
+.nautilus-list-view row:selected,
+.nautilus-grid-view child:selected {
+  background-color: rgba(79, 179, 196, 0.22);
+  outline: 1px solid rgba(79, 179, 196, 0.65);
+  color: #E8E6E1;
+}
+
+/* Search & Text Entries */
+entry,
+searchbar > revealer > box {
+  background-color: #0D1014;
+  color: #E8E6E1;
+  border: 1px solid #232A36;
+  border-radius: 6px;
+}
+
+entry:focus-within {
+  border-color: #4FB3C4;
+  box-shadow: 0 0 0 1px rgba(79, 179, 196, 0.28);
+}
+
+/* Popovers, Context Menus & Dialogs */
+popover > contents,
+popover > arrow,
+dialog .dialog-vbox,
+window.dialog {
+  background-color: #151A22;
+  color: #E8E6E1;
+  border: 1px solid rgba(200, 164, 100, 0.48);
+  border-radius: 8px;
+}
+
+popover modelbutton:hover,
+menu menuitem:hover {
+  background-color: #1C232E;
+  color: #4FB3C4;
+  border-radius: 5px;
+}
+
+/* Primary Suggested Action Buttons */
+button.suggested-action {
+  background-color: #4FB3C4;
+  color: #0D1014;
+  font-weight: 700;
+}
+
+button.destructive-action {
+  background-color: #D16969;
+  color: #0D1014;
+  font-weight: 700;
+}
+
+/* Slim Obsidian & Aged Brass Scrollbars */
+scrollbar {
+  background-color: transparent;
+}
+
+scrollbar slider {
+  background-color: rgba(200, 164, 100, 0.36);
+  border-radius: 4px;
+  min-width: 6px;
+  min-height: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: #4FB3C4;
+}

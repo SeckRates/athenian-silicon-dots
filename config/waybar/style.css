@@ -1,0 +1,99 @@
+/* Athenian Silicon — Waybar Fallback Stylesheet */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font", monospace;
+    font-size: 11px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(21, 26, 34, 0.94);
+    color: #E8E6E1;
+    border-bottom: 1px solid #232A36;
+}
+
+#custom-sr {
+    font-family: "Cinzel Decorative", "Cinzel", serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #C8A464;
+    background: #0D1014;
+    border: 1px solid rgba(200, 164, 100, 0.5);
+    border-radius: 4px;
+    margin: 5px 4px 5px 10px;
+    padding: 0 10px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: #7B8494;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button.active {
+    color: #E8E6E1;
+    font-weight: bold;
+    border-bottom: 2px solid #4FB3C4;
+}
+
+#workspaces button:hover {
+    background: #1C232E;
+}
+
+#window {
+    color: #7B8494;
+    background: #0D1014;
+    border: 1px solid #232A36;
+    border-radius: 4px;
+    margin: 5px 0;
+    padding: 0 16px;
+}
+
+#cpu, #custom-vram, #custom-docker, #custom-tunnel, #custom-hz, #clock {
+    padding: 0 8px;
+    margin: 5px 2px;
+}
+
+#cpu { color: #7B8494; }
+
+#custom-vram {
+    background: #0D1014;
+    border: 1px solid #4FB3C4;
+    border-radius: 4px;
+    color: #E8E6E1;
+}
+
+#custom-vram.warn {
+    border-color: #C8A464;
+    color: #C8A464;
+    background: rgba(200, 164, 100, 0.14);
+    font-weight: bold;
+}
+
+#custom-vram.crit {
+    border-color: #D16969;
+    color: #D16969;
+    background: rgba(209, 105, 105, 0.16);
+    font-weight: bold;
+}
+
+#custom-docker.ok, #custom-tunnel.ok { color: #7EC699; }
+#custom-docker.warn { color: #C8A464; }
+#custom-docker.err, #custom-tunnel.err { color: #D16969; }
+
+#custom-hz {
+    color: #4FB3C4;
+    background: #0D1014;
+    border: 1px solid #232A36;
+    border-radius: 3px;
+}
+
+#clock {
+    font-family: "Cinzel", serif;
+    font-size: 13px;
+    font-weight: bold;
+    color: #E8E6E1;
+    margin-right: 12px;
+}

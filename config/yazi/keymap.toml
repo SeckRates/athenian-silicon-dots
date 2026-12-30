@@ -1,0 +1,36 @@
+# Athenian Silicon — Yazi Dev Bookmarks (keymap.toml)
+
+[[mgr.prepend_keymap]]
+on   = ["g", "s"]
+run  = "cd ~/src/seckrates"
+desc = "Jump to seckrates"
+
+[[mgr.prepend_keymap]]
+on   = ["g", "a"]
+run  = "cd ~/src/seckrates/seo_audit"
+desc = "Jump to seo_audit"
+
+[[mgr.prepend_keymap]]
+on   = ["g", "l"]
+run  = "cd ~/src/seckrates/lab"
+desc = "Jump to lab"
+
+[[mgr.prepend_keymap]]
+on   = ["g", "d"]
+run  = "cd ~/docker"
+desc = "Jump to docker"
+
+[[mgr.prepend_keymap]]
+on   = ["g", "c"]
+run  = "cd ~/.config"
+desc = "Jump to .config"
+
+[[mgr.prepend_keymap]]
+on   = ["g", "n"]
+run  = "cd ~/notes"
+desc = "Jump to notes"
+
+[[mgr.prepend_keymap]]
+on   = ["g", "m"]
+run  = "cd /mnt/storage"
+desc = "Jump to storage (/mnt/storage)"

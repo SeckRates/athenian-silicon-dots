@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=YouTube Music
+Comment=YouTube Music Standalone Web App
+Exec=google-chrome-stable --app=https://music.youtube.com/playlist?list=PLfUxJtuBlb0o
+Icon=multimedia-player
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+StartupWMClass=music.youtube.com

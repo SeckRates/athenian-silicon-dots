@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="brassGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#E5C98E"/>
+      <stop offset="65%" stop-color="#C8A464"/>
+      <stop offset="100%" stop-color="#6B532C"/>
+    </radialGradient>
+    <radialGradient id="bgCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1C232E"/>
+      <stop offset="100%" stop-color="#0D1014"/>
+    </radialGradient>
+  </defs>
+  <!-- Outer bezel -->
+  <circle cx="64" cy="56" r="46" fill="url(#bgCore)" stroke="url(#brassGlow)" stroke-width="3.2"/>
+  <circle cx="64" cy="56" r="40" fill="none" stroke="#C8A464" stroke-width="1" opacity="0.7"/>
+  <!-- Armillary orbital ellipses -->
+  <g fill="none" stroke="url(#brassGlow)" stroke-width="2.1">
+    <ellipse cx="64" cy="56" rx="34" ry="13" transform="rotate(-32 64 56)"/>
+    <ellipse cx="64" cy="56" rx="34" ry="13" transform="rotate(32 64 56)"/>
+    <ellipse cx="64" cy="56" rx="13" ry="34"/>
+    <circle cx="64" cy="56" r="24" stroke-width="1.4" opacity="0.85"/>
+  </g>
+  <!-- Fine cyan ring & core -->
+  <circle cx="64" cy="56" r="10" fill="none" stroke="#4FB3C4" stroke-width="1.4"/>
+  <circle cx="64" cy="56" r="4.5" fill="#C8A464"/>
+  <circle cx="64" cy="56" r="2" fill="#4FB3C4"/>
+  <!-- Cardinal finial -->
+  <path d="M64 3 L68 11 L64 14 L60 11 Z" fill="#C8A464"/>
+  <!-- Pedestal SR tablet -->
+  <rect x="44" y="96" width="40" height="22" rx="3" fill="#151A22" stroke="url(#brassGlow)" stroke-width="1.8"/>
+  <rect x="47" y="99" width="34" height="16" rx="2" fill="none" stroke="#4FB3C4" stroke-width="0.7" opacity="0.7"/>
+  <text x="64" y="112" text-anchor="middle" font-family="Cinzel, Georgia, serif" font-weight="700" font-size="9" letter-spacing="0.8" fill="#E8E6E1">SeckRates</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="cyanArcA" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4FB3C4" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#4FB3C4" stop-opacity="0.72"/>
+      <stop offset="92%" stop-color="#A8F5FF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="cyanArcB" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#4FB3C4" stop-opacity="0"/>
+      <stop offset="55%" stop-color="#4FB3C4" stop-opacity="0.70"/>
+      <stop offset="92%" stop-color="#A8F5FF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle outer Aged Brass micro-trace segments -->
+  <circle cx="64" cy="64" r="59" stroke="#C8A464" stroke-opacity="0.32" stroke-width="1" stroke-dasharray="10 18 4 14"/>
+  <circle cx="64" cy="64" r="56" stroke="#4FB3C4" stroke-opacity="0.18" stroke-width="0.9"/>
+
+  <!-- Electric current arc 1 (top-left → top-right) -->
+  <path d="M 12 46 A 55 55 0 0 1 112 36" stroke="#4FB3C4" stroke-opacity="0.30" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M 12 46 A 55 55 0 0 1 112 36" stroke="url(#cyanArcA)" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Glowing via-node head 1 -->
+  <circle cx="112" cy="36" r="5" fill="#4FB3C4" fill-opacity="0.38"/>
+  <circle cx="112" cy="36" r="2.6" fill="#A8F5FF"/>
+  <circle cx="112" cy="36" r="1.2" fill="#FFFFFF"/>
+
+  <!-- Electric current arc 2 (bottom-right → bottom-left) -->
+  <path d="M 116 82 A 55 55 0 0 1 16 92" stroke="#4FB3C4" stroke-opacity="0.30" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M 116 82 A 55 55 0 0 1 16 92" stroke="url(#cyanArcB)" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Glowing via-node head 2 -->
+  <circle cx="16" cy="92" r="5" fill="#4FB3C4" fill-opacity="0.38"/>
+  <circle cx="16" cy="92" r="2.6" fill="#A8F5FF"/>
+  <circle cx="16" cy="92" r="1.2" fill="#FFFFFF"/>
+
+  <!-- Tiny brass PCB contact pads -->
+  <circle cx="64" cy="5" r="1.6" fill="#C8A464" fill-opacity="0.80"/>
+  <circle cx="64" cy="123" r="1.6" fill="#C8A464" fill-opacity="0.80"/>
+  <circle cx="5" cy="64" r="1.6" fill="#4FB3C4" fill-opacity="0.65"/>
+  <circle cx="123" cy="64" r="1.6" fill="#4FB3C4" fill-opacity="0.65"/>
+</svg>
