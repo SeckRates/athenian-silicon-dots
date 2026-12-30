@@ -29,30 +29,29 @@ Rectangle {
     }
 
     Component.onCompleted: {
-        if (userModel.lastUser === "" || sessionModel.lastIndex < 0) {
-            var count = sessionModel.rowCount()
-            var fallbackIdx = -1
-            for (var i = 0; i < count; i++) {
-                var label = String(sessionModel.data(sessionModel.index(i, 0), Qt.DisplayRole) || "").trim()
-                var lower = label.toLowerCase()
-                if (lower === "hyprland") {
+        // Always prioritize Hyprland as the default session on every boot (even if last login was GNOME)
+        var count = sessionModel.rowCount()
+        var fallbackIdx = -1
+        for (var i = 0; i < count; i++) {
+            var label = String(sessionModel.data(sessionModel.index(i, 0), Qt.DisplayRole) || "").trim()
+            var lower = label.toLowerCase()
+            if (lower === "hyprland") {
+                root.sessionIndex = i
+                fallbackIdx = -1
+                break
+            }
+            if (lower.indexOf("hyprland") !== -1) {
+                if (lower.indexOf("uwsm") === -1) {
                     root.sessionIndex = i
                     fallbackIdx = -1
                     break
-                }
-                if (lower.indexOf("hyprland") !== -1) {
-                    if (lower.indexOf("uwsm") === -1) {
-                        root.sessionIndex = i
-                        fallbackIdx = -1
-                        break
-                    } else if (fallbackIdx === -1) {
-                        fallbackIdx = i
-                    }
+                } else if (fallbackIdx === -1) {
+                    fallbackIdx = i
                 }
             }
-            if (fallbackIdx !== -1) {
-                root.sessionIndex = fallbackIdx
-            }
+        }
+        if (fallbackIdx !== -1) {
+            root.sessionIndex = fallbackIdx
         }
         passwordInput.forceActiveFocus()
     }
