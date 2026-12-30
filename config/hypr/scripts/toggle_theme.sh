@@ -55,12 +55,20 @@ wallpaper {
 }
 EOF
 
-# 2. Hyprlock config
+# 2. Trigger Quickshell right-to-left dawn/dusk wipe BEFORE swapping wallpaper
+if command -v quickshell >/dev/null 2>&1 && pgrep -x quickshell >/dev/null 2>&1; then
+    quickshell ipc call athenian animateTheme "$TARGET" >/dev/null 2>&1 || \
+        quickshell ipc call athenian setTheme "$TARGET" >/dev/null 2>&1 || true
+    # Wait briefly so the frozen outgoing frame is locked on screen before wallpaper/apps swap
+    sleep 0.06
+fi
+
+# 3. Hyprlock config
 if [[ -f "$HOME/.config/hypr/hyprlock-${TARGET}.conf" ]]; then
     cp -f "$HOME/.config/hypr/hyprlock-${TARGET}.conf" "$HOME/.config/hypr/hyprlock.conf"
 fi
 
-# 3. GTK4 / Nautilus theme & GNOME color-scheme preference
+# 4. GTK4 / Nautilus theme & GNOME color-scheme preference
 if [[ -f "$HOME/.config/gtk-4.0/gtk-${TARGET}-theme.css" ]]; then
     cp -f "$HOME/.config/gtk-4.0/gtk-${TARGET}-theme.css" "$HOME/.config/gtk-4.0/gtk.css"
     ln -sf "$HOME/.config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk-dark.css"
@@ -73,22 +81,17 @@ if command -v gsettings >/dev/null 2>&1; then
     fi
 fi
 
-# 4. Kitty terminal palette (live reload via SIGUSR1)
+# 5. Kitty terminal palette (live reload via SIGUSR1)
 if [[ -f "$HOME/.config/kitty/theme-${TARGET}.conf" ]]; then
     cp -f "$HOME/.config/kitty/theme-${TARGET}.conf" "$HOME/.config/kitty/current-theme.conf"
     pkill -USR1 -x kitty 2>/dev/null || true
 fi
 
-# 5. Quickshell live IPC flip (instant, zero flicker)
-if command -v quickshell >/dev/null 2>&1 && pgrep -x quickshell >/dev/null 2>&1; then
-    quickshell ipc call athenian setTheme "$TARGET" >/dev/null 2>&1 || true
-fi
-
-# 6. Hyprpaper live restart (only when inside Hyprland)
+# 6. Hyprpaper live restart (only when inside Hyprland; happens beneath the frozen wipe frame)
 if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && command -v hyprctl >/dev/null 2>&1; then
     if pgrep -x hyprpaper >/dev/null 2>&1; then
         pkill -x hyprpaper 2>/dev/null || true
-        sleep 0.2
+        sleep 0.12
         hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")' >/dev/null 2>&1 || true
     fi
 fi

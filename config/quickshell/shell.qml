@@ -130,6 +130,10 @@ ShellRoot {
         shown: false
     }
 
+    ThemeTransition {
+        id: themeTransition
+    }
+
     IpcHandler {
         target: "athenian"
 
@@ -170,6 +174,10 @@ ShellRoot {
 
         function setTheme(mode: string): void {
             Theme.isLight = (mode.trim() === "light")
+        }
+
+        function animateTheme(mode: string): void {
+            themeTransition.start(mode)
         }
 
         function toggleTheme(): void {

@@ -9,6 +9,9 @@ Rectangle {
     color: "#0D1014"
 
     property bool isLight: (typeof config !== "undefined" && config.stringValue && config.stringValue("Mode") === "light")
+    property bool sweepActive: false
+    property bool sweepToLight: true
+    property real sweepProgress: 1.0
     property int sessionIndex: sessionModel.lastIndex >= 0 ? sessionModel.lastIndex : 0
     property string currentUser: userModel.lastUser !== "" ? userModel.lastUser : "SeckRates"
     property string errorMsg: ""
@@ -167,7 +170,13 @@ Rectangle {
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
-                    onClicked: root.isLight = !root.isLight
+                    onClicked: {
+                        root.sweepToLight = !root.isLight
+                        root.sweepProgress = 1.0
+                        root.sweepActive = true
+                        sddmSweepFlipTimer.restart()
+                        sddmSweepAnim.restart()
+                    }
                 }
             }
 
@@ -964,6 +973,66 @@ Rectangle {
                     }
                 }
             }
+        }
+    }
+
+    // ── Right-to-Left Dawn / Dusk Horizon Sweep Curtain ────────────────────
+    Timer {
+        id: sddmSweepFlipTimer
+        interval: 300
+        repeat: false
+        onTriggered: root.isLight = root.sweepToLight
+    }
+
+    NumberAnimation {
+        id: sddmSweepAnim
+        target: root
+        property: "sweepProgress"
+        from: 1.0
+        to: 0.0
+        duration: 680
+        easing.type: Easing.InOutCubic
+        onFinished: root.sweepActive = false
+    }
+
+    Item {
+        visible: root.sweepActive
+        anchors.fill: parent
+        z: 50
+        readonly property real waveX: -200 + root.sweepProgress * (parent.width + 400)
+
+        Rectangle {
+            x: parent.waveX - 180
+            y: 0
+            width: 360
+            height: parent.height
+
+            gradient: Gradient {
+                orientation: Gradient.Horizontal
+                GradientStop { position: 0.00; color: "transparent" }
+                GradientStop {
+                    position: 0.30
+                    color: root.sweepToLight ? Qt.rgba(255/255, 206/255, 115/255, 0.55) : Qt.rgba(18/255, 28/255, 42/255, 0.65)
+                }
+                GradientStop {
+                    position: 0.50
+                    color: root.sweepToLight ? Qt.rgba(255/255, 244/255, 214/255, 0.90) : Qt.rgba(143/255, 240/255, 255/255, 0.78)
+                }
+                GradientStop {
+                    position: 0.72
+                    color: root.sweepToLight ? Qt.rgba(243/255, 239/255, 230/255, 0.45) : Qt.rgba(13/255, 16/255, 20/255, 0.52)
+                }
+                GradientStop { position: 1.00; color: "transparent" }
+            }
+        }
+
+        Rectangle {
+            x: parent.waveX - 1
+            y: 0
+            width: 2
+            height: parent.height
+            color: root.sweepToLight ? "#FFE4A0" : "#8FF0FF"
+            opacity: 0.92
         }
     }
 }
