@@ -1,16 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Allow NVIDIA monitor modeset to settle before binding layer-shell surfaces
+sleep 0.5
+
+LOG_FILE="/tmp/athenian-quickshell.log"
+
 # Launches Quickshell default config (~/.config/quickshell/shell.qml).
 # If Quickshell is missing or exits non-zero, falls through automatically to Waybar.
-# Note: In Quickshell 0.3+, do NOT pass `-c "$HOME/.config/quickshell"` because
-# `-c` expects a named config subdirectory rather than the default root path.
 if command -v quickshell >/dev/null 2>&1; then
     pkill -x waybar 2>/dev/null || true
-    quickshell && exit 0
+    quickshell >"$LOG_FILE" 2>&1 && exit 0
 elif command -v qs >/dev/null 2>&1; then
     pkill -x waybar 2>/dev/null || true
-    qs && exit 0
+    qs >"$LOG_FILE" 2>&1 && exit 0
 fi
 
 if command -v waybar >/dev/null 2>&1; then
