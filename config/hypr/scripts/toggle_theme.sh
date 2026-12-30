@@ -81,6 +81,12 @@ fi
 if [[ -f "$HOME/.local/share/applications/youtube-music.desktop" ]]; then
     touch "$HOME/.local/share/applications/youtube-music.desktop" 2>/dev/null || true
 fi
+if [[ -f "$HOME/.local/share/applications/chrome-music.youtube.com__-Default.desktop" ]]; then
+    touch "$HOME/.local/share/applications/chrome-music.youtube.com__-Default.desktop" 2>/dev/null || true
+fi
+if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
+fi
 if command -v gsettings >/dev/null 2>&1; then
     if [[ "$TARGET" == "light" ]]; then
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' 2>/dev/null || true

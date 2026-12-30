@@ -4,6 +4,11 @@
     light: chrome.runtime.getURL("icons/ytmusic-light.png"),
   };
 
+  const THEME_COLORS = {
+    dark: "#151A22",
+    light: "#E7E0D2",
+  };
+
   const mq = window.matchMedia("(prefers-color-scheme: light)");
   let manualOverride = null; // null = follow system prefers-color-scheme
   let currentMode = mq.matches ? "light" : "dark";
@@ -11,6 +16,29 @@
 
   function activeMode() {
     return manualOverride || (mq.matches ? "light" : "dark");
+  }
+
+  function applyThemeColor(mode) {
+    const head = document.head;
+    if (!head) return;
+    const color = THEME_COLORS[mode] || THEME_COLORS.dark;
+    const metas = head.querySelectorAll('meta[name="theme-color"]');
+    if (metas.length === 0) {
+      const meta = document.createElement("meta");
+      meta.name = "theme-color";
+      meta.content = color;
+      meta.dataset.athenianThemeColor = "1";
+      head.appendChild(meta);
+    } else {
+      metas.forEach((meta) => {
+        if (meta.hasAttribute("media")) {
+          meta.removeAttribute("media");
+        }
+        if (meta.content !== color) {
+          meta.content = color;
+        }
+      });
+    }
   }
 
   function applyFavicon(mode) {
@@ -21,12 +49,15 @@
       'link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]'
     );
     if (links.length === 0) {
-      const link = document.createElement("link");
-      link.rel = "icon";
-      link.type = "image/png";
-      link.href = iconUrl;
-      link.dataset.athenianIcon = "1";
-      head.appendChild(link);
+      ["32x32", "192x192"].forEach((sizes) => {
+        const link = document.createElement("link");
+        link.rel = "icon";
+        link.type = "image/png";
+        link.sizes = sizes;
+        link.href = iconUrl;
+        link.dataset.athenianIcon = "1";
+        head.appendChild(link);
+      });
     } else {
       links.forEach((link) => {
         if (link.href !== iconUrl) {
@@ -67,7 +98,10 @@
       } else if (emblem.src !== iconUrl) {
         emblem.src = iconUrl;
       }
-      // Also hide default YouTube red circle SVG icon inside logo link while keeping wordmark
+      // Hide YouTube Music default <picture> and red circle SVG icon inside logo link
+      leftHost.querySelectorAll("picture").forEach((pic) => {
+        pic.style.setProperty("display", "none", "important");
+      });
       const logoSvgs = leftHost.querySelectorAll("svg");
       logoSvgs.forEach((svg) => {
         if (svg.querySelector('circle[fill="#FF0000"], circle[fill="#FF0033"], path[fill="#FF0000"]')) {
@@ -125,6 +159,7 @@
     if (animate && changed) {
       runSweep(mode === "light");
     }
+    applyThemeColor(mode);
     applyFavicon(mode);
     updateBrandIcon(mode);
   }
@@ -145,16 +180,21 @@
       const headObs = new MutationObserver(() => {
         const mode = activeMode();
         const iconUrl = ICONS[mode] || ICONS.dark;
+        const themeColor = THEME_COLORS[mode] || THEME_COLORS.dark;
         const link = document.head.querySelector('link[rel="icon"], link[rel="shortcut icon"]');
         if (!link || link.href !== iconUrl || lastFaviconMode !== mode) {
           applyFavicon(mode);
+        }
+        const meta = document.head.querySelector('meta[name="theme-color"]');
+        if (!meta || meta.hasAttribute("media") || meta.content !== themeColor) {
+          applyThemeColor(mode);
         }
       });
       headObs.observe(document.head, {
         childList: true,
         subtree: true,
         attributes: true,
-        attributeFilter: ["href"],
+        attributeFilter: ["href", "content"],
       });
     }
 

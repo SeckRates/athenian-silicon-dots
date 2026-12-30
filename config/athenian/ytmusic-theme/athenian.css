@@ -273,6 +273,20 @@ ytmusic-nav-bar .logo-container svg path[fill="#fff"] {
   fill: var(--athenian-fg) !important;
 }
 
+ytmusic-nav-bar .left-content picture,
+ytmusic-nav-bar .left-content img.logo,
+ytmusic-nav-bar .left-content yt-icon.logo,
+ytmusic-nav-bar .left-content a.yt-simple-endpoint > picture,
+ytmusic-nav-bar .left-content a.yt-simple-endpoint img:not(#athenian-ytm-emblem) {
+  display: none !important;
+}
+
+ytmusic-nav-bar .left-content a.yt-simple-endpoint {
+  display: inline-flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+}
+
 #athenian-mode-toggle {
   background: var(--athenian-input-bg) !important;
   color: var(--athenian-brass) !important;

@@ -6,4 +6,4 @@ Exec=google-chrome-stable --app=https://music.youtube.com/playlist?list=PLfUxJtu
 Icon=/home/SeckRates/.config/athenian/assets/ytmusic_active.png
 Terminal=false
 Categories=AudioVideo;Audio;Player;
-StartupWMClass=music.youtube.com
+StartupWMClass=chrome-music.youtube.com__-Default
