@@ -103,6 +103,12 @@ if [[ -f "$HOME/.config/kitty/theme-${TARGET}.conf" ]]; then
     pkill -USR1 -x kitty 2>/dev/null || true
 fi
 
+# 5b. btop system monitor palette (live reload via SIGUSR2)
+if [[ -f "$HOME/.config/btop/themes/athenian-${TARGET}.theme" ]]; then
+    cp -f "$HOME/.config/btop/themes/athenian-${TARGET}.theme" "$HOME/.config/btop/themes/athenian.theme"
+    pkill -USR2 -x btop 2>/dev/null || true
+fi
+
 # 6. Hyprpaper live restart (only when inside Hyprland; happens beneath the frozen wipe frame)
 if [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]] && command -v hyprctl >/dev/null 2>&1; then
     if pgrep -x hyprpaper >/dev/null 2>&1; then

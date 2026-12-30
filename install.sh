@@ -49,6 +49,9 @@ fi
 if [[ -f "${CONFIG_DST}/kitty/theme-dark.conf" && ! -f "${CONFIG_DST}/kitty/current-theme.conf" ]]; then
     cp -f "${CONFIG_DST}/kitty/theme-dark.conf" "${CONFIG_DST}/kitty/current-theme.conf"
 fi
+if [[ -f "${CONFIG_DST}/btop/themes/athenian-dark.theme" && ! -f "${CONFIG_DST}/btop/themes/athenian.theme" ]]; then
+    cp -f "${CONFIG_DST}/btop/themes/athenian-dark.theme" "${CONFIG_DST}/btop/themes/athenian.theme"
+fi
 if [[ -f "${CONFIG_DST}/athenian/assets/icons/ytmusic.png" && ! -f "${CONFIG_DST}/athenian/assets/ytmusic_active.png" ]]; then
     cp -f "${CONFIG_DST}/athenian/assets/icons/ytmusic.png" "${CONFIG_DST}/athenian/assets/ytmusic_active.png"
 fi

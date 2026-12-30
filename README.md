@@ -40,7 +40,7 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 | **SDDM Theme** | `config/athenian/sddm-theme-athenian/` | Custom Qt6 greeter (Dark & Light) with built-in QWERTY On-Screen Keyboard and Hyprland session default (`install_sddm_theme.sh`). |
 | **GTK4 / Nautilus** | `config/gtk-4.0/` | Mode-matched Dark basalt / Light alabaster PCB CSS themes for GNOME Files (`nautilus`). |
 | **YouTube Music Theme** | `config/athenian/ytmusic-theme/` | Optional Chrome unpacked extension (`v1.1.1`) styling `music.youtube.com` with PCB traces, brass meanders, astrolabe watermarks, and dynamic titlebar/favicon colors. |
-| **Terminal & CLI** | `config/kitty/`, `config/yazi/`, `config/fastfetch/`, `config/starship.toml`, `config/rofi/`, `config/waybar/` | Matching Athenian Silicon styling (with live `kitty/theme-{dark,light}.conf` reload). |
+| **Terminal & CLI** | `config/kitty/`, `config/btop/`, `config/yazi/`, `config/fastfetch/`, `config/starship.toml`, `config/rofi/`, `config/waybar/` | Matching Athenian Silicon styling (with live `kitty/theme-{dark,light}.conf` & `btop/themes/athenian-{dark,light}.theme` reload). |
 | **XDG Portals** | `config/xdg-desktop-portal/` | `hyprland-portals.conf` routing `ScreenCast`, `Screenshot`, `GlobalShortcuts`, and `Settings` portals cleanly. |
 | **Assets & Icons** | `config/athenian/assets/` | Dark & Light wallpapers, marble grain, classical arches, SVGs (`dock_pillar_frame*.svg`, `triptych_side_arch*.svg`, `circuit_current_ring.svg`, etc.), and 13 `256×256` RGBA app icons per mode. |
 
@@ -51,7 +51,7 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 | `Super` (tap) / `Super + Space` / `Ctrl + Alt + Delete` | Toggle Triptych Dashboard |
 | `Super + D` / `Super + Alt + D` | Pediment Launcher / Rofi fallback |
 | `Super + B` | Toggle Pillar Dock & Vitrail Frame |
-| `Super + Shift + T` | Toggle Dark ↔ Light Mode live (Quickshell, wallpaper, Hyprlock, GTK4, Kitty, MPV Music) |
+| `Super + Shift + T` | Toggle Dark ↔ Light Mode live (Quickshell, wallpaper, Hyprlock, GTK4, Kitty, btop, MPV Music) |
 | `Super + N` | Trigger 3 sample notifications (Normal message, Low info, Critical alert) |
 | `Super + Return` / `Super + E` | Kitty terminal / Nautilus (Files) |
 | `Super + 1..6` | Switch paired scenes on both monitors |
