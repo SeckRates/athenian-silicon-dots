@@ -1,23 +1,24 @@
-/* Athenian Silicon — YouTube Music Theme (Circuit-Board & Classical Edition)
- * Palette:
- *   Obsidian Canvas: #0D1014   Surface: #151A22   Elevated: #1C232E
- *   Border Dim:      #232A36   Primary: #E8E6E1   Muted:    #7B8494
- *   Silicon Cyan:    #4FB3C4   Aged Brass: #C8A464
- *   Status OK:       #7EC699   Status Err: #D16969
+/* Athenian Silicon — YouTube Music Theme (Live Dark / Light Edition)
+ * Follows desktop color-scheme (prefers-color-scheme) & data-athenian-theme attribute.
+ *
+ * Dark Palette:  Obsidian #0D1014 • Basalt #151A22 • Cyan #4FB3C4 • Brass #C8A464
+ * Light Palette: Alabaster #F3EFE6 • Travertine #E7E0D2 • Teal #1B7F91 • Bronze #9A7432
  *
  * Self-contained inline SVG assets (zero external requests / CSP-safe):
- *   - Vertical Cyan PCB Circuit Traces (left sidebar + main canvas flanks)
- *   - Horizontal Cyan PCB Circuit Traces (player bar + sanctuary header card)
- *   - Aged Brass Greek-Key Meander Frieze (nav bar bottom + player bar top)
+ *   - Vertical PCB Circuit Traces (left sidebar + main canvas flanks)
+ *   - Horizontal PCB Circuit Traces (nav bar + player bar + sanctuary header card)
+ *   - Greek-Key Meander Frieze (nav bar bottom + player bar top)
  *   - Celestial Astrolabe Watermark (playlist header + player album art)
- *   - Cyan PCB Corner Brackets (sanctuary playlist header card)
+ *   - PCB Corner Brackets (sanctuary playlist header card)
  */
 
 :root,
 html,
 body,
 ytmusic-app {
+  /* Dark Mode Default Tokens */
   --athenian-bg: #0D1014;
+  --athenian-bg-deep: #090B0E;
   --athenian-surface: #151A22;
   --athenian-elevated: #1C232E;
   --athenian-border: #232A36;
@@ -30,7 +31,30 @@ ytmusic-app {
   --athenian-ok: #7EC699;
   --athenian-err: #D16969;
 
-  /* Inline SVG Patterns */
+  /* Semantic Surface Tokens */
+  --athenian-nav-bg: rgba(21, 26, 34, 0.96);
+  --athenian-player-bg: rgba(21, 26, 34, 0.97);
+  --athenian-input-bg: rgba(13, 16, 20, 0.92);
+  --athenian-header-card-bg: rgba(21, 26, 34, 0.90);
+  --athenian-card-bg: rgba(21, 26, 34, 0.80);
+  --athenian-row-bg: rgba(21, 26, 34, 0.45);
+  --athenian-row-hover: rgba(28, 35, 46, 0.90);
+  --athenian-row-border: rgba(35, 42, 54, 0.72);
+  --athenian-active-tint: rgba(79, 179, 196, 0.14);
+  --athenian-active-tint-strong: rgba(79, 179, 196, 0.18);
+  --athenian-layer-tint: rgba(200, 164, 100, 0.14);
+  --athenian-hero-glow: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(79, 179, 196, 0.14) 0%,
+    rgba(200, 164, 100, 0.06) 38%,
+    rgba(13, 16, 20, 0) 78%
+  );
+  --athenian-card-shadow: 0 12px 32px rgba(5, 7, 9, 0.55);
+  --athenian-accent-glow: rgba(79, 179, 196, 0.18);
+  --athenian-title-shadow: 0 2px 12px rgba(79, 179, 196, 0.22);
+  --athenian-scroll-thumb: rgba(200, 164, 100, 0.36);
+
+  /* Inline SVG Patterns (Dark) */
   --svg-pcb-vert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='360' viewBox='0 0 96 360' fill='none'%3E%3Cpath d='M16 0 V90 L30 104 V210 L18 222 V360' stroke='%234FB3C4' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Cpath d='M36 0 V56 L50 70 V142 L64 156 V280 L50 294 V360' stroke='%234FB3C4' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M74 0 V118 L60 132 V188 L76 204 V360' stroke='%23C8A464' stroke-opacity='0.16' stroke-width='1.0'/%3E%3Cpath d='M16 146 H26 L36 136' stroke='%234FB3C4' stroke-opacity='0.22' stroke-width='1.0'/%3E%3Cpath d='M64 252 H78 L86 244 V218' stroke='%234FB3C4' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Ccircle cx='16' cy='90' r='2.6' fill='%230D1014' stroke='%234FB3C4' stroke-opacity='0.34' stroke-width='1.1'/%3E%3Ccircle cx='30' cy='210' r='2.6' fill='%234FB3C4' fill-opacity='0.24'/%3E%3Ccircle cx='50' cy='70' r='2.6' fill='%230D1014' stroke='%234FB3C4' stroke-opacity='0.30' stroke-width='1.1'/%3E%3Ccircle cx='64' cy='156' r='2.4' fill='%23C8A464' fill-opacity='0.26'/%3E%3Ccircle cx='76' cy='204' r='2.6' fill='%230D1014' stroke='%23C8A464' stroke-opacity='0.28' stroke-width='1.1'/%3E%3Ccircle cx='50' cy='294' r='2.4' fill='%234FB3C4' fill-opacity='0.22'/%3E%3Ccircle cx='86' cy='218' r='2.2' fill='%234FB3C4' fill-opacity='0.28'/%3E%3C/svg%3E");
   --svg-pcb-vert-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='360' viewBox='0 0 96 360' fill='none'%3E%3Cg transform='translate(96,0) scale(-1,1)'%3E%3Cpath d='M16 0 V90 L30 104 V210 L18 222 V360' stroke='%234FB3C4' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Cpath d='M36 0 V56 L50 70 V142 L64 156 V280 L50 294 V360' stroke='%234FB3C4' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M74 0 V118 L60 132 V188 L76 204 V360' stroke='%23C8A464' stroke-opacity='0.16' stroke-width='1.0'/%3E%3Cpath d='M16 146 H26 L36 136' stroke='%234FB3C4' stroke-opacity='0.22' stroke-width='1.0'/%3E%3Cpath d='M64 252 H78 L86 244 V218' stroke='%234FB3C4' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Ccircle cx='16' cy='90' r='2.6' fill='%230D1014' stroke='%234FB3C4' stroke-opacity='0.34' stroke-width='1.1'/%3E%3Ccircle cx='30' cy='210' r='2.6' fill='%234FB3C4' fill-opacity='0.24'/%3E%3Ccircle cx='50' cy='70' r='2.6' fill='%230D1014' stroke='%234FB3C4' stroke-opacity='0.30' stroke-width='1.1'/%3E%3Ccircle cx='64' cy='156' r='2.4' fill='%23C8A464' fill-opacity='0.26'/%3E%3Ccircle cx='76' cy='204' r='2.6' fill='%230D1014' stroke='%23C8A464' stroke-opacity='0.28' stroke-width='1.1'/%3E%3Ccircle cx='50' cy='294' r='2.4' fill='%234FB3C4' fill-opacity='0.22'/%3E%3Ccircle cx='86' cy='218' r='2.2' fill='%234FB3C4' fill-opacity='0.28'/%3E%3C/g%3E%3C/svg%3E");
   --svg-pcb-horiz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='72' viewBox='0 0 360 72' fill='none'%3E%3Cpath d='M0 18 H88 L104 34 H220 L236 18 H360' stroke='%234FB3C4' stroke-opacity='0.16' stroke-width='1.1'/%3E%3Cpath d='M0 54 H124 L140 38 H274 L290 54 H360' stroke='%23C8A464' stroke-opacity='0.13' stroke-width='1.0'/%3E%3Cpath d='M52 18 V10 H164 L176 22' stroke='%234FB3C4' stroke-opacity='0.14' stroke-width='0.9'/%3E%3Ccircle cx='88' cy='18' r='2.2' fill='%230D1014' stroke='%234FB3C4' stroke-opacity='0.28' stroke-width='1'/%3E%3Ccircle cx='236' cy='18' r='2.2' fill='%234FB3C4' fill-opacity='0.22'/%3E%3Ccircle cx='140' cy='38' r='2.2' fill='%230D1014' stroke='%23C8A464' stroke-opacity='0.25' stroke-width='1'/%3E%3Ccircle cx='290' cy='54' r='2.2' fill='%23C8A464' fill-opacity='0.22'/%3E%3C/svg%3E");
@@ -41,15 +65,15 @@ ytmusic-app {
   --svg-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cg transform='translate(0,36) scale(1,-1)'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%23C8A464' stroke-opacity='0.78' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%234FB3C4' stroke-opacity='0.72' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%234FB3C4'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%234FB3C4'/%3E%3C/g%3E%3C/svg%3E");
   --svg-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cg transform='translate(36,36) scale(-1,-1)'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%23C8A464' stroke-opacity='0.78' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%234FB3C4' stroke-opacity='0.72' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%234FB3C4'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%234FB3C4'/%3E%3C/g%3E%3C/svg%3E");
 
-  /* YouTube Music & Polymer Dark Surface Overrides */
+  /* YouTube Music & Polymer Surface Overrides */
   --ytmusic-brand-background-solid: var(--athenian-bg) !important;
   --ytmusic-brand-background-primary: var(--athenian-bg) !important;
   --ytmusic-general-background-a: var(--athenian-bg) !important;
   --ytmusic-general-background-b: var(--athenian-surface) !important;
   --ytmusic-general-background-c: var(--athenian-elevated) !important;
   --ytmusic-background: var(--athenian-bg) !important;
-  --ytmusic-nav-bar-background: rgba(21, 26, 34, 0.96) !important;
-  --ytmusic-player-bar-background: rgba(21, 26, 34, 0.97) !important;
+  --ytmusic-nav-bar-background: var(--athenian-nav-bg) !important;
+  --ytmusic-player-bar-background: var(--athenian-player-bg) !important;
   --ytmusic-player-page-background: var(--athenian-bg) !important;
   --ytmusic-guide-background: var(--athenian-surface) !important;
   --ytmusic-menu-item-hover-background-color: var(--athenian-elevated) !important;
@@ -58,14 +82,14 @@ ytmusic-app {
   --ytmusic-text-secondary: var(--athenian-muted) !important;
   --ytmusic-static-brand-red: var(--athenian-cyan) !important;
   --ytmusic-seek-bar-primary-color: var(--athenian-cyan) !important;
-  --ytmusic-seek-bar-secondary-color: rgba(79, 179, 196, 0.28) !important;
+  --ytmusic-seek-bar-secondary-color: var(--athenian-cyan-dim) !important;
   --ytmusic-color-white1: var(--athenian-fg) !important;
   --ytmusic-color-white1-alpha70: var(--athenian-muted) !important;
-  --ytmusic-color-white1-alpha50: rgba(123, 132, 148, 0.72) !important;
+  --ytmusic-color-white1-alpha50: var(--athenian-muted) !important;
   --ytmusic-color-black1: var(--athenian-elevated) !important;
   --ytmusic-color-black2: var(--athenian-surface) !important;
   --ytmusic-color-black3: var(--athenian-bg) !important;
-  --ytmusic-color-black4: #090B0E !important;
+  --ytmusic-color-black4: var(--athenian-bg-deep) !important;
   --ytmusic-color-grey1: var(--athenian-muted) !important;
   --ytmusic-color-grey2: var(--athenian-fg) !important;
   --ytmusic-badge-chip-background: var(--athenian-elevated) !important;
@@ -84,7 +108,7 @@ ytmusic-app {
   --yt-spec-themed-blue: var(--athenian-cyan) !important;
   --yt-spec-call-to-action: var(--athenian-cyan) !important;
   --yt-spec-brand-button-background: var(--athenian-cyan) !important;
-  --yt-spec-10-percent-layer: rgba(200, 164, 100, 0.14) !important;
+  --yt-spec-10-percent-layer: var(--athenian-layer-tint) !important;
   --yt-spec-outline: var(--athenian-border) !important;
 
   /* Slider Tokens */
@@ -100,13 +124,117 @@ ytmusic-app {
   font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace !important;
 }
 
-/* Main Obsidian Canvas with Flanking Vertical PCB Circuit Traces */
+/* ══ Parian Alabaster Light Mode Overrides (System & Manual) ═══════════════ */
+@media (prefers-color-scheme: light) {
+  html:not([data-athenian-theme="dark"]),
+  html:not([data-athenian-theme="dark"]) body,
+  html:not([data-athenian-theme="dark"]) ytmusic-app {
+    --athenian-bg: #F3EFE6;
+    --athenian-bg-deep: #E5DDCC;
+    --athenian-surface: #E7E0D2;
+    --athenian-elevated: #DCD3C1;
+    --athenian-border: #C9BEA8;
+    --athenian-fg: #1B222C;
+    --athenian-muted: #5A6472;
+    --athenian-cyan: #1B7F91;
+    --athenian-cyan-dim: rgba(27, 127, 145, 0.28);
+    --athenian-brass: #9A7432;
+    --athenian-brass-dim: rgba(154, 116, 50, 0.50);
+    --athenian-ok: #2D8653;
+    --athenian-err: #B84242;
+
+    --athenian-nav-bg: rgba(243, 239, 230, 0.96);
+    --athenian-player-bg: rgba(243, 239, 230, 0.97);
+    --athenian-input-bg: rgba(231, 224, 210, 0.94);
+    --athenian-header-card-bg: rgba(246, 242, 233, 0.94);
+    --athenian-card-bg: rgba(231, 224, 210, 0.88);
+    --athenian-row-bg: rgba(246, 242, 233, 0.72);
+    --athenian-row-hover: rgba(220, 211, 193, 0.92);
+    --athenian-row-border: rgba(201, 190, 168, 0.78);
+    --athenian-active-tint: rgba(27, 127, 145, 0.14);
+    --athenian-active-tint-strong: rgba(27, 127, 145, 0.20);
+    --athenian-layer-tint: rgba(154, 116, 50, 0.14);
+    --athenian-hero-glow: radial-gradient(
+      ellipse at 50% 0%,
+      rgba(27, 127, 145, 0.10) 0%,
+      rgba(154, 116, 50, 0.08) 38%,
+      rgba(243, 239, 230, 0) 78%
+    );
+    --athenian-card-shadow: 0 10px 28px rgba(42, 36, 28, 0.14);
+    --athenian-accent-glow: rgba(27, 127, 145, 0.18);
+    --athenian-title-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+    --athenian-scroll-thumb: rgba(154, 116, 50, 0.42);
+
+    --svg-pcb-vert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='360' viewBox='0 0 96 360' fill='none'%3E%3Cpath d='M16 0 V90 L30 104 V210 L18 222 V360' stroke='%231B7F91' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Cpath d='M36 0 V56 L50 70 V142 L64 156 V280 L50 294 V360' stroke='%231B7F91' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M74 0 V118 L60 132 V188 L76 204 V360' stroke='%239A7432' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Cpath d='M16 146 H26 L36 136' stroke='%231B7F91' stroke-opacity='0.22' stroke-width='1.0'/%3E%3Cpath d='M64 252 H78 L86 244 V218' stroke='%231B7F91' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Ccircle cx='16' cy='90' r='2.6' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.38' stroke-width='1.1'/%3E%3Ccircle cx='30' cy='210' r='2.6' fill='%231B7F91' fill-opacity='0.26'/%3E%3Ccircle cx='50' cy='70' r='2.6' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.32' stroke-width='1.1'/%3E%3Ccircle cx='64' cy='156' r='2.4' fill='%239A7432' fill-opacity='0.28'/%3E%3Ccircle cx='76' cy='204' r='2.6' fill='%23F3EFE6' stroke='%239A7432' stroke-opacity='0.32' stroke-width='1.1'/%3E%3Ccircle cx='50' cy='294' r='2.4' fill='%231B7F91' fill-opacity='0.24'/%3E%3Ccircle cx='86' cy='218' r='2.2' fill='%231B7F91' fill-opacity='0.30'/%3E%3C/svg%3E");
+    --svg-pcb-vert-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='360' viewBox='0 0 96 360' fill='none'%3E%3Cg transform='translate(96,0) scale(-1,1)'%3E%3Cpath d='M16 0 V90 L30 104 V210 L18 222 V360' stroke='%231B7F91' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Cpath d='M36 0 V56 L50 70 V142 L64 156 V280 L50 294 V360' stroke='%231B7F91' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M74 0 V118 L60 132 V188 L76 204 V360' stroke='%239A7432' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Cpath d='M16 146 H26 L36 136' stroke='%231B7F91' stroke-opacity='0.22' stroke-width='1.0'/%3E%3Cpath d='M64 252 H78 L86 244 V218' stroke='%231B7F91' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Ccircle cx='16' cy='90' r='2.6' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.38' stroke-width='1.1'/%3E%3Ccircle cx='30' cy='210' r='2.6' fill='%231B7F91' fill-opacity='0.26'/%3E%3Ccircle cx='50' cy='70' r='2.6' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.32' stroke-width='1.1'/%3E%3Ccircle cx='64' cy='156' r='2.4' fill='%239A7432' fill-opacity='0.28'/%3E%3Ccircle cx='76' cy='204' r='2.6' fill='%23F3EFE6' stroke='%239A7432' stroke-opacity='0.32' stroke-width='1.1'/%3E%3Ccircle cx='50' cy='294' r='2.4' fill='%231B7F91' fill-opacity='0.24'/%3E%3Ccircle cx='86' cy='218' r='2.2' fill='%231B7F91' fill-opacity='0.30'/%3E%3C/g%3E%3C/svg%3E");
+    --svg-pcb-horiz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='72' viewBox='0 0 360 72' fill='none'%3E%3Cpath d='M0 18 H88 L104 34 H220 L236 18 H360' stroke='%231B7F91' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M0 54 H124 L140 38 H274 L290 54 H360' stroke='%239A7432' stroke-opacity='0.16' stroke-width='1.0'/%3E%3Cpath d='M52 18 V10 H164 L176 22' stroke='%231B7F91' stroke-opacity='0.16' stroke-width='0.9'/%3E%3Ccircle cx='88' cy='18' r='2.2' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.32' stroke-width='1'/%3E%3Ccircle cx='236' cy='18' r='2.2' fill='%231B7F91' fill-opacity='0.24'/%3E%3Ccircle cx='140' cy='38' r='2.2' fill='%23F3EFE6' stroke='%239A7432' stroke-opacity='0.30' stroke-width='1'/%3E%3Ccircle cx='290' cy='54' r='2.2' fill='%239A7432' fill-opacity='0.24'/%3E%3C/svg%3E");
+    --svg-meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8' fill='none'%3E%3Cpath d='M0 7 H10 V1 H2 V5 H6 V3 H4 M10 7 H12 V1 H22 V7 H14 V3 H18 V5 H16 M22 7 H24' stroke='%239A7432' stroke-opacity='0.60' stroke-width='0.9'/%3E%3C/svg%3E");
+    --svg-astrolabe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320' fill='none'%3E%3Ccircle cx='160' cy='160' r='148' stroke='%239A7432' stroke-opacity='0.15' stroke-width='1.2'/%3E%3Ccircle cx='160' cy='160' r='132' stroke='%231B7F91' stroke-opacity='0.13' stroke-width='0.9' stroke-dasharray='4 6'/%3E%3Ccircle cx='160' cy='160' r='96' stroke='%239A7432' stroke-opacity='0.14' stroke-width='1'/%3E%3Ccircle cx='160' cy='160' r='54' stroke='%231B7F91' stroke-opacity='0.14' stroke-width='1'/%3E%3Cellipse cx='160' cy='160' rx='132' ry='48' transform='rotate(-26 160 160)' stroke='%239A7432' stroke-opacity='0.12' stroke-width='1'/%3E%3Cellipse cx='160' cy='160' rx='132' ry='48' transform='rotate(26 160 160)' stroke='%231B7F91' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='12' y1='160' x2='308' y2='160' stroke='%231B7F91' stroke-opacity='0.11' stroke-width='0.8'/%3E%3Cline x1='160' y1='12' x2='160' y2='308' stroke='%239A7432' stroke-opacity='0.11' stroke-width='0.8'/%3E%3Ccircle cx='160' cy='160' r='6' stroke='%239A7432' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Ccircle cx='160' cy='160' r='2' fill='%231B7F91' fill-opacity='0.26'/%3E%3C/svg%3E");
+    --svg-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%239A7432' stroke-opacity='0.82' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%231B7F91' stroke-opacity='0.78' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%231B7F91'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%231B7F91'/%3E%3C/svg%3E");
+    --svg-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cg transform='translate(36,0) scale(-1,1)'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%239A7432' stroke-opacity='0.82' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%231B7F91' stroke-opacity='0.78' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%231B7F91'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%231B7F91'/%3E%3C/g%3E%3C/svg%3E");
+    --svg-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cg transform='translate(0,36) scale(1,-1)'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%239A7432' stroke-opacity='0.82' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%231B7F91' stroke-opacity='0.78' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%231B7F91'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%231B7F91'/%3E%3C/g%3E%3C/svg%3E");
+    --svg-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cg transform='translate(36,36) scale(-1,-1)'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%239A7432' stroke-opacity='0.82' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%231B7F91' stroke-opacity='0.78' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%231B7F91'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%231B7F91'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+html[data-athenian-theme="light"],
+html[data-athenian-theme="light"] body,
+html[data-athenian-theme="light"] ytmusic-app {
+  --athenian-bg: #F3EFE6;
+  --athenian-bg-deep: #E5DDCC;
+  --athenian-surface: #E7E0D2;
+  --athenian-elevated: #DCD3C1;
+  --athenian-border: #C9BEA8;
+  --athenian-fg: #1B222C;
+  --athenian-muted: #5A6472;
+  --athenian-cyan: #1B7F91;
+  --athenian-cyan-dim: rgba(27, 127, 145, 0.28);
+  --athenian-brass: #9A7432;
+  --athenian-brass-dim: rgba(154, 116, 50, 0.50);
+  --athenian-ok: #2D8653;
+  --athenian-err: #B84242;
+
+  --athenian-nav-bg: rgba(243, 239, 230, 0.96);
+  --athenian-player-bg: rgba(243, 239, 230, 0.97);
+  --athenian-input-bg: rgba(231, 224, 210, 0.94);
+  --athenian-header-card-bg: rgba(246, 242, 233, 0.94);
+  --athenian-card-bg: rgba(231, 224, 210, 0.88);
+  --athenian-row-bg: rgba(246, 242, 233, 0.72);
+  --athenian-row-hover: rgba(220, 211, 193, 0.92);
+  --athenian-row-border: rgba(201, 190, 168, 0.78);
+  --athenian-active-tint: rgba(27, 127, 145, 0.14);
+  --athenian-active-tint-strong: rgba(27, 127, 145, 0.20);
+  --athenian-layer-tint: rgba(154, 116, 50, 0.14);
+  --athenian-hero-glow: radial-gradient(
+    ellipse at 50% 0%,
+    rgba(27, 127, 145, 0.10) 0%,
+    rgba(154, 116, 50, 0.08) 38%,
+    rgba(243, 239, 230, 0) 78%
+  );
+  --athenian-card-shadow: 0 10px 28px rgba(42, 36, 28, 0.14);
+  --athenian-accent-glow: rgba(27, 127, 145, 0.18);
+  --athenian-title-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  --athenian-scroll-thumb: rgba(154, 116, 50, 0.42);
+
+  --svg-pcb-vert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='360' viewBox='0 0 96 360' fill='none'%3E%3Cpath d='M16 0 V90 L30 104 V210 L18 222 V360' stroke='%231B7F91' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Cpath d='M36 0 V56 L50 70 V142 L64 156 V280 L50 294 V360' stroke='%231B7F91' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M74 0 V118 L60 132 V188 L76 204 V360' stroke='%239A7432' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Cpath d='M16 146 H26 L36 136' stroke='%231B7F91' stroke-opacity='0.22' stroke-width='1.0'/%3E%3Cpath d='M64 252 H78 L86 244 V218' stroke='%231B7F91' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Ccircle cx='16' cy='90' r='2.6' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.38' stroke-width='1.1'/%3E%3Ccircle cx='30' cy='210' r='2.6' fill='%231B7F91' fill-opacity='0.26'/%3E%3Ccircle cx='50' cy='70' r='2.6' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.32' stroke-width='1.1'/%3E%3Ccircle cx='64' cy='156' r='2.4' fill='%239A7432' fill-opacity='0.28'/%3E%3Ccircle cx='76' cy='204' r='2.6' fill='%23F3EFE6' stroke='%239A7432' stroke-opacity='0.32' stroke-width='1.1'/%3E%3Ccircle cx='50' cy='294' r='2.4' fill='%231B7F91' fill-opacity='0.24'/%3E%3Ccircle cx='86' cy='218' r='2.2' fill='%231B7F91' fill-opacity='0.30'/%3E%3C/svg%3E");
+  --svg-pcb-vert-r: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='360' viewBox='0 0 96 360' fill='none'%3E%3Cg transform='translate(96,0) scale(-1,1)'%3E%3Cpath d='M16 0 V90 L30 104 V210 L18 222 V360' stroke='%231B7F91' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Cpath d='M36 0 V56 L50 70 V142 L64 156 V280 L50 294 V360' stroke='%231B7F91' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M74 0 V118 L60 132 V188 L76 204 V360' stroke='%239A7432' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Cpath d='M16 146 H26 L36 136' stroke='%231B7F91' stroke-opacity='0.22' stroke-width='1.0'/%3E%3Cpath d='M64 252 H78 L86 244 V218' stroke='%231B7F91' stroke-opacity='0.20' stroke-width='1.0'/%3E%3Ccircle cx='16' cy='90' r='2.6' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.38' stroke-width='1.1'/%3E%3Ccircle cx='30' cy='210' r='2.6' fill='%231B7F91' fill-opacity='0.26'/%3E%3Ccircle cx='50' cy='70' r='2.6' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.32' stroke-width='1.1'/%3E%3Ccircle cx='64' cy='156' r='2.4' fill='%239A7432' fill-opacity='0.28'/%3E%3Ccircle cx='76' cy='204' r='2.6' fill='%23F3EFE6' stroke='%239A7432' stroke-opacity='0.32' stroke-width='1.1'/%3E%3Ccircle cx='50' cy='294' r='2.4' fill='%231B7F91' fill-opacity='0.24'/%3E%3Ccircle cx='86' cy='218' r='2.2' fill='%231B7F91' fill-opacity='0.30'/%3E%3C/g%3E%3C/svg%3E");
+  --svg-pcb-horiz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='72' viewBox='0 0 360 72' fill='none'%3E%3Cpath d='M0 18 H88 L104 34 H220 L236 18 H360' stroke='%231B7F91' stroke-opacity='0.18' stroke-width='1.1'/%3E%3Cpath d='M0 54 H124 L140 38 H274 L290 54 H360' stroke='%239A7432' stroke-opacity='0.16' stroke-width='1.0'/%3E%3Cpath d='M52 18 V10 H164 L176 22' stroke='%231B7F91' stroke-opacity='0.16' stroke-width='0.9'/%3E%3Ccircle cx='88' cy='18' r='2.2' fill='%23F3EFE6' stroke='%231B7F91' stroke-opacity='0.32' stroke-width='1'/%3E%3Ccircle cx='236' cy='18' r='2.2' fill='%231B7F91' fill-opacity='0.24'/%3E%3Ccircle cx='140' cy='38' r='2.2' fill='%23F3EFE6' stroke='%239A7432' stroke-opacity='0.30' stroke-width='1'/%3E%3Ccircle cx='290' cy='54' r='2.2' fill='%239A7432' fill-opacity='0.24'/%3E%3C/svg%3E");
+  --svg-meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8' fill='none'%3E%3Cpath d='M0 7 H10 V1 H2 V5 H6 V3 H4 M10 7 H12 V1 H22 V7 H14 V3 H18 V5 H16 M22 7 H24' stroke='%239A7432' stroke-opacity='0.60' stroke-width='0.9'/%3E%3C/svg%3E");
+  --svg-astrolabe: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320' fill='none'%3E%3Ccircle cx='160' cy='160' r='148' stroke='%239A7432' stroke-opacity='0.15' stroke-width='1.2'/%3E%3Ccircle cx='160' cy='160' r='132' stroke='%231B7F91' stroke-opacity='0.13' stroke-width='0.9' stroke-dasharray='4 6'/%3E%3Ccircle cx='160' cy='160' r='96' stroke='%239A7432' stroke-opacity='0.14' stroke-width='1'/%3E%3Ccircle cx='160' cy='160' r='54' stroke='%231B7F91' stroke-opacity='0.14' stroke-width='1'/%3E%3Cellipse cx='160' cy='160' rx='132' ry='48' transform='rotate(-26 160 160)' stroke='%239A7432' stroke-opacity='0.12' stroke-width='1'/%3E%3Cellipse cx='160' cy='160' rx='132' ry='48' transform='rotate(26 160 160)' stroke='%231B7F91' stroke-opacity='0.12' stroke-width='1'/%3E%3Cline x1='12' y1='160' x2='308' y2='160' stroke='%231B7F91' stroke-opacity='0.11' stroke-width='0.8'/%3E%3Cline x1='160' y1='12' x2='160' y2='308' stroke='%239A7432' stroke-opacity='0.11' stroke-width='0.8'/%3E%3Ccircle cx='160' cy='160' r='6' stroke='%239A7432' stroke-opacity='0.24' stroke-width='1.2'/%3E%3Ccircle cx='160' cy='160' r='2' fill='%231B7F91' fill-opacity='0.26'/%3E%3C/svg%3E");
+  --svg-corner-tl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%239A7432' stroke-opacity='0.82' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%231B7F91' stroke-opacity='0.78' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%231B7F91'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%231B7F91'/%3E%3C/svg%3E");
+  --svg-corner-tr: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cg transform='translate(36,0) scale(-1,1)'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%239A7432' stroke-opacity='0.82' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%231B7F91' stroke-opacity='0.78' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%231B7F91'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%231B7F91'/%3E%3C/g%3E%3C/svg%3E");
+  --svg-corner-bl: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cg transform='translate(0,36) scale(1,-1)'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%239A7432' stroke-opacity='0.82' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%231B7F91' stroke-opacity='0.78' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%231B7F91'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%231B7F91'/%3E%3C/g%3E%3C/svg%3E");
+  --svg-corner-br: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36' fill='none'%3E%3Cg transform='translate(36,36) scale(-1,-1)'%3E%3Cpath d='M2 34 V6 L6 2 H34' stroke='%239A7432' stroke-opacity='0.82' stroke-width='1.5'/%3E%3Cpath d='M7 26 V10 L10 7 H26' stroke='%231B7F91' stroke-opacity='0.78' stroke-width='1'/%3E%3Ccircle cx='7' cy='26' r='2' fill='%231B7F91'/%3E%3Ccircle cx='26' cy='7' r='2' fill='%231B7F91'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Main Canvas with Flanking Vertical PCB Circuit Traces */
 html,
 body,
 ytmusic-app-layout,
 ytmusic-app-layout > #content {
   background-color: var(--athenian-bg) !important;
   color: var(--athenian-fg) !important;
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 ytmusic-browse-response,
@@ -126,23 +254,83 @@ ytmusic-item-section-renderer {
   color: var(--athenian-fg) !important;
 }
 
-/* Replace harsh colored hero backdrop gradients with calm Athenian glow */
 ytmusic-fullbleed-header-renderer .background-gradient,
 ytmusic-app-layout .background-gradient,
 div.background-gradient.style-scope.ytmusic-browse-response {
-  background: radial-gradient(
-    ellipse at 50% 0%,
-    rgba(79, 179, 196, 0.14) 0%,
-    rgba(200, 164, 100, 0.06) 38%,
-    rgba(13, 16, 20, 0) 78%
-  ) !important;
+  background: var(--athenian-hero-glow) !important;
 }
 
-/* Replace YouTube red brand emblem accents with Silicon Cyan */
+/* Brand Emblem & Wordmark Text Color */
 ytmusic-nav-bar .logo-container svg circle[fill="#FF0000"],
 ytmusic-nav-bar .logo-container svg path[fill="#FF0000"],
 ytmusic-nav-bar svg circle[fill="#FF0033"] {
   fill: var(--athenian-cyan) !important;
+}
+
+ytmusic-nav-bar .logo-container svg path[fill="white"],
+ytmusic-nav-bar .logo-container svg path[fill="#FFFFFF"],
+ytmusic-nav-bar .logo-container svg path[fill="#fff"] {
+  fill: var(--athenian-fg) !important;
+}
+
+#athenian-mode-toggle {
+  background: var(--athenian-input-bg) !important;
+  color: var(--athenian-brass) !important;
+  border: 1px solid var(--athenian-brass-dim) !important;
+  border-radius: 5px !important;
+  padding: 5px 10px !important;
+  margin-right: 10px !important;
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: border-color 140ms ease, background-color 140ms ease !important;
+}
+
+#athenian-mode-toggle:hover {
+  background: var(--athenian-elevated) !important;
+  border-color: var(--athenian-cyan) !important;
+  color: var(--athenian-cyan) !important;
+}
+
+/* Right-to-Left Dawn / Dusk Sweep Overlay */
+@keyframes athenian-sweep-rtl {
+  from { transform: translateX(115vw); }
+  to   { transform: translateX(-25vw); }
+}
+
+#athenian-ytm-sweep {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 24vw !important;
+  height: 100vh !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+  animation: athenian-sweep-rtl 620ms cubic-bezier(0.65, 0, 0.35, 1) forwards !important;
+}
+
+#athenian-ytm-sweep.sweep-to-light {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255, 206, 115, 0.48) 32%,
+    rgba(255, 244, 214, 0.85) 50%,
+    rgba(243, 239, 230, 0.40) 74%,
+    transparent 100%
+  ) !important;
+}
+
+#athenian-ytm-sweep.sweep-to-dark {
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(18, 28, 42, 0.56) 32%,
+    rgba(143, 240, 255, 0.72) 50%,
+    rgba(13, 16, 20, 0.44) 74%,
+    transparent 100%
+  ) !important;
 }
 
 /* Typography */
@@ -176,10 +364,10 @@ span.time-info.style-scope.ytmusic-player-bar {
   color: var(--athenian-muted) !important;
 }
 
-/* Top Navigation Bar + Horizontal PCB Traces + Repeating Brass Meander Frieze */
+/* Top Navigation Bar + Horizontal PCB Traces + Repeating Meander Frieze */
 ytmusic-nav-bar,
 #nav-bar-background {
-  background-color: rgba(21, 26, 34, 0.96) !important;
+  background-color: var(--athenian-nav-bg) !important;
   background-image: var(--svg-pcb-horiz) !important;
   background-repeat: repeat-x !important;
   background-position: left center !important;
@@ -209,7 +397,7 @@ ytmusic-nav-bar #nav-bar-divider {
 ytmusic-search-box,
 ytmusic-search-box .search-container,
 ytmusic-search-box .search-box {
-  background: rgba(13, 16, 20, 0.92) !important;
+  background: var(--athenian-input-bg) !important;
   border: 1px solid var(--athenian-border) !important;
   border-radius: 6px !important;
   color: var(--athenian-fg) !important;
@@ -238,7 +426,7 @@ ytmusic-search-suggestions-section,
   border-radius: 6px !important;
 }
 
-/* Left Sidebar / Guide with Vertical Cyan & Brass PCB Column Traces */
+/* Left Sidebar / Guide with Vertical PCB Column Traces */
 #guide-wrapper,
 #guide-content,
 ytmusic-guide-renderer,
@@ -264,12 +452,12 @@ ytmusic-guide-entry-renderer a {
 }
 
 ytmusic-guide-entry-renderer:hover tp-yt-paper-item {
-  background: rgba(28, 35, 46, 0.88) !important;
+  background: var(--athenian-row-hover) !important;
   color: var(--athenian-fg) !important;
 }
 
 ytmusic-guide-entry-renderer[active] tp-yt-paper-item {
-  background: rgba(79, 179, 196, 0.14) !important;
+  background: var(--athenian-active-tint) !important;
   color: var(--athenian-fg) !important;
   border-left: 2px solid var(--athenian-cyan) !important;
 }
@@ -278,11 +466,11 @@ ytmusic-guide-entry-renderer[active] .guide-icon {
   color: var(--athenian-brass) !important;
 }
 
-/* Athenian Sanctuary Playlist Header Card (Corner Brackets + PCB Traces + Astrolabe) */
+/* Athenian Sanctuary Playlist Header Card */
 ytmusic-responsive-header-renderer,
 ytmusic-detail-header-renderer {
   position: relative !important;
-  background-color: rgba(21, 26, 34, 0.90) !important;
+  background-color: var(--athenian-header-card-bg) !important;
   background-image:
     var(--svg-corner-tl),
     var(--svg-corner-tr),
@@ -315,14 +503,14 @@ ytmusic-detail-header-renderer {
   border-radius: 10px !important;
   padding: 24px 28px !important;
   margin-bottom: 20px !important;
-  box-shadow: 0 12px 32px rgba(5, 7, 9, 0.55) !important;
+  box-shadow: var(--athenian-card-shadow) !important;
 }
 
 ytmusic-responsive-header-renderer ytmusic-thumbnail-renderer,
 ytmusic-detail-header-renderer ytmusic-thumbnail-renderer {
   border: 2px solid var(--athenian-brass) !important;
   border-radius: 8px !important;
-  box-shadow: 0 0 24px rgba(79, 179, 196, 0.18) !important;
+  box-shadow: 0 0 24px var(--athenian-accent-glow) !important;
   overflow: hidden !important;
 }
 
@@ -330,7 +518,7 @@ ytmusic-responsive-header-renderer h1,
 ytmusic-detail-header-renderer .title {
   color: var(--athenian-fg) !important;
   font-family: "Cinzel", serif !important;
-  text-shadow: 0 2px 12px rgba(79, 179, 196, 0.22) !important;
+  text-shadow: var(--athenian-title-shadow) !important;
 }
 
 /* Primary Play & Shuffle Action Buttons */
@@ -371,14 +559,14 @@ ytmusic-chip-cloud-chip-renderer:hover a.ytmusic-chip-cloud-chip-renderer {
 }
 
 ytmusic-chip-cloud-chip-renderer[is-selected] a.ytmusic-chip-cloud-chip-renderer {
-  background: rgba(79, 179, 196, 0.18) !important;
+  background: var(--athenian-active-tint-strong) !important;
   border-color: var(--athenian-cyan) !important;
   color: var(--athenian-cyan) !important;
 }
 
 /* Album / Playlist Cards */
 ytmusic-two-row-item-renderer {
-  background: rgba(21, 26, 34, 0.80) !important;
+  background: var(--athenian-card-bg) !important;
   border: 1px solid var(--athenian-border) !important;
   border-radius: 8px !important;
   padding: 10px !important;
@@ -396,19 +584,19 @@ ytmusic-two-row-item-renderer .image-wrapper {
   overflow: hidden !important;
 }
 
-/* Track List Rows with Cyan Left Accent Bar */
+/* Track List Rows with Accent Bar */
 ytmusic-responsive-list-item-renderer {
-  background: rgba(21, 26, 34, 0.45) !important;
+  background: var(--athenian-row-bg) !important;
   border-radius: 6px !important;
   border-left: 2px solid transparent !important;
-  border-bottom: 1px solid rgba(35, 42, 54, 0.72) !important;
+  border-bottom: 1px solid var(--athenian-row-border) !important;
   margin-bottom: 2px !important;
   padding-left: 6px !important;
   transition: background-color 120ms ease, border-color 120ms ease !important;
 }
 
 ytmusic-responsive-list-item-renderer:hover {
-  background: rgba(28, 35, 46, 0.90) !important;
+  background: var(--athenian-row-hover) !important;
   border-left: 2px solid var(--athenian-cyan) !important;
 }
 
@@ -418,7 +606,7 @@ ytmusic-responsive-list-item-renderer .title {
 
 ytmusic-responsive-list-item-renderer[play-button-state="playing"],
 ytmusic-responsive-list-item-renderer[play-button-state="paused"] {
-  background: rgba(79, 179, 196, 0.12) !important;
+  background: var(--athenian-active-tint) !important;
   border-left: 2px solid var(--athenian-cyan) !important;
   border-bottom-color: var(--athenian-brass-dim) !important;
 }
@@ -427,10 +615,10 @@ ytmusic-responsive-list-item-renderer[play-button-state="playing"] .title {
   color: var(--athenian-cyan) !important;
 }
 
-/* Bottom Player Bar + Horizontal PCB Traces + Repeating Brass Meander Frieze */
+/* Bottom Player Bar + Horizontal PCB Traces + Repeating Meander Frieze */
 ytmusic-player-bar,
 #player-bar-background {
-  background-color: rgba(21, 26, 34, 0.97) !important;
+  background-color: var(--athenian-player-bg) !important;
   background-image: var(--svg-pcb-horiz) !important;
   background-repeat: repeat-x !important;
   background-position: left center !important;
@@ -467,16 +655,16 @@ ytmusic-player-bar yt-icon-button:hover {
   color: var(--athenian-cyan) !important;
 }
 
-/* Progress & Volume Sliders (Silicon Cyan Bar + Aged Brass Knob) */
+/* Progress & Volume Sliders */
 #progress-bar,
 #volume-slider,
 tp-yt-paper-slider {
-  --paper-slider-active-color: #4FB3C4 !important;
-  --paper-slider-secondary-color: rgba(79, 179, 196, 0.30) !important;
-  --paper-slider-container-color: #232A36 !important;
-  --paper-slider-knob-color: #C8A464 !important;
-  --paper-slider-knob-start-color: #C8A464 !important;
-  --paper-slider-knob-start-border-color: #4FB3C4 !important;
+  --paper-slider-active-color: var(--athenian-cyan) !important;
+  --paper-slider-secondary-color: var(--athenian-cyan-dim) !important;
+  --paper-slider-container-color: var(--athenian-border) !important;
+  --paper-slider-knob-color: var(--athenian-brass) !important;
+  --paper-slider-knob-start-color: var(--athenian-brass) !important;
+  --paper-slider-knob-start-border-color: var(--athenian-cyan) !important;
 }
 
 #progress-bar #sliderKnobInner,
@@ -485,7 +673,7 @@ tp-yt-paper-slider {
   border: 2px solid var(--athenian-cyan) !important;
 }
 
-/* Player Page (Flanking PCB Traces + Astrolabe Watermark behind Album Art) */
+/* Player Page */
 ytmusic-player-page {
   background-color: var(--athenian-bg) !important;
   background-image:
@@ -506,7 +694,7 @@ ytmusic-player-page #main-panel {
 ytmusic-player-page #player {
   border: 2px solid var(--athenian-brass-dim) !important;
   border-radius: 10px !important;
-  box-shadow: 0 0 36px rgba(79, 179, 196, 0.14) !important;
+  box-shadow: 0 0 36px var(--athenian-accent-glow) !important;
   overflow: hidden !important;
 }
 
@@ -521,7 +709,7 @@ ytmusic-description-shelf-renderer {
 ytmusic-player-queue-item {
   border-radius: 5px !important;
   border-left: 2px solid transparent !important;
-  background: rgba(21, 26, 34, 0.42) !important;
+  background: var(--athenian-row-bg) !important;
   margin-bottom: 2px !important;
 }
 
@@ -531,7 +719,7 @@ ytmusic-player-queue-item:hover {
 }
 
 ytmusic-player-queue-item[selected] {
-  background: rgba(79, 179, 196, 0.14) !important;
+  background: var(--athenian-active-tint) !important;
   border-left: 2px solid var(--athenian-cyan) !important;
 }
 
@@ -566,7 +754,7 @@ ytmusic-toggle-menu-service-item-renderer:hover {
   background: var(--athenian-elevated) !important;
 }
 
-/* Slim Obsidian & Brass Scrollbars */
+/* Slim Scrollbars */
 ::-webkit-scrollbar {
   width: 7px !important;
   height: 7px !important;
@@ -577,7 +765,7 @@ ytmusic-toggle-menu-service-item-renderer:hover {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(200, 164, 100, 0.36) !important;
+  background: var(--athenian-scroll-thumb) !important;
   border-radius: 4px !important;
 }
 

@@ -68,16 +68,26 @@ if [[ -f "$HOME/.config/hypr/hyprlock-${TARGET}.conf" ]]; then
     cp -f "$HOME/.config/hypr/hyprlock-${TARGET}.conf" "$HOME/.config/hypr/hyprlock.conf"
 fi
 
-# 4. GTK4 / Nautilus theme & GNOME color-scheme preference
+# 4. GTK4 / Nautilus theme, YouTube Music desktop icon & GNOME color-scheme preference
 if [[ -f "$HOME/.config/gtk-4.0/gtk-${TARGET}-theme.css" ]]; then
     cp -f "$HOME/.config/gtk-4.0/gtk-${TARGET}-theme.css" "$HOME/.config/gtk-4.0/gtk.css"
     ln -sf "$HOME/.config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk-dark.css"
 fi
+if [[ "$TARGET" == "light" && -f "$ASSETS_DIR/icons-light/ytmusic.png" ]]; then
+    cp -f "$ASSETS_DIR/icons-light/ytmusic.png" "$ASSETS_DIR/ytmusic_active.png"
+elif [[ -f "$ASSETS_DIR/icons/ytmusic.png" ]]; then
+    cp -f "$ASSETS_DIR/icons/ytmusic.png" "$ASSETS_DIR/ytmusic_active.png"
+fi
+if [[ -f "$HOME/.local/share/applications/youtube-music.desktop" ]]; then
+    touch "$HOME/.local/share/applications/youtube-music.desktop" 2>/dev/null || true
+fi
 if command -v gsettings >/dev/null 2>&1; then
     if [[ "$TARGET" == "light" ]]; then
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita' 2>/dev/null || true
     else
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null || true
     fi
 fi
 
