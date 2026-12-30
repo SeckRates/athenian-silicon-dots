@@ -53,14 +53,14 @@
       <stop offset="100%" stop-color="#CFC5B2"/>
     </linearGradient>
     <linearGradient id="pcbCyanUp" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#4FB3C4" stop-opacity="0.25"/>
-      <stop offset="70%" stop-color="#4FB3C4" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="#8FF0FF" stop-opacity="1"/>
+      <stop offset="0%" stop-color="#1B7F91" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#4FB3C4" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#68D8EB" stop-opacity="1"/>
     </linearGradient>
     <linearGradient id="pcbCyanDown" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4FB3C4" stop-opacity="0.25"/>
-      <stop offset="70%" stop-color="#4FB3C4" stop-opacity="0.82"/>
-      <stop offset="100%" stop-color="#8FF0FF" stop-opacity="1"/>
+      <stop offset="0%" stop-color="#1B7F91" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#4FB3C4" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#68D8EB" stop-opacity="1"/>
     </linearGradient>
     <filter id="cyanGlow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="1.4" result="blur"/>
@@ -126,13 +126,13 @@
     <circle cx="175" cy="25" r="2.6" fill="#8FF0FF" filter="url(#cyanGlow)"/>
   </g>
 
-  <!-- ══ Dark Basalt Side Columns (y=192..652) ══ -->
+  <!-- ══ Light Cream-Marble Side Columns (y=192..652) ══ -->
   <!-- Left Column (x=10..34, center x=22) -->
   <g>
-    <rect x="10" y="192" width="24" height="448" fill="url(#basaltCol)" stroke="#3B4754" stroke-width="1"/>
-    <!-- Subtle dark vertical bevel highlights -->
-    <line x1="12" y1="194" x2="12" y2="638" stroke="#4D5C6B" stroke-opacity="0.45" stroke-width="0.8"/>
-    <line x1="32" y1="194" x2="32" y2="638" stroke="#080A0D" stroke-opacity="0.8" stroke-width="1"/>
+    <rect x="10" y="192" width="24" height="448" fill="url(#marbleColL)" stroke="#4E463A" stroke-width="1"/>
+    <!-- Subtle light-marble vertical bevel highlights -->
+    <line x1="12" y1="194" x2="12" y2="638" stroke="#F6F2E8" stroke-opacity="0.65" stroke-width="0.9"/>
+    <line x1="32" y1="194" x2="32" y2="638" stroke="#6B6253" stroke-opacity="0.6" stroke-width="1"/>
     <!-- Symmetrical top glowing cyan PCB trace bundle (center x=22) -->
     <g filter="url(#cyanGlow)" stroke="url(#pcbCyanDown)" stroke-width="1.15" fill="none">
       <path d="M 22 196 V 330"/>
@@ -158,10 +158,10 @@
 
   <!-- Right Column (x=316..340, center x=328) -->
   <g>
-    <rect x="316" y="192" width="24" height="448" fill="url(#basaltCol)" stroke="#3B4754" stroke-width="1"/>
-    <!-- Subtle dark vertical bevel highlights -->
-    <line x1="318" y1="194" x2="318" y2="638" stroke="#080A0D" stroke-opacity="0.8" stroke-width="1"/>
-    <line x1="338" y1="194" x2="338" y2="638" stroke="#4D5C6B" stroke-opacity="0.45" stroke-width="0.8"/>
+    <rect x="316" y="192" width="24" height="448" fill="url(#marbleColR)" stroke="#4E463A" stroke-width="1"/>
+    <!-- Subtle light-marble vertical bevel highlights -->
+    <line x1="318" y1="194" x2="318" y2="638" stroke="#6B6253" stroke-opacity="0.6" stroke-width="1"/>
+    <line x1="338" y1="194" x2="338" y2="638" stroke="#F6F2E8" stroke-opacity="0.65" stroke-width="0.9"/>
     <!-- Symmetrical top glowing cyan PCB trace bundle (center x=328) -->
     <g filter="url(#cyanGlow)" stroke="url(#pcbCyanDown)" stroke-width="1.15" fill="none">
       <path d="M 328 196 V 330"/>

@@ -39,7 +39,7 @@ QtObject {
     readonly property string nowPlayingPng: assetsDir + "now_playing_icon.png"
     readonly property string notifEmblemPng: assetsDir + (isLight ? "notif_emblem_light.png" : "notif_emblem_dark.png")
     readonly property string notifFrameSvg: svgDir + (isLight ? "notif_frame_light.svg" : "notif_frame_dark.svg")
-    readonly property string socratesPng: assetsDir + "socrates_arch.png"
+    readonly property string socratesPng: assetsDir + (isLight ? "socrates_arch_light.png" : "socrates_arch.png")
     readonly property string marbleGrainPng: assetsDir + (isLight ? "marble_grain_light.jpg" : "marble_grain.png")
     readonly property string wallpaperPng: assetsDir + (isLight ? "colonnade_wallpaper_light.jpg" : "colonnade_wallpaper.png")
     readonly property string archLogoPng: assetsDir + "arch_silicon_logo.png"
