@@ -9,6 +9,9 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 ### Triptych Dashboard (`Super`)
 ![Athenian Silicon Triptych Dashboard](previews/triptych-dashboard.png)
 
+### Triptych Dashboard — Light Mode (`Super + Shift + T`)
+![Athenian Silicon Triptych Dashboard Light Mode](previews/triptych-dashboard-light.png)
+
 ### Desktop Colonnade & Vitrail Frame
 ![Colonnade Desktop & Vitrail Frame](previews/desktop-colonnade.jpg)
 
