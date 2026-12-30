@@ -12,10 +12,10 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 ### Desktop Colonnade & Vitrail Frame
 ![Colonnade Desktop & Vitrail Frame](previews/desktop-colonnade.jpg)
 
-### Carved Stone Pillar Dock & Custom Medallion Icons
-| Pillar Dock | Custom App Icons |
-| :---: | :---: |
-| <img src="previews/pillar-dock.png" alt="Carved Stone Pillar Dock" height="420" /> | <img src="previews/custom-icons.png" alt="13 Custom Greco-Silicon Medallion Icons" height="420" /> |
+### Carved Stone Pillar Dock & Custom Medallion Icons (Dark & Light)
+| Pillar Dock | Dark App Icons | Light App Icons |
+| :---: | :---: | :---: |
+| <img src="previews/pillar-dock.png" alt="Carved Stone Pillar Dock" height="360" /> | <img src="previews/custom-icons.png" alt="13 Custom Dark Greco-Silicon Medallion Icons" height="360" /> | <img src="previews/custom-icons-light.png" alt="13 Custom Light Greco-Silicon Medallion Icons" height="360" /> |
 
 ## What's Included
 
@@ -45,6 +45,7 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 | `Super` (tap) / `Super + Space` / `Ctrl + Alt + Delete` | Toggle Triptych Dashboard |
 | `Super + D` / `Super + Alt + D` | Pediment Launcher / Rofi fallback |
 | `Super + B` | Toggle Pillar Dock & Vitrail Frame |
+| `Super + Shift + T` | Toggle Dark ↔ Light Mode live (Quickshell, wallpaper, Hyprlock, GTK4, Kitty) |
 | `Super + Return` / `Super + E` | Kitty terminal / Nautilus (Files) |
 | `Super + 1..6` | Switch paired scenes on both monitors |
 | `Super + Shift + 1..6` | Move window to paired scene (auto-floats on `06: FFA`) |

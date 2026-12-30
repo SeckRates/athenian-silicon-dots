@@ -47,17 +47,17 @@ PanelWindow {
     }
 
     readonly property var pinnedApps: [
-        { name: "Chrome", sub: "WEB BROWSER", cmd: ["google-chrome-stable"], iconPng: Theme.iconsDir + "chrome.png" },
-        { name: "Kitty", sub: "TERMINAL EMULATOR", cmd: ["kitty"], iconPng: Theme.iconsDir + "kitty.png" },
-        { name: "OBS Studio", sub: "STREAMING", cmd: ["obs"], iconPng: Theme.iconsDir + "obs.png" },
-        { name: "VS Code", sub: "CODE EDITOR", cmd: ["code"], iconPng: Theme.iconsDir + "vscode.png" },
-        { name: "Files", sub: "FILE MANAGER", cmd: ["nautilus"], iconPng: Theme.iconsDir + "yazi.png" },
-        { name: "Vesktop", sub: "COMMUNICATION (DISCORD)", cmd: ["vesktop"], iconPng: Theme.iconsDir + "vesktop.png" },
-        { name: "Docker Mgr", sub: "CONTAINERS", cmd: ["kitty", "sh", "-c", "docker ps -a; exec zsh"], iconPng: Theme.iconsDir + "docker.png" },
-        { name: "Hubstaff", sub: "TIME TRACKER", cmd: ["sh", "-c", "cd \"$HOME/.local/bin/hubstaff\" && ./HubstaffClient.bin.x86_64"], iconPng: Theme.iconsDir + "hubstaff.png" },
-        { name: "Slack", sub: "TEAM COMMUNICATION", cmd: ["flatpak", "run", "com.slack.Slack"], iconPng: Theme.iconsDir + "slack.png" },
-        { name: "Spotify", sub: "MUSIC STREAMING", cmd: ["flatpak", "run", "com.spotify.Client"], icon: "", iconPng: Theme.iconsDir + "spotify.png" },
-        { name: "YouTube Music", sub: "MUSIC STREAMING", cmd: ["google-chrome-stable", "--app=https://music.youtube.com/playlist?list=PLfUxJtuBlb0o"], icon: "󰝚", iconPng: Theme.iconsDir + "ytmusic.png" }
+        { name: "Chrome", sub: "WEB BROWSER", cmd: ["google-chrome-stable"], iconFile: "chrome.png" },
+        { name: "Kitty", sub: "TERMINAL EMULATOR", cmd: ["kitty"], iconFile: "kitty.png" },
+        { name: "OBS Studio", sub: "STREAMING", cmd: ["obs"], iconFile: "obs.png" },
+        { name: "VS Code", sub: "CODE EDITOR", cmd: ["code"], iconFile: "vscode.png" },
+        { name: "Files", sub: "FILE MANAGER", cmd: ["nautilus"], iconFile: "yazi.png" },
+        { name: "Vesktop", sub: "COMMUNICATION (DISCORD)", cmd: ["vesktop"], iconFile: "vesktop.png" },
+        { name: "Docker Mgr", sub: "CONTAINERS", cmd: ["kitty", "sh", "-c", "docker ps -a; exec zsh"], iconFile: "docker.png" },
+        { name: "Hubstaff", sub: "TIME TRACKER", cmd: ["sh", "-c", "cd \"$HOME/.local/bin/hubstaff\" && ./HubstaffClient.bin.x86_64"], iconFile: "hubstaff.png" },
+        { name: "Slack", sub: "TEAM COMMUNICATION", cmd: ["flatpak", "run", "com.slack.Slack"], iconFile: "slack.png" },
+        { name: "Spotify", sub: "MUSIC STREAMING", cmd: ["flatpak", "run", "com.spotify.Client"], icon: "", iconFile: "spotify.png" },
+        { name: "YouTube Music", sub: "MUSIC STREAMING", cmd: ["google-chrome-stable", "--app=https://music.youtube.com/playlist?list=PLfUxJtuBlb0o"], icon: "󰝚", iconFile: "ytmusic.png" }
     ]
 
     function filteredApps() {
@@ -101,7 +101,7 @@ PanelWindow {
         // Light obsidian vignette so Triptych cards pop while pillars stay clearly visible
         Rectangle {
             anchors.fill: parent
-            color: Qt.rgba(8/255, 10/255, 14/255, 0.28)
+            color: Theme.isLight ? Qt.rgba(245/255, 240/255, 230/255, 0.22) : Qt.rgba(8/255, 10/255, 14/255, 0.28)
         }
 
         // Subtle seamless marble texture overlay
@@ -280,7 +280,7 @@ PanelWindow {
                                 spacing: 12
 
                                 Item {
-                                    readonly property bool hasPng: Boolean(modelData.iconPng)
+                                    readonly property bool hasPng: Boolean(modelData.iconFile)
                                     Layout.preferredWidth: 36
                                     Layout.preferredHeight: 36
                                     scale: appRow.isActive ? 1.18 : 1.0
@@ -298,7 +298,7 @@ PanelWindow {
 
                                     Image {
                                         visible: parent.hasPng
-                                        source: modelData.iconPng || ""
+                                        source: modelData.iconFile ? (Theme.iconsDir + modelData.iconFile) : ""
                                         anchors.fill: parent
                                         fillMode: Image.PreserveAspectFit
                                         smooth: true
@@ -497,6 +497,7 @@ PanelWindow {
                                         { icon: "", tip: "Term", cmd: ["kitty"] },
                                         { icon: "󰒓", tip: "Sys", cmd: ["kitty", "btop"] },
                                         { icon: "󰖟", tip: "Web", cmd: ["google-chrome-stable"] },
+                                        { icon: Theme.isLight ? "󰖙" : "󰖔", tip: "Theme", keepOpen: true, cmd: [Quickshell.env("HOME") + "/.config/hypr/scripts/toggle_theme.sh", "toggle"] },
                                         { icon: "", tip: "GNOME", cmd: [Quickshell.env("HOME") + "/.config/hypr/scripts/switch_to_gnome.sh"] },
                                         { icon: "󰍃", tip: "Logout", cmd: ["hyprctl", "dispatch", "hl.dsp.exit()"] },
                                         { icon: "⏻", tip: "Pwr", cmd: ["systemctl", "poweroff"], danger: true }
@@ -529,7 +530,7 @@ PanelWindow {
                                             cursorShape: Qt.PointingHandCursor
                                             onClicked: {
                                                 Quickshell.execDetached(modelData.cmd)
-                                                dash.shown = false
+                                                if (!modelData.keepOpen) dash.shown = false
                                             }
                                         }
                                     }

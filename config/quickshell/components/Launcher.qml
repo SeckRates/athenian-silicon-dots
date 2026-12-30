@@ -27,23 +27,23 @@ PanelWindow {
     property int selectedIndex: 0
 
     readonly property var catalog: [
-        { name: "Chrome", sub: "WEB BROWSER", exec: "google-chrome-stable", ws: "02: SEO", gpu: "VA-API Ready", icon: "󰖟", iconPng: Theme.iconsDir + "chrome.png" },
-        { name: "Kitty", sub: "TERMINAL EMULATOR", exec: "kitty", ws: "Active", gpu: "OpenGL / Wayland", icon: "", iconPng: Theme.iconsDir + "kitty.png" },
-        { name: "OBS Studio", sub: "STREAMING", exec: "obs", ws: "04: GFX", gpu: "NVENC Ready", icon: "󰕧", iconPng: Theme.iconsDir + "obs.png" },
-        { name: "VS Code", sub: "CODE EDITOR", exec: "code", ws: "01: DEV (240Hz)", gpu: "Wayland Ready", icon: "󰨞", iconPng: Theme.iconsDir + "vscode.png" },
-        { name: "Files", sub: "FILE MANAGER", exec: "nautilus", ws: "Active", gpu: "GTK4 / Wayland", icon: "󰉋", iconPng: Theme.iconsDir + "yazi.png" },
-        { name: "Vesktop", sub: "COMMUNICATION (DISCORD)", exec: "vesktop", ws: "06: COMM (LG 32\")", gpu: "Wayland Ready", icon: "󰙯", iconPng: Theme.iconsDir + "vesktop.png" },
-        { name: "Docker Mgr", sub: "CONTAINERS", exec: "kitty sh -c 'docker ps -a; exec zsh'", ws: "03: LAB", gpu: "Docker Engine", icon: "", iconPng: Theme.iconsDir + "docker.png" },
-        { name: "Hubstaff", sub: "TIME TRACKER", exec: "cd \"$HOME/.local/bin/hubstaff\" && ./HubstaffClient.bin.x86_64", ws: "06: COMM (LG 32\")", gpu: "Desktop Client", icon: "󱑆", iconPng: Theme.iconsDir + "hubstaff.png" },
-        { name: "Slack", sub: "TEAM COMMUNICATION", exec: "flatpak run com.slack.Slack", ws: "06: COMM (LG 32\")", gpu: "Flatpak / Wayland", icon: "󰒱", iconPng: Theme.iconsDir + "slack.png" },
-        { name: "Spotify", sub: "MUSIC STREAMING", exec: "flatpak run com.spotify.Client", ws: "06: COMM (LG 32\")", gpu: "Flatpak / MPRIS", icon: "", iconPng: Theme.iconsDir + "spotify.png" },
-        { name: "YouTube Music", sub: "MUSIC STREAMING", exec: "google-chrome-stable --app=https://music.youtube.com/playlist?list=PLfUxJtuBlb0o", ws: "06: COMM (LG 32\")", gpu: "Chrome App / MPRIS", icon: "󰝚", iconPng: Theme.iconsDir + "ytmusic.png" },
-        { name: "Antigravity IDE", sub: "DEVELOPMENT • PIN 01:DEV", exec: "antigravity", ws: "01: DEV (240Hz)", gpu: "RTX 3070 Ready", icon: "󰅩", iconPng: "" },
-        { name: "Aseprite", sub: "PIXEL ART • PIN 04:GFX", exec: "aseprite", ws: "04: GFX", gpu: "RTX 3070 Ready", icon: "󰏘", iconPng: "" },
-        { name: "Blender", sub: "3D MODELING • PIN 04:GFX", exec: "blender", ws: "04: GFX", gpu: "CUDA / OptiX", icon: "󰂫", iconPng: "" },
-        { name: "btop++", sub: "SYSTEM MONITOR", exec: "kitty btop", ws: "03: LAB", gpu: "CUDA Probe", icon: "󰍛", iconPng: "" },
-        { name: "Albion Online", sub: "GAMING • DIRECT SCANOUT", exec: "albion-online", ws: "05: PLAY (Tearing)", gpu: "RTX 3070 240Hz", icon: "󰊗", iconPng: "" },
-        { name: "Yazi (Terminal)", sub: "CLI FILE MANAGER", exec: "kitty --title \"kitty: yazi\" yazi", ws: "Active", gpu: "Kitty Graphics", icon: "󰉋", iconPng: "" }
+        { name: "Chrome", sub: "WEB BROWSER", exec: "google-chrome-stable", ws: "02: SEO", gpu: "VA-API Ready", icon: "󰖟", iconFile: "chrome.png" },
+        { name: "Kitty", sub: "TERMINAL EMULATOR", exec: "kitty", ws: "Active", gpu: "OpenGL / Wayland", icon: "", iconFile: "kitty.png" },
+        { name: "OBS Studio", sub: "STREAMING", exec: "obs", ws: "04: GFX", gpu: "NVENC Ready", icon: "󰕧", iconFile: "obs.png" },
+        { name: "VS Code", sub: "CODE EDITOR", exec: "code", ws: "01: DEV (240Hz)", gpu: "Wayland Ready", icon: "󰨞", iconFile: "vscode.png" },
+        { name: "Files", sub: "FILE MANAGER", exec: "nautilus", ws: "Active", gpu: "GTK4 / Wayland", icon: "󰉋", iconFile: "yazi.png" },
+        { name: "Vesktop", sub: "COMMUNICATION (DISCORD)", exec: "vesktop", ws: "06: COMM (LG 32\")", gpu: "Wayland Ready", icon: "󰙯", iconFile: "vesktop.png" },
+        { name: "Docker Mgr", sub: "CONTAINERS", exec: "kitty sh -c 'docker ps -a; exec zsh'", ws: "03: LAB", gpu: "Docker Engine", icon: "", iconFile: "docker.png" },
+        { name: "Hubstaff", sub: "TIME TRACKER", exec: "cd \"$HOME/.local/bin/hubstaff\" && ./HubstaffClient.bin.x86_64", ws: "06: COMM (LG 32\")", gpu: "Desktop Client", icon: "󱑆", iconFile: "hubstaff.png" },
+        { name: "Slack", sub: "TEAM COMMUNICATION", exec: "flatpak run com.slack.Slack", ws: "06: COMM (LG 32\")", gpu: "Flatpak / Wayland", icon: "󰒱", iconFile: "slack.png" },
+        { name: "Spotify", sub: "MUSIC STREAMING", exec: "flatpak run com.spotify.Client", ws: "06: COMM (LG 32\")", gpu: "Flatpak / MPRIS", icon: "", iconFile: "spotify.png" },
+        { name: "YouTube Music", sub: "MUSIC STREAMING", exec: "google-chrome-stable --app=https://music.youtube.com/playlist?list=PLfUxJtuBlb0o", ws: "06: COMM (LG 32\")", gpu: "Chrome App / MPRIS", icon: "󰝚", iconFile: "ytmusic.png" },
+        { name: "Antigravity IDE", sub: "DEVELOPMENT • PIN 01:DEV", exec: "antigravity", ws: "01: DEV (240Hz)", gpu: "RTX 3070 Ready", icon: "󰅩", iconFile: "" },
+        { name: "Aseprite", sub: "PIXEL ART • PIN 04:GFX", exec: "aseprite", ws: "04: GFX", gpu: "RTX 3070 Ready", icon: "󰏘", iconFile: "" },
+        { name: "Blender", sub: "3D MODELING • PIN 04:GFX", exec: "blender", ws: "04: GFX", gpu: "CUDA / OptiX", icon: "󰂫", iconFile: "" },
+        { name: "btop++", sub: "SYSTEM MONITOR", exec: "kitty btop", ws: "03: LAB", gpu: "CUDA Probe", icon: "󰍛", iconFile: "" },
+        { name: "Albion Online", sub: "GAMING • DIRECT SCANOUT", exec: "albion-online", ws: "05: PLAY (Tearing)", gpu: "RTX 3070 240Hz", icon: "󰊗", iconFile: "" },
+        { name: "Yazi (Terminal)", sub: "CLI FILE MANAGER", exec: "kitty --title \"kitty: yazi\" yazi", ws: "Active", gpu: "Kitty Graphics", icon: "󰉋", iconFile: "" }
     ]
 
     function results() {
@@ -285,7 +285,7 @@ PanelWindow {
                                 spacing: 12
 
                                 Rectangle {
-                                    readonly property bool hasPng: Boolean(modelData.iconPng)
+                                    readonly property bool hasPng: Boolean(modelData.iconFile)
                                     Layout.preferredWidth: 36
                                     Layout.preferredHeight: 36
                                     radius: 4
@@ -305,7 +305,7 @@ PanelWindow {
 
                                     Image {
                                         visible: parent.hasPng
-                                        source: modelData.iconPng || ""
+                                        source: modelData.iconFile ? (Theme.iconsDir + modelData.iconFile) : ""
                                         anchors.fill: parent
                                         fillMode: Image.PreserveAspectFit
                                         smooth: true
@@ -408,7 +408,7 @@ PanelWindow {
                             visible: previewCard.activeItem !== null
 
                             Image {
-                                source: (previewCard.activeItem && previewCard.activeItem.iconPng) ? previewCard.activeItem.iconPng : Theme.medallionPng
+                                source: (previewCard.activeItem && previewCard.activeItem.iconFile) ? (Theme.iconsDir + previewCard.activeItem.iconFile) : Theme.medallionPng
                                 Layout.alignment: Qt.AlignHCenter
                                 Layout.preferredWidth: 84
                                 Layout.preferredHeight: 84

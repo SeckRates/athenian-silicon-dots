@@ -52,7 +52,7 @@ PanelWindow {
         x: (Theme.dockWidth - width) / 2 + (dock.popActive ? 24 : 0)
         y: dock.popCenterY - height / 2
         scale: dock.popActive ? 1.24 : 1.0
-        color: "#F5151A22"
+        color: Theme.isLight ? "#F5EFEADE" : "#F5151A22"
         border.color: Theme.accentBrass
         border.width: 1.5
         opacity: dock.popActive ? 1.0 : 0.0
@@ -75,7 +75,7 @@ PanelWindow {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         width: Theme.dockWidth
-        color: "#0D1014"
+        color: Theme.bgCanvas
         border.width: 0
         clip: false
 

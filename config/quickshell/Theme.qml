@@ -3,21 +3,24 @@ import QtQuick
 import Quickshell
 
 QtObject {
+    // ── Live Theme Mode Toggle (dark / light) ────────────────────────────────
+    property bool isLight: false
+
     // ── Athenian Silicon Color Tokens ────────────────────────────────────────
-    readonly property color bgCanvas: "#0D1014"
-    readonly property color bgSurface: "#151A22"
-    readonly property color bgSurfaceAlpha: Qt.rgba(21/255, 26/255, 34/255, 0.90)
-    readonly property color bgSurfaceHeavy: Qt.rgba(21/255, 26/255, 34/255, 0.95)
-    readonly property color bgElevated: "#1C232E"
-    readonly property color borderDim: "#232A36"
-    readonly property color fgPrimary: "#E8E6E1"
-    readonly property color fgMuted: "#7B8494"
-    readonly property color accentCyan: "#4FB3C4"
-    readonly property color accentCyanDim: Qt.rgba(79/255, 179/255, 196/255, 0.35)
-    readonly property color accentBrass: "#C8A464"
-    readonly property color accentBrassDim: Qt.rgba(200/255, 164/255, 100/255, 0.45)
-    readonly property color statusOk: "#7EC699"
-    readonly property color statusErr: "#D16969"
+    readonly property color bgCanvas: isLight ? "#F3EFE6" : "#0D1014"
+    readonly property color bgSurface: isLight ? "#E7E0D2" : "#151A22"
+    readonly property color bgSurfaceAlpha: isLight ? Qt.rgba(243/255, 239/255, 230/255, 0.92) : Qt.rgba(21/255, 26/255, 34/255, 0.90)
+    readonly property color bgSurfaceHeavy: isLight ? Qt.rgba(245/255, 241/255, 233/255, 0.96) : Qt.rgba(21/255, 26/255, 34/255, 0.95)
+    readonly property color bgElevated: isLight ? "#DCD3C1" : "#1C232E"
+    readonly property color borderDim: isLight ? "#C9BEA8" : "#232A36"
+    readonly property color fgPrimary: isLight ? "#1B222C" : "#E8E6E1"
+    readonly property color fgMuted: isLight ? "#5A6472" : "#7B8494"
+    readonly property color accentCyan: isLight ? "#1B7F91" : "#4FB3C4"
+    readonly property color accentCyanDim: isLight ? Qt.rgba(27/255, 127/255, 145/255, 0.32) : Qt.rgba(79/255, 179/255, 196/255, 0.35)
+    readonly property color accentBrass: isLight ? "#9A7432" : "#C8A464"
+    readonly property color accentBrassDim: isLight ? Qt.rgba(154/255, 116/255, 50/255, 0.48) : Qt.rgba(200/255, 164/255, 100/255, 0.45)
+    readonly property color statusOk: isLight ? "#2D8653" : "#7EC699"
+    readonly property color statusErr: isLight ? "#B84242" : "#D16969"
 
     // ── Verified System Fontconfig Families ──────────────────────────────────
     readonly property string fontMono: "JetBrainsMono Nerd Font"
@@ -29,13 +32,14 @@ QtObject {
 
     // ── Asset Paths (absolute file:// URL so Quickshell qs:/ root never breaks relative paths) ─
     readonly property string assetsDir: "file://" + Quickshell.env("HOME") + "/.config/athenian/assets/"
-    readonly property string iconsDir: assetsDir + "icons/"
+    readonly property string iconsDir: assetsDir + (isLight ? "icons-light/" : "icons/")
     readonly property string philosopherPng: assetsDir + "philosopher_seated.png"
-    readonly property string medallionPng: assetsDir + "sr_medallion.png"
+    readonly property string medallionPng: assetsDir + (isLight ? "sr_medallion_light.png" : "sr_medallion.png")
+    readonly property string srLogoMedallionPng: assetsDir + (isLight ? "sr_logo_dark.png" : "sr_medallion.png")
     readonly property string socratesPng: assetsDir + "socrates_arch.png"
-    readonly property string marbleGrainPng: assetsDir + "marble_grain.png"
-    readonly property string wallpaperPng: assetsDir + "colonnade_wallpaper.png"
-    readonly property string archLogoPng: assetsDir + "arch_silicon_logo.png"
+    readonly property string marbleGrainPng: assetsDir + (isLight ? "marble_grain_light.jpg" : "marble_grain.png")
+    readonly property string wallpaperPng: assetsDir + (isLight ? "colonnade_wallpaper_light.jpg" : "colonnade_wallpaper.png")
+    readonly property string archLogoPng: assetsDir + (isLight ? "arch_silicon_logo_light.png" : "arch_silicon_logo.png")
     readonly property string templeArchPng: assetsDir + "temple_arch_frame.png"
     readonly property string pedimentFramePng: assetsDir + "pediment_modal_frame.png"
 
@@ -47,8 +51,8 @@ QtObject {
     readonly property string pcbTracesSvg: svgDir + "pcb_column_traces.svg"
     readonly property string cornerBracketSvg: svgDir + "pcb_corner_bracket.svg"
     readonly property string dockRingSvg: svgDir + "dock_ring.svg"
-    readonly property string dockPillarSvg: svgDir + "dock_pillar_frame.svg"
-    readonly property string triptychSideArchSvg: svgDir + "triptych_side_arch.svg"
+    readonly property string dockPillarSvg: svgDir + (isLight ? "dock_pillar_frame_light.svg" : "dock_pillar_frame.svg")
+    readonly property string triptychSideArchSvg: svgDir + (isLight ? "triptych_side_arch_light.svg" : "triptych_side_arch.svg")
     readonly property string circuitCurrentSvg: svgDir + "circuit_current_ring.svg"
 
     // ── Layout Metrics ───────────────────────────────────────────────────────

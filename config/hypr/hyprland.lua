@@ -283,6 +283,7 @@ hl.bind(mainMod .. " + Space",     hl.dsp.exec_cmd("~/.config/hypr/scripts/toggl
 hl.bind(mainMod .. " + D",         hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_launcher.sh"))
 hl.bind(mainMod .. " + ALT + D",   hl.dsp.exec_cmd("rofi -show drun -theme ~/.config/rofi/athenian.rasi"))
 hl.bind(mainMod .. " + B",         hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_dock.sh"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_theme.sh toggle"))
 hl.bind(mainMod .. " + Return",    hl.dsp.exec_cmd("kitty"))
 hl.bind(mainMod .. " + E",         hl.dsp.exec_cmd("nautilus"))
 hl.bind(mainMod .. " + L",         hl.dsp.exec_cmd("hyprlock"))

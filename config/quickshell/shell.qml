@@ -11,6 +11,18 @@ ShellRoot {
         id: telemetryStore
     }
 
+    // Load persisted theme mode (dark / light) on shell startup
+    Process {
+        id: themeModeProc
+        command: ["sh", "-c", "cat \"$HOME/.config/athenian/theme_mode\" 2>/dev/null || echo dark"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                Theme.isLight = (this.text.trim() === "light")
+            }
+        }
+    }
+
     TopBar {
         id: topBar
         telemetry: telemetryStore
@@ -154,6 +166,14 @@ ShellRoot {
 
         function openScreenshot(prevGeom: string): void {
             screenshotOverlay.open(prevGeom)
+        }
+
+        function setTheme(mode: string): void {
+            Theme.isLight = (mode.trim() === "light")
+        }
+
+        function toggleTheme(): void {
+            Quickshell.execDetached([Quickshell.env("HOME") + "/.config/hypr/scripts/toggle_theme.sh", "toggle"])
         }
     }
 }

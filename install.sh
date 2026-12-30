@@ -34,6 +34,14 @@ if [[ -f "${CONFIG_DST}/gtk-4.0/gtk.css" ]]; then
     ln -sf "${CONFIG_DST}/gtk-4.0/gtk.css" "${CONFIG_DST}/gtk-4.0/gtk-dark.css"
 fi
 
+# Initialize theme mode and Kitty palette if missing
+if [[ ! -f "${CONFIG_DST}/athenian/theme_mode" ]]; then
+    echo "dark" > "${CONFIG_DST}/athenian/theme_mode"
+fi
+if [[ -f "${CONFIG_DST}/kitty/theme-dark.conf" && ! -f "${CONFIG_DST}/kitty/current-theme.conf" ]]; then
+    cp -f "${CONFIG_DST}/kitty/theme-dark.conf" "${CONFIG_DST}/kitty/current-theme.conf"
+fi
+
 # Install YouTube Music desktop entry if present
 if [[ -f "${CONFIG_DST}/athenian/youtube-music.desktop" ]]; then
     mkdir -p "${HOME}/.local/share/applications"

@@ -38,10 +38,25 @@ rm -rf "$DEST"
 mkdir -p "$DEST/assets/svg"
 cp -r "$THEME_SRC"/* "$DEST/"
 cp "$ASSET_SRC/colonnade_wallpaper.png" "$DEST/assets/"
+cp "$ASSET_SRC/colonnade_wallpaper_light.jpg" "$DEST/assets/"
 cp "$ASSET_SRC/sr_medallion.png" "$DEST/assets/"
+cp "$ASSET_SRC/sr_medallion_light.png" "$DEST/assets/"
+cp "$ASSET_SRC/sr_logo_dark.png" "$DEST/assets/"
 cp "$ASSET_SRC/arch_silicon_logo.png" "$DEST/assets/"
+cp "$ASSET_SRC/arch_silicon_logo_light.png" "$DEST/assets/"
 cp "$ASSET_SRC/temple_arch_frame.png" "$DEST/assets/"
 cp "$ASSET_SRC/svg"/*.svg "$DEST/assets/svg/"
+
+# Sync initial Mode=dark|light from the invoking user's theme_mode file
+THEME_MODE="dark"
+USER_HOME="$(getent passwd "${SUDO_USER:-$USER}" | cut -d: -f6)"
+if [[ -n "$USER_HOME" && -f "$USER_HOME/.config/athenian/theme_mode" ]]; then
+    RAW_MODE="$(tr -d '[:space:]' < "$USER_HOME/.config/athenian/theme_mode")"
+    if [[ "$RAW_MODE" == "light" ]]; then
+        THEME_MODE="light"
+    fi
+fi
+sed -i "s/^Mode=.*/Mode=$THEME_MODE/" "$DEST/theme.conf"
 
 # 3. Clean up conflicting legacy drop-ins (e.g. theme.conf overriding Current=athenian with breeze)
 mkdir -p /etc/sddm.conf.d

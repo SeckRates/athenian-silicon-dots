@@ -8,6 +8,7 @@ Rectangle {
     height: 1080
     color: "#0D1014"
 
+    property bool isLight: (typeof config !== "undefined" && config.stringValue && config.stringValue("Mode") === "light")
     property int sessionIndex: sessionModel.lastIndex >= 0 ? sessionModel.lastIndex : 0
     property string currentUser: userModel.lastUser !== "" ? userModel.lastUser : "SeckRates"
     property string errorMsg: ""
@@ -56,15 +57,15 @@ Rectangle {
         passwordInput.forceActiveFocus()
     }
 
-    readonly property color bgCanvas: "#0D1014"
-    readonly property color bgSurface: "#151A22"
-    readonly property color bgElevated: "#1C232E"
-    readonly property color borderDim: "#232A36"
-    readonly property color fgPrimary: "#E8E6E1"
-    readonly property color fgMuted: "#7B8494"
-    readonly property color accentCyan: "#4FB3C4"
-    readonly property color accentBrass: "#C8A464"
-    readonly property color statusErr: "#D16969"
+    readonly property color bgCanvas: isLight ? "#F3EFE6" : "#0D1014"
+    readonly property color bgSurface: isLight ? "#E7E0D2" : "#151A22"
+    readonly property color bgElevated: isLight ? "#DCD3C1" : "#1C232E"
+    readonly property color borderDim: isLight ? "#C9BEA8" : "#232A36"
+    readonly property color fgPrimary: isLight ? "#1B222C" : "#E8E6E1"
+    readonly property color fgMuted: isLight ? "#5A6472" : "#7B8494"
+    readonly property color accentCyan: isLight ? "#1B7F91" : "#4FB3C4"
+    readonly property color accentBrass: isLight ? "#9A7432" : "#C8A464"
+    readonly property color statusErr: isLight ? "#B84242" : "#D16969"
 
     Connections {
         target: sddm
@@ -80,14 +81,14 @@ Rectangle {
 
     Image {
         anchors.fill: parent
-        source: "assets/colonnade_wallpaper.png"
+        source: root.isLight ? "assets/colonnade_wallpaper_light.jpg" : "assets/colonnade_wallpaper.png"
         fillMode: Image.PreserveAspectCrop
     }
 
     Rectangle {
         anchors.fill: parent
-        color: "#0D1014"
-        opacity: 0.22
+        color: root.isLight ? "#F4EFE6" : "#0D1014"
+        opacity: root.isLight ? 0.14 : 0.22
     }
 
     // ── Top Bar ──────────────────────────────────────────────────────────────
@@ -97,7 +98,7 @@ Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         height: 40
-        color: "#E0151A22"
+        color: root.isLight ? "#E8F3EFE6" : "#E0151A22"
         border.color: root.borderDim
         border.width: 1
 
@@ -121,7 +122,7 @@ Rectangle {
                     spacing: 8
 
                     Image {
-                        source: "assets/arch_silicon_logo.png"
+                        source: root.isLight ? "assets/arch_silicon_logo_light.png" : "assets/arch_silicon_logo.png"
                         width: 18
                         height: 18
                         fillMode: Image.PreserveAspectFit
@@ -141,6 +142,34 @@ Rectangle {
             }
 
             Item { Layout.fillWidth: true }
+
+            // Live Light / Dark Mode toggle pill on login screen
+            Rectangle {
+                Layout.preferredHeight: 28
+                Layout.preferredWidth: modeText.implicitWidth + 24
+                radius: 4
+                color: modeMouse.containsMouse ? root.bgElevated : root.bgCanvas
+                border.color: modeMouse.containsMouse ? root.accentCyan : root.accentBrass
+                border.width: 1
+
+                Text {
+                    id: modeText
+                    anchors.centerIn: parent
+                    text: root.isLight ? "󰖙  LIGHT" : "󰖔  DARK"
+                    color: root.accentBrass
+                    font.family: "JetBrainsMono Nerd Font Propo"
+                    font.pixelSize: 10
+                    font.bold: true
+                }
+
+                MouseArea {
+                    id: modeMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: root.isLight = !root.isLight
+                }
+            }
 
             Rectangle {
                 Layout.preferredHeight: 28
@@ -203,14 +232,14 @@ Rectangle {
         anchors.centerIn: parent
         anchors.verticalCenterOffset: 8
 
-        // Subtle dark sanctuary backing behind the carved marble opening
+        // Subtle sanctuary backing behind the carved marble opening
         Rectangle {
             x: parent.width * 0.175
             y: parent.height * 0.195
             width: parent.width * 0.65
             height: parent.height * 0.68
             radius: width * 0.44
-            color: "#E80D1014"
+            color: root.isLight ? "#F2F4EFE6" : "#E80D1014"
             clip: true
             z: 1
 
@@ -219,7 +248,7 @@ Rectangle {
                 width: 320
                 height: 320
                 anchors.centerIn: parent
-                opacity: 0.09
+                opacity: root.isLight ? 0.06 : 0.09
             }
         }
 
@@ -232,16 +261,27 @@ Rectangle {
             z: 2
         }
 
-        // Engraved SR monogram on center marble base plinth tablet
-        Text {
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: parent.height * 0.892
-            text: "SeckRates"
-            color: "#3A2C16"
-            font.family: "Cinzel"
-            font.pixelSize: 12
-            font.bold: true
+        // Engraved SeckRates label locked inside exact marble base plaque (y=0.895..0.938)
+        Item {
+            x: parent.width * 0.36
+            y: parent.height * 0.895
+            width: parent.width * 0.28
+            height: parent.height * 0.043
             z: 4
+
+            Text {
+                anchors.centerIn: parent
+                width: parent.width - 8
+                horizontalAlignment: Text.AlignHCenter
+                text: "SeckRates"
+                color: "#3A2C16"
+                font.family: "Cinzel"
+                font.pixelSize: 12
+                font.bold: true
+                font.letterSpacing: 1.0
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: 8
+            }
         }
 
         // Interior Sanctuary Widgets
@@ -298,7 +338,7 @@ Rectangle {
 
                 Image {
                     anchors.fill: parent
-                    source: "assets/sr_medallion.png"
+                    source: root.isLight ? "assets/sr_logo_dark.png" : "assets/sr_medallion.png"
                     fillMode: Image.PreserveAspectFit
                     smooth: true
                 }
@@ -432,7 +472,7 @@ Rectangle {
         width: 220
         height: 42
         radius: 4
-        color: "#EB151A22"
+        color: root.isLight ? "#EFF3EFE6" : "#EB151A22"
         border.color: root.accentBrass
         border.width: 1
         anchors.left: parent.left
@@ -453,7 +493,7 @@ Rectangle {
         width: 260
         height: 46
         radius: 8
-        color: "#F2151A22"
+        color: root.isLight ? "#F5F3EFE6" : "#F2151A22"
         border.color: root.accentBrass
         border.width: 1
         anchors.horizontalCenter: parent.horizontalCenter
@@ -468,9 +508,9 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { label: "󰒲", tip: "Sleep", act: "suspend", col: "#E8E6E1" },
-                    { label: "󰜉", tip: "Reboot", act: "reboot", col: "#E8E6E1" },
-                    { label: "⏻", tip: "Power Off", act: "poweroff", col: "#D16969" }
+                    { label: "󰒲", tip: "Sleep", act: "suspend", col: root.isLight ? "#1B222C" : "#E8E6E1" },
+                    { label: "󰜉", tip: "Reboot", act: "reboot", col: root.isLight ? "#1B222C" : "#E8E6E1" },
+                    { label: "⏻", tip: "Power Off", act: "poweroff", col: root.isLight ? "#B84242" : "#D16969" }
                 ]
                 delegate: Rectangle {
                     Layout.fillWidth: true
@@ -507,7 +547,7 @@ Rectangle {
         width: 220
         height: 42
         radius: 4
-        color: "#EB151A22"
+        color: root.isLight ? "#EFF3EFE6" : "#EB151A22"
         border.color: root.accentBrass
         border.width: 1
         anchors.right: parent.right
@@ -535,7 +575,7 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 22
         radius: 10
-        color: "#F2151A22"
+        color: root.isLight ? "#F5F3EFE6" : "#F2151A22"
         border.color: root.accentBrass
         border.width: 2
 

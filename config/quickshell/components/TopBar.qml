@@ -279,6 +279,32 @@ PanelWindow {
                 }
             }
 
+            // Light / Dark Mode Toggle
+            Rectangle {
+                Layout.preferredHeight: 22
+                Layout.preferredWidth: 24
+                radius: 3
+                color: themeBtnMouse.containsMouse ? Theme.bgElevated : Theme.bgCanvas
+                border.color: themeBtnMouse.containsMouse ? Theme.accentCyan : Theme.borderDim
+                border.width: 1
+
+                Text {
+                    anchors.centerIn: parent
+                    text: Theme.isLight ? "󰖙" : "󰖔"
+                    color: Theme.accentBrass
+                    font.family: Theme.fontIcons
+                    font.pixelSize: 12
+                }
+
+                MouseArea {
+                    id: themeBtnMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: Quickshell.execDetached([Quickshell.env("HOME") + "/.config/hypr/scripts/toggle_theme.sh", "toggle"])
+                }
+            }
+
             // Clock
             Text {
                 text: bar.clockStr

@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="82" height="1042" viewBox="0 0 82 1042" fill="none">
+  <defs>
+    <!-- Parian cream / alabaster marble gradients -->
+    <linearGradient id="stonePilasterL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#CFC6B4"/>
+      <stop offset="35%" stop-color="#F6F2E9"/>
+      <stop offset="72%" stop-color="#DDD4C1"/>
+      <stop offset="100%" stop-color="#B5AA96"/>
+    </linearGradient>
+    <linearGradient id="stonePilasterR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B5AA96"/>
+      <stop offset="28%" stop-color="#DDD4C1"/>
+      <stop offset="65%" stop-color="#F6F2E9"/>
+      <stop offset="100%" stop-color="#CFC6B4"/>
+    </linearGradient>
+    <linearGradient id="stoneMolding" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F3EA"/>
+      <stop offset="30%" stop-color="#E6DFCE"/>
+      <stop offset="70%" stop-color="#D2C8B5"/>
+      <stop offset="100%" stop-color="#AFA490"/>
+    </linearGradient>
+    <linearGradient id="shaftBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#E4DCCB"/>
+      <stop offset="50%" stop-color="#EFEAE0"/>
+      <stop offset="100%" stop-color="#E4DCCB"/>
+    </linearGradient>
+    <linearGradient id="nicheBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E3DAC8"/>
+      <stop offset="60%" stop-color="#ECE5D7"/>
+      <stop offset="100%" stop-color="#E6DEC9"/>
+    </linearGradient>
+    <linearGradient id="pcbGlowTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B7F91" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#1B7F91" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#2596AB" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="pcbGlowBot" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#1B7F91" stop-opacity="0.30"/>
+      <stop offset="65%" stop-color="#1B7F91" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#2596AB" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full warm travertine shaft recessed background -->
+  <rect x="0" y="0" width="82" height="1042" fill="url(#shaftBg)"/>
+
+  <!-- ══ Left & Right Chiseled Marble Pilasters (y = 148..904) ══ -->
+  <rect x="0" y="148" width="10" height="756" fill="url(#stonePilasterL)"/>
+  <rect x="72" y="148" width="10" height="756" fill="url(#stonePilasterR)"/>
+  <line x1="10.5" y1="148" x2="10.5" y2="904" stroke="#9E9380" stroke-width="1"/>
+  <line x1="71.5" y1="148" x2="71.5" y2="904" stroke="#9E9380" stroke-width="1"/>
+  <line x1="11.5" y1="148" x2="11.5" y2="904" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.7"/>
+  <line x1="70.5" y1="148" x2="70.5" y2="904" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.7"/>
+
+  <!-- Subtle carved stone cracks & joint notches -->
+  <path d="M0 284 H6 L8 288 H10" stroke="#9B907C" stroke-width="1.0"/>
+  <path d="M82 396 H75 L73 400" stroke="#9B907C" stroke-width="1.0"/>
+  <path d="M0 542 H7 L10 538" stroke="#9B907C" stroke-width="1.0"/>
+  <path d="M82 652 H74 L72 656" stroke="#9B907C" stroke-width="1.0"/>
+  <path d="M0 788 H8 L10 792" stroke="#9B907C" stroke-width="1.0"/>
+  <path d="M82 246 H77" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.8"/>
+  <path d="M0 618 H5" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.8"/>
+
+  <!-- Outer burnished bronze hairline accents -->
+  <line x1="0.5" y1="0" x2="0.5" y2="1042" stroke="#9A7432" stroke-opacity="0.45" stroke-width="1"/>
+  <line x1="81.5" y1="0" x2="81.5" y2="1042" stroke="#9A7432" stroke-opacity="0.45" stroke-width="1"/>
+
+  <!-- ══ Top Stepped Cornice & Semicircular Arched Clock Niche (y = 0..148) ══ -->
+  <rect x="0" y="0" width="82" height="148" fill="#EAE3D3"/>
+  <rect x="0" y="0" width="82" height="5" fill="#F8F5EE"/>
+  <rect x="0" y="5" width="82" height="4" fill="#DCD3C1"/>
+  <rect x="2" y="9" width="78" height="4" fill="#BFB5A1"/>
+  <line x1="0" y1="5" x2="82" y2="5" stroke="#9E9380" stroke-width="1"/>
+  <line x1="0" y1="9" x2="82" y2="9" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="0.8"/>
+
+  <!-- Outer carved archivolt surround -->
+  <path d="M 6 132 L 6 52 A 35 35 0 0 1 76 52 L 76 132 Z" fill="#F2EDE1" stroke="#9A7432" stroke-opacity="0.7" stroke-width="1.2"/>
+  <path d="M 10 132 L 10 52 A 31 31 0 0 1 72 52 L 72 132 Z" fill="#DDD4C1" stroke="#9E9380" stroke-width="1.1"/>
+  <!-- Inner alabaster arched clock niche -->
+  <path d="M 13 132 L 13 52 A 28 28 0 0 1 69 52 L 69 132 Z" fill="url(#nicheBg)" stroke="#B5AA96" stroke-width="0.9"/>
+  <path d="M 15.5 52 A 25.5 25.5 0 0 1 66.5 52" stroke="#1B7F91" stroke-opacity="0.45" stroke-width="0.9"/>
+
+  <!-- Carved Horizontal Stone Lintel Molding (y = 132..148) -->
+  <rect x="0" y="132" width="82" height="4" fill="#F8F5EE"/>
+  <rect x="1" y="136" width="80" height="7" fill="url(#stoneMolding)"/>
+  <rect x="4" y="143" width="74" height="5" fill="#C7BDA9"/>
+  <line x1="0" y1="132" x2="82" y2="132" stroke="#9A7432" stroke-opacity="0.55" stroke-width="0.8"/>
+  <line x1="0" y1="143" x2="82" y2="143" stroke="#9E9380" stroke-width="1"/>
+  <line x1="0" y1="148" x2="82" y2="148" stroke="#9A7432" stroke-opacity="0.5" stroke-width="1.2"/>
+
+  <!-- ══ Subtle Continuous Central Vertical Traces Along Shaft ══ -->
+  <line x1="35" y1="148" x2="35" y2="904" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="1"/>
+  <line x1="41" y1="148" x2="41" y2="904" stroke="#1B7F91" stroke-opacity="0.24" stroke-width="1.2"/>
+  <line x1="47" y1="148" x2="47" y2="904" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="1"/>
+
+  <!-- ══ Top Symmetric Deep Aegean Teal PCB Trace Bundle (y = 148..258) ══ -->
+  <g stroke-linecap="round">
+    <path d="M 30 148 V 188 L 19 200 V 214" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="3.6"/>
+    <path d="M 30 148 V 188 L 19 200 V 214" stroke="url(#pcbGlowTop)" stroke-width="1.2"/>
+    <path d="M 24 148 V 176 L 16 184 V 196" stroke="#1B7F91" stroke-opacity="0.15" stroke-width="3.0"/>
+    <path d="M 24 148 V 176 L 16 184 V 196" stroke="url(#pcbGlowTop)" stroke-width="1.0"/>
+    <path d="M 35 148 V 218 L 26 228 V 242" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="3.2"/>
+    <path d="M 35 148 V 218 L 26 228 V 242" stroke="url(#pcbGlowTop)" stroke-width="1.1"/>
+    <path d="M 52 148 V 188 L 63 200 V 214" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="3.6"/>
+    <path d="M 52 148 V 188 L 63 200 V 214" stroke="url(#pcbGlowTop)" stroke-width="1.2"/>
+    <path d="M 58 148 V 176 L 66 184 V 196" stroke="#1B7F91" stroke-opacity="0.15" stroke-width="3.0"/>
+    <path d="M 58 148 V 176 L 66 184 V 196" stroke="url(#pcbGlowTop)" stroke-width="1.0"/>
+    <path d="M 47 148 V 218 L 56 228 V 242" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="3.2"/>
+    <path d="M 47 148 V 218 L 56 228 V 242" stroke="url(#pcbGlowTop)" stroke-width="1.1"/>
+    <line x1="41" y1="148" x2="41" y2="232" stroke="#1B7F91" stroke-opacity="0.22" stroke-width="3.8"/>
+    <line x1="41" y1="148" x2="41" y2="232" stroke="url(#pcbGlowTop)" stroke-width="1.4"/>
+  </g>
+  <circle cx="16" cy="196" r="4" fill="#1B7F91" fill-opacity="0.20"/><circle cx="16" cy="196" r="1.8" fill="#2596AB"/>
+  <circle cx="19" cy="214" r="4" fill="#1B7F91" fill-opacity="0.20"/><circle cx="19" cy="214" r="1.8" fill="#2596AB"/>
+  <circle cx="26" cy="242" r="4" fill="#1B7F91" fill-opacity="0.22"/><circle cx="26" cy="242" r="1.9" fill="#2596AB"/>
+  <circle cx="41" cy="232" r="4.5" fill="#1B7F91" fill-opacity="0.24"/><circle cx="41" cy="232" r="2.0" fill="#1B7F91"/>
+  <circle cx="56" cy="242" r="4" fill="#1B7F91" fill-opacity="0.22"/><circle cx="56" cy="242" r="1.9" fill="#2596AB"/>
+  <circle cx="63" cy="214" r="4" fill="#1B7F91" fill-opacity="0.20"/><circle cx="63" cy="214" r="1.8" fill="#2596AB"/>
+  <circle cx="66" cy="196" r="4" fill="#1B7F91" fill-opacity="0.20"/><circle cx="66" cy="196" r="1.8" fill="#2596AB"/>
+
+  <!-- ══ Bottom Symmetric Deep Aegean Teal PCB Trace Bundle (y = 794..904) ══ -->
+  <g stroke-linecap="round">
+    <path d="M 30 904 V 864 L 19 852 V 838" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="3.6"/>
+    <path d="M 30 904 V 864 L 19 852 V 838" stroke="url(#pcbGlowBot)" stroke-width="1.2"/>
+    <path d="M 24 904 V 876 L 16 868 V 856" stroke="#1B7F91" stroke-opacity="0.15" stroke-width="3.0"/>
+    <path d="M 24 904 V 876 L 16 868 V 856" stroke="url(#pcbGlowBot)" stroke-width="1.0"/>
+    <path d="M 35 904 V 834 L 26 824 V 810" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="3.2"/>
+    <path d="M 35 904 V 834 L 26 824 V 810" stroke="url(#pcbGlowBot)" stroke-width="1.1"/>
+    <path d="M 52 904 V 864 L 63 852 V 838" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="3.6"/>
+    <path d="M 52 904 V 864 L 63 852 V 838" stroke="url(#pcbGlowBot)" stroke-width="1.2"/>
+    <path d="M 58 904 V 876 L 66 868 V 856" stroke="#1B7F91" stroke-opacity="0.15" stroke-width="3.0"/>
+    <path d="M 58 904 V 876 L 66 868 V 856" stroke="url(#pcbGlowBot)" stroke-width="1.0"/>
+    <path d="M 47 904 V 834 L 56 824 V 810" stroke="#1B7F91" stroke-opacity="0.18" stroke-width="3.2"/>
+    <path d="M 47 904 V 834 L 56 824 V 810" stroke="url(#pcbGlowBot)" stroke-width="1.1"/>
+    <line x1="41" y1="904" x2="41" y2="820" stroke="#1B7F91" stroke-opacity="0.22" stroke-width="3.8"/>
+    <line x1="41" y1="904" x2="41" y2="820" stroke="url(#pcbGlowBot)" stroke-width="1.4"/>
+  </g>
+  <circle cx="16" cy="856" r="4" fill="#1B7F91" fill-opacity="0.20"/><circle cx="16" cy="856" r="1.8" fill="#2596AB"/>
+  <circle cx="19" cy="838" r="4" fill="#1B7F91" fill-opacity="0.20"/><circle cx="19" cy="838" r="1.8" fill="#2596AB"/>
+  <circle cx="26" cy="810" r="4" fill="#1B7F91" fill-opacity="0.22"/><circle cx="26" cy="810" r="1.9" fill="#2596AB"/>
+  <circle cx="41" cy="820" r="4.5" fill="#1B7F91" fill-opacity="0.24"/><circle cx="41" cy="820" r="2.0" fill="#1B7F91"/>
+  <circle cx="56" cy="810" r="4" fill="#1B7F91" fill-opacity="0.22"/><circle cx="56" cy="810" r="1.9" fill="#2596AB"/>
+  <circle cx="63" cy="838" r="4" fill="#1B7F91" fill-opacity="0.20"/><circle cx="63" cy="838" r="1.8" fill="#2596AB"/>
+  <circle cx="66" cy="856" r="4" fill="#1B7F91" fill-opacity="0.20"/><circle cx="66" cy="856" r="1.8" fill="#2596AB"/>
+
+  <!-- ══ Bottom Stone Plinth Molding, Medallion Pedestal & Stepped Base (y = 904..1042) ══ -->
+  <rect x="0" y="904" width="82" height="5" fill="#F8F5EE"/>
+  <rect x="1" y="909" width="80" height="7" fill="url(#stoneMolding)"/>
+  <rect x="3" y="916" width="76" height="4" fill="#C7BDA9"/>
+  <line x1="0" y1="904" x2="82" y2="904" stroke="#9A7432" stroke-opacity="0.55" stroke-width="0.8"/>
+  <line x1="0" y1="916" x2="82" y2="916" stroke="#9E9380" stroke-width="1"/>
+
+  <rect x="0" y="920" width="82" height="106" fill="#EAE3D3"/>
+  <rect x="0" y="920" width="7" height="106" fill="url(#stonePilasterL)"/>
+  <rect x="75" y="920" width="7" height="106" fill="url(#stonePilasterR)"/>
+  <rect x="7" y="920" width="68" height="106" fill="url(#nicheBg)" stroke="#C9BEA8" stroke-width="0.8"/>
+
+  <path d="M 6 930 L 12 936 L 10 944" stroke="#9E9380" stroke-width="0.9"/>
+
+  <rect x="0" y="1026" width="82" height="4" fill="#F8F5EE"/>
+  <rect x="0" y="1030" width="82" height="6" fill="url(#stoneMolding)"/>
+  <rect x="0" y="1036" width="82" height="6" fill="#BFB5A1"/>
+  <line x1="0" y1="1026" x2="82" y2="1026" stroke="#9A7432" stroke-opacity="0.55" stroke-width="0.8"/>
+  <line x1="0" y1="1036" x2="82" y2="1036" stroke="#9E9380" stroke-width="1"/>
+</svg>

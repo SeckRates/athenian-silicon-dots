@@ -392,7 +392,7 @@ Scope {
                             Layout.preferredHeight: 22
                             Layout.preferredWidth: capTxt.implicitWidth + 14
                             radius: 4
-                            color: capMouse.containsMouse ? Theme.accentCyan : "#143038"
+                            color: capMouse.containsMouse ? Theme.accentCyan : (Theme.isLight ? "#D5E8EC" : "#143038")
                             border.color: Theme.accentCyan
                             border.width: 1
 

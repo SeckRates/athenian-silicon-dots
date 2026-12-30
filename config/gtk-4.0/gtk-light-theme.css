@@ -1,0 +1,238 @@
+/* ╔══════════════════════════════════════════════════════════════════════════╗
+ * ║  Athenian Silicon (LIGHT) — GTK4 / libadwaita Theme (GNOME Files)        ║
+ * ║  Alabaster #F3EFE6 • Travertine #E7E0D2 • Teal #1B7F91 • Bronze #9A7432  ║
+ * ╚══════════════════════════════════════════════════════════════════════════╝ */
+
+:root {
+  --accent-bg-color: #1B7F91;
+  --accent-fg-color: #F3EFE6;
+  --accent-color: #1B7F91;
+  --destructive-bg-color: #B84242;
+  --destructive-fg-color: #F3EFE6;
+  --destructive-color: #B84242;
+  --success-bg-color: #2D8653;
+  --success-fg-color: #F3EFE6;
+  --success-color: #2D8653;
+  --warning-bg-color: #9A7432;
+  --warning-fg-color: #F3EFE6;
+  --warning-color: #9A7432;
+  --error-bg-color: #B84242;
+  --error-fg-color: #F3EFE6;
+  --error-color: #B84242;
+
+  --window-bg-color: #F3EFE6;
+  --window-fg-color: #1B222C;
+  --view-bg-color: #F3EFE6;
+  --view-fg-color: #1B222C;
+  --headerbar-bg-color: #E7E0D2;
+  --headerbar-fg-color: #1B222C;
+  --headerbar-border-color: rgba(154, 116, 50, 0.45);
+  --headerbar-backdrop-color: #EDE7DA;
+  --sidebar-bg-color: #E7E0D2;
+  --sidebar-fg-color: #1B222C;
+  --sidebar-backdrop-color: #EDE7DA;
+  --sidebar-border-color: #C9BEA8;
+  --card-bg-color: #E7E0D2;
+  --card-fg-color: #1B222C;
+  --dialog-bg-color: #F3EFE6;
+  --dialog-fg-color: #1B222C;
+  --popover-bg-color: #F3EFE6;
+  --popover-fg-color: #1B222C;
+  --thumbnail-bg-color: #DCD3C1;
+  --thumbnail-fg-color: #1B222C;
+  --shade-color: rgba(27, 34, 44, 0.14);
+  --scrollbar-outline-color: #F3EFE6;
+}
+
+@define-color accent_color #1B7F91;
+@define-color accent_bg_color #1B7F91;
+@define-color accent_fg_color #F3EFE6;
+@define-color destructive_color #B84242;
+@define-color destructive_bg_color #B84242;
+@define-color destructive_fg_color #F3EFE6;
+@define-color success_color #2D8653;
+@define-color warning_color #9A7432;
+@define-color error_color #B84242;
+@define-color window_bg_color #F3EFE6;
+@define-color window_fg_color #1B222C;
+@define-color view_bg_color #F3EFE6;
+@define-color view_fg_color #1B222C;
+@define-color headerbar_bg_color #E7E0D2;
+@define-color headerbar_fg_color #1B222C;
+@define-color headerbar_border_color #9A7432;
+@define-color headerbar_backdrop_color #EDE7DA;
+@define-color sidebar_bg_color #E7E0D2;
+@define-color sidebar_fg_color #1B222C;
+@define-color sidebar_backdrop_color #EDE7DA;
+@define-color sidebar_border_color #C9BEA8;
+@define-color card_bg_color #E7E0D2;
+@define-color card_fg_color #1B222C;
+@define-color dialog_bg_color #F3EFE6;
+@define-color dialog_fg_color #1B222C;
+@define-color popover_bg_color #F3EFE6;
+@define-color popover_fg_color #1B222C;
+
+window,
+.nautilus-window {
+  background-color: #F3EFE6;
+  color: #1B222C;
+}
+
+headerbar {
+  background-color: #E7E0D2;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/nautilus_pcb_header.svg");
+  background-repeat: repeat-x;
+  background-position: left center;
+  color: #1B222C;
+  border-bottom: 1px solid rgba(154, 116, 50, 0.45);
+  box-shadow: none;
+}
+
+headerbar:backdrop {
+  background-color: #EDE7DA;
+  border-bottom: 1px solid #C9BEA8;
+}
+
+.path-bar-box {
+  background-color: #F3EFE6;
+  border: 1px solid #C9BEA8;
+  border-radius: 6px;
+}
+
+.nautilus-path-bar button:hover,
+headerbar button:hover {
+  background-color: #DCD3C1;
+  border-color: rgba(154, 116, 50, 0.55);
+}
+
+.nautilus-path-bar button.current-dir,
+headerbar button:checked {
+  background-color: rgba(27, 127, 145, 0.16);
+  color: #1B7F91;
+}
+
+.navigation-sidebar,
+placessidebar {
+  background-color: #E7E0D2;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/nautilus_pcb_sidebar.svg");
+  background-repeat: repeat-y;
+  background-position: left top;
+  border-right: 1px solid #C9BEA8;
+  color: #1B222C;
+}
+
+.navigation-sidebar row {
+  border-radius: 6px;
+  border-left: 2px solid transparent;
+  margin: 1px 6px;
+  padding: 2px 4px;
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.navigation-sidebar row:hover {
+  background-color: #DCD3C1;
+}
+
+.navigation-sidebar row:selected,
+.navigation-sidebar row:selected:focus {
+  background-color: rgba(27, 127, 145, 0.14);
+  border-left: 2px solid #1B7F91;
+  color: #1B222C;
+}
+
+.navigation-sidebar row:selected image {
+  color: #9A7432;
+}
+
+.nautilus-window .view,
+.nautilus-grid-view,
+.nautilus-list-view,
+.nautilus-window scrolledwindow > viewport,
+.nautilus-window gridview,
+.nautilus-window listview {
+  background-color: #F3EFE6;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/nautilus_pcb_view.svg");
+  background-repeat: no-repeat;
+  background-position: right bottom;
+}
+
+gridview child,
+listview row,
+.nautilus-list-view row,
+.nautilus-grid-view child {
+  border-radius: 6px;
+  transition: background-color 100ms ease;
+}
+
+gridview child:hover,
+listview row:hover,
+.nautilus-list-view row:hover,
+.nautilus-grid-view child:hover {
+  background-color: rgba(220, 211, 193, 0.72);
+}
+
+gridview child:selected,
+listview row:selected,
+.nautilus-list-view row:selected,
+.nautilus-grid-view child:selected {
+  background-color: rgba(27, 127, 145, 0.18);
+  outline: 1px solid rgba(27, 127, 145, 0.65);
+  color: #1B222C;
+}
+
+entry,
+searchbar > revealer > box {
+  background-color: #F3EFE6;
+  color: #1B222C;
+  border: 1px solid #C9BEA8;
+  border-radius: 6px;
+}
+
+entry:focus-within {
+  border-color: #1B7F91;
+  box-shadow: 0 0 0 1px rgba(27, 127, 145, 0.25);
+}
+
+popover > contents,
+popover > arrow,
+dialog .dialog-vbox,
+window.dialog {
+  background-color: #F3EFE6;
+  color: #1B222C;
+  border: 1px solid rgba(154, 116, 50, 0.55);
+  border-radius: 8px;
+}
+
+popover modelbutton:hover,
+menu menuitem:hover {
+  background-color: #DCD3C1;
+  color: #1B7F91;
+  border-radius: 5px;
+}
+
+button.suggested-action {
+  background-color: #1B7F91;
+  color: #F3EFE6;
+  font-weight: 700;
+}
+
+button.destructive-action {
+  background-color: #B84242;
+  color: #F3EFE6;
+  font-weight: 700;
+}
+
+scrollbar {
+  background-color: transparent;
+}
+
+scrollbar slider {
+  background-color: rgba(154, 116, 50, 0.42);
+  border-radius: 4px;
+  min-width: 6px;
+  min-height: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: #1B7F91;
+}
