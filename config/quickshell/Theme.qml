@@ -48,6 +48,7 @@ QtObject {
     readonly property string cornerBracketSvg: svgDir + "pcb_corner_bracket.svg"
     readonly property string dockRingSvg: svgDir + "dock_ring.svg"
     readonly property string dockPillarSvg: svgDir + "dock_pillar_frame.svg"
+    readonly property string triptychSideArchSvg: svgDir + "triptych_side_arch.svg"
     readonly property string circuitCurrentSvg: svgDir + "circuit_current_ring.svg"
 
     // ── Layout Metrics ───────────────────────────────────────────────────────

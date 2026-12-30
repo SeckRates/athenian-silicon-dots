@@ -194,44 +194,6 @@ PanelWindow {
 
             Item { Layout.fillWidth: true }
 
-            // ── Center: Active Window Title + mpv Trigger ────────────────────
-            Rectangle {
-                Layout.preferredHeight: 26
-                Layout.preferredWidth: Math.min(400, Math.max(200, winText.implicitWidth + 32))
-                radius: 4
-                color: Theme.bgCanvas
-                border.color: Theme.borderDim
-                border.width: 1
-
-                Text {
-                    id: winText
-                    anchors.centerIn: parent
-                    width: parent.width - 20
-                    horizontalAlignment: Text.AlignHCenter
-                    elide: Text.ElideMiddle
-                    text: {
-                        if (Hyprland.activeToplevel && Hyprland.activeToplevel.title) {
-                            return Hyprland.activeToplevel.title
-                        }
-                        if (bar.telemetry.mediaStatus === "Playing") {
-                            return "♪ " + bar.telemetry.mediaTitle
-                        }
-                        return "~/src/seckrates • hyprland"
-                    }
-                    color: Theme.fgMuted
-                    font.family: Theme.fontMono
-                    font.pixelSize: 11
-                }
-
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: Quickshell.execDetached(["playerctl", "play-pause"])
-                }
-            }
-
-            Item { Layout.fillWidth: true }
-
             // ── Right: Silicon Observability Telemetry ───────────────────────
             // CPU %
             Text {
@@ -324,6 +286,43 @@ PanelWindow {
                 font.family: Theme.fontDisplay
                 font.pixelSize: 13
                 font.bold: true
+            }
+        }
+
+        // ── True-Centered Active Window / Media Pill on barContent ───────────
+        Rectangle {
+            anchors.centerIn: parent
+            height: 26
+            width: Math.min(400, Math.max(200, winText.implicitWidth + 32))
+            radius: 4
+            color: Theme.bgCanvas
+            border.color: Theme.borderDim
+            border.width: 1
+
+            Text {
+                id: winText
+                anchors.centerIn: parent
+                width: parent.width - 20
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideMiddle
+                text: {
+                    if (Hyprland.activeToplevel && Hyprland.activeToplevel.title) {
+                        return Hyprland.activeToplevel.title
+                    }
+                    if (bar.telemetry.mediaStatus === "Playing") {
+                        return "♪ " + bar.telemetry.mediaTitle
+                    }
+                    return "~/src/seckrates • hyprland"
+                }
+                color: Theme.fgMuted
+                font.family: Theme.fontMono
+                font.pixelSize: 11
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                cursorShape: Qt.PointingHandCursor
+                onClicked: Quickshell.execDetached(["playerctl", "play-pause"])
             }
         }
     }

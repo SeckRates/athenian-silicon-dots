@@ -4,6 +4,19 @@ A classical Greco-Silicon **Arch Linux + Hyprland + Quickshell** desktop rice pa
 
 Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 
+## Previews
+
+### Triptych Dashboard (`Super`)
+![Athenian Silicon Triptych Dashboard](previews/triptych-dashboard.png)
+
+### Desktop Colonnade & Vitrail Frame
+![Colonnade Desktop & Vitrail Frame](previews/desktop-colonnade.jpg)
+
+### Carved Stone Pillar Dock & Custom Medallion Icons
+| Pillar Dock | Custom App Icons |
+| :---: | :---: |
+| <img src="previews/pillar-dock.png" alt="Carved Stone Pillar Dock" height="420" /> | <img src="previews/custom-icons.png" alt="13 Custom Greco-Silicon Medallion Icons" height="420" /> |
+
 ## What's Included
 
 | Component | Path | Description |

@@ -131,45 +131,34 @@ PanelWindow {
                 spacing: 22
 
             // ════════════════════════════════════════════════════════════════
-            // LEFT ARCH — APPLICATIONS (Arch/Owl Crest + Applications)
+            // LEFT ARCH — APPLICATIONS (Carved Marble Arch + Applications)
             // ════════════════════════════════════════════════════════════════
-            Rectangle {
-                Layout.preferredWidth: 340
+            Item {
+                Layout.preferredWidth: 350
                 Layout.fillHeight: true
-                radius: 12
-                color: Theme.bgSurfaceHeavy
-                border.color: Theme.accentBrass
-                border.width: 2
-                clip: true
 
                 Image {
-                    source: Theme.pcbTracesSvg
-                    width: 28
-                    anchors.left: parent.left
-                    anchors.top: parent.top
-                    anchors.bottom: parent.bottom
-                    opacity: 0.28
-                }
-                Image {
-                    source: Theme.pcbTracesSvg
-                    width: 28
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.bottom: parent.bottom
-                    opacity: 0.28
-                    mirror: true
+                    source: Theme.triptychSideArchSvg
+                    anchors.fill: parent
+                    fillMode: Image.Stretch
+                    smooth: true
+                    z: 0
                 }
 
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 20
-                    spacing: 12
+                    anchors.leftMargin: 40
+                    anchors.rightMargin: 40
+                    anchors.topMargin: 52
+                    anchors.bottomMargin: 76
+                    spacing: 10
+                    z: 2
 
                     Image {
                         source: Theme.archLogoPng
                         Layout.alignment: Qt.AlignHCenter
-                        Layout.preferredWidth: 78
-                        Layout.preferredHeight: 78
+                        Layout.preferredWidth: 64
+                        Layout.preferredHeight: 64
                         fillMode: Image.PreserveAspectFit
                         smooth: true
                         mipmap: true
@@ -362,23 +351,24 @@ PanelWindow {
                             }
                         }
                     }
+                }
 
-                    // APPLICATIONS Base Plaque
-                    Rectangle {
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: 38
-                        radius: 4
-                        color: Theme.bgElevated
-                        border.color: Theme.accentBrass
-                        border.width: 1
-                        Text {
-                            anchors.centerIn: parent
-                            text: "APPLICATIONS"
-                            color: Theme.fgPrimary
-                            font.family: Theme.fontDisplay
-                            font.pixelSize: 13
-                            font.letterSpacing: 2.2
-                        }
+                // Engraved APPLICATIONS label inside marble pedestal plaque
+                Item {
+                    z: 3
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: parent.height * (666 / 720)
+                    width: parent.width * (202 / 350)
+                    height: parent.height * (44 / 720)
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: "APPLICATIONS"
+                        color: "#3A2C16"
+                        font.family: Theme.fontDisplay
+                        font.pixelSize: 13
+                        font.bold: true
+                        font.letterSpacing: 2.2
                     }
                 }
             }
@@ -390,137 +380,156 @@ PanelWindow {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
 
-                ColumnLayout {
+                Item {
+                    id: archBox
                     anchors.fill: parent
-                    spacing: 10
 
-                    Item {
-                        id: archBox
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
+                    // Soft breathing cyan glow behind the carved marble arch
+                    Rectangle {
+                        anchors.centerIn: parent
+                        width: Math.min(parent.width * 0.70, parent.height * 0.56)
+                        height: parent.height * 0.74
+                        radius: width / 2
+                        color: Theme.accentCyan
+                        opacity: 0.10
 
-                        // Soft breathing cyan glow behind the carved marble arch
-                        Rectangle {
-                            anchors.centerIn: parent
-                            width: Math.min(parent.width * 0.70, parent.height * 0.56)
-                            height: parent.height * 0.74
-                            radius: width / 2
-                            color: Theme.accentCyan
-                            opacity: 0.10
-
-                            SequentialAnimation on opacity {
-                                running: dash.shown
-                                loops: Animation.Infinite
-                                NumberAnimation { from: 0.07; to: 0.14; duration: 2600; easing.type: Easing.InOutSine }
-                                NumberAnimation { from: 0.14; to: 0.07; duration: 2600; easing.type: Easing.InOutSine }
-                            }
-                        }
-
-                        // Aspect-locked 768:1024 container keeps Socrates, arch frame, and plinth label perfectly aligned
-                        Item {
-                            id: archContainer
-                            readonly property real fitH: Math.min(archBox.height, archBox.width * (1024 / 768))
-                            width: fitH * (768 / 1024)
-                            height: fitH
-                            anchors.centerIn: parent
-
-                            // Socrates portrait tucked strictly inside the marble archway opening
-                            Rectangle {
-                                x: archContainer.width * 0.195
-                                y: archContainer.height * 0.215
-                                width: archContainer.width * 0.61
-                                height: archContainer.height * 0.645
-                                radius: width * 0.32
-                                color: Theme.bgCanvas
-                                clip: true
-                                z: 1
-
-                                Image {
-                                    id: socImg
-                                    source: Theme.socratesPng
-                                    anchors.fill: parent
-                                    fillMode: Image.PreserveAspectCrop
-                                    smooth: true
-                                    mipmap: true
-                                }
-
-                                Image {
-                                    visible: socImg.status !== Image.Ready
-                                    source: Theme.astrolabeSvg
-                                    width: 220
-                                    height: 220
-                                    anchors.centerIn: parent
-                                    opacity: 0.45
-                                }
-                            }
-
-                            // Carved Marble Ionic Temple Archway Cutout
-                            Image {
-                                id: archFrameImg
-                                source: Theme.templeArchPng
-                                anchors.fill: parent
-                                fillMode: Image.PreserveAspectFit
-                                smooth: true
-                                mipmap: true
-                                z: 2
-                            }
-
-                            // Engraved SeckRates label on center marble base plinth
-                            Text {
-                                anchors.horizontalCenter: parent.horizontalCenter
-                                y: archContainer.height * 0.892
-                                text: "SeckRates"
-                                color: "#3A2C16"
-                                font.family: Theme.fontDisplay
-                                font.pixelSize: 11
-                                font.bold: true
-                                z: 4
-                            }
+                        SequentialAnimation on opacity {
+                            running: dash.shown
+                            loops: Animation.Infinite
+                            NumberAnimation { from: 0.07; to: 0.14; duration: 2600; easing.type: Easing.InOutSine }
+                            NumberAnimation { from: 0.14; to: 0.07; duration: 2600; easing.type: Easing.InOutSine }
                         }
                     }
 
-                    // Quick Action Bar
-                    RowLayout {
-                        Layout.alignment: Qt.AlignHCenter
-                        spacing: 10
+                    // Aspect-locked 768:1024 container keeps Socrates, arch frame, plinth label, and quick actions aligned
+                    Item {
+                        id: archContainer
+                        readonly property real fitH: Math.min(archBox.height, archBox.width * (1024 / 768))
+                        width: fitH * (768 / 1024)
+                        height: fitH
+                        anchors.centerIn: parent
 
-                        Repeater {
-                            model: [
-                                { icon: "󰌾", tip: "Lock", cmd: ["hyprlock"] },
-                                { icon: "", tip: "Term", cmd: ["kitty"] },
-                                { icon: "󰒓", tip: "Sys", cmd: ["kitty", "btop"] },
-                                { icon: "󰖟", tip: "Web", cmd: ["google-chrome-stable"] },
-                                { icon: "⏻", tip: "Pwr", cmd: ["systemctl", "poweroff"], danger: true }
-                            ]
-                            delegate: Rectangle {
-                                Layout.preferredWidth: 74
-                                Layout.preferredHeight: 36
-                                radius: 6
-                                color: actMouse.containsMouse ? Theme.bgElevated : Theme.bgSurfaceHeavy
-                                border.color: actMouse.containsMouse ? (modelData.danger ? Theme.statusErr : Theme.accentCyan) : Theme.accentBrassDim
-                                border.width: 1
-                                scale: actMouse.containsMouse ? 1.08 : 1.0
+                        // Socrates portrait tucked strictly inside the marble archway opening
+                        Rectangle {
+                            x: archContainer.width * 0.195
+                            y: archContainer.height * 0.215
+                            width: archContainer.width * 0.61
+                            height: archContainer.height * 0.645
+                            radius: width * 0.32
+                            color: Theme.bgCanvas
+                            clip: true
+                            z: 1
 
-                                Behavior on scale {
-                                    NumberAnimation { duration: 150; easing.type: Easing.OutBack }
-                                }
+                            Image {
+                                id: socImg
+                                source: Theme.socratesPng
+                                anchors.fill: parent
+                                fillMode: Image.PreserveAspectCrop
+                                smooth: true
+                                mipmap: true
+                            }
 
-                                Text {
-                                    anchors.centerIn: parent
-                                    text: modelData.icon + " " + modelData.tip
-                                    color: modelData.danger ? Theme.statusErr : Theme.fgPrimary
-                                    font.family: Theme.fontIcons
-                                    font.pixelSize: 11
-                                }
+                            Image {
+                                visible: socImg.status !== Image.Ready
+                                source: Theme.astrolabeSvg
+                                width: 220
+                                height: 220
+                                anchors.centerIn: parent
+                                opacity: 0.45
+                            }
+                        }
 
-                                MouseArea {
-                                    id: actMouse
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: {
-                                        Quickshell.execDetached(modelData.cmd)
-                                        dash.shown = false
+                        // Carved Marble Ionic Temple Archway Cutout
+                        Image {
+                            id: archFrameImg
+                            source: Theme.templeArchPng
+                            anchors.fill: parent
+                            fillMode: Image.PreserveAspectFit
+                            smooth: true
+                            mipmap: true
+                            z: 2
+                        }
+
+                        // Engraved SeckRates label locked inside exact marble base plaque (y=0.895..0.938)
+                        Item {
+                            x: archContainer.width * 0.36
+                            y: archContainer.height * 0.895
+                            width: archContainer.width * 0.28
+                            height: archContainer.height * 0.043
+                            z: 4
+
+                            Text {
+                                anchors.centerIn: parent
+                                width: parent.width - 8
+                                horizontalAlignment: Text.AlignHCenter
+                                text: "SeckRates"
+                                color: "#3A2C16"
+                                font.family: Theme.fontDisplay
+                                font.pixelSize: 12
+                                font.bold: true
+                                font.letterSpacing: 1.0
+                                fontSizeMode: Text.HorizontalFit
+                                minimumPixelSize: 8
+                            }
+                        }
+
+                        // Embedded icon-only Quick Action Capsule tucked at bottom of arch frame
+                        Rectangle {
+                            anchors.horizontalCenter: parent.horizontalCenter
+                            anchors.bottom: parent.bottom
+                            anchors.bottomMargin: 6
+                            height: 34
+                            width: quickRow.implicitWidth + 16
+                            radius: 6
+                            color: Theme.bgCanvas
+                            border.color: Theme.accentBrassDim
+                            border.width: 1
+                            z: 5
+
+                            Row {
+                                id: quickRow
+                                anchors.centerIn: parent
+                                spacing: 6
+
+                                Repeater {
+                                    model: [
+                                        { icon: "󰌾", tip: "Lock", cmd: ["hyprlock"] },
+                                        { icon: "", tip: "Term", cmd: ["kitty"] },
+                                        { icon: "󰒓", tip: "Sys", cmd: ["kitty", "btop"] },
+                                        { icon: "󰖟", tip: "Web", cmd: ["google-chrome-stable"] },
+                                        { icon: "⏻", tip: "Pwr", cmd: ["systemctl", "poweroff"], danger: true }
+                                    ]
+                                    delegate: Rectangle {
+                                        width: 34
+                                        height: 26
+                                        radius: 4
+                                        color: actMouse.containsMouse ? Theme.bgElevated : "transparent"
+                                        border.color: actMouse.containsMouse ? (modelData.danger ? Theme.statusErr : Theme.accentCyan) : "transparent"
+                                        border.width: 1
+                                        scale: actMouse.containsMouse ? 1.12 : 1.0
+
+                                        Behavior on scale {
+                                            NumberAnimation { duration: 150; easing.type: Easing.OutBack }
+                                        }
+
+                                        Text {
+                                            anchors.centerIn: parent
+                                            text: modelData.icon
+                                            color: modelData.danger ? Theme.statusErr : (actMouse.containsMouse ? Theme.accentCyan : Theme.fgPrimary)
+                                            font.family: Theme.fontIcons
+                                            font.pixelSize: 13
+                                        }
+
+                                        MouseArea {
+                                            id: actMouse
+                                            anchors.fill: parent
+                                            hoverEnabled: true
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                Quickshell.execDetached(modelData.cmd)
+                                                dash.shown = false
+                                            }
+                                        }
                                     }
                                 }
                             }
@@ -530,21 +539,28 @@ PanelWindow {
             }
 
             // ════════════════════════════════════════════════════════════════
-            // RIGHT ARCH — CORE SYSTEM (Date + Telemetry + Now Playing)
+            // RIGHT ARCH — CORE SYSTEM (Carved Marble Arch + Telemetry)
             // ════════════════════════════════════════════════════════════════
-            Rectangle {
-                Layout.preferredWidth: 340
+            Item {
+                Layout.preferredWidth: 350
                 Layout.fillHeight: true
-                radius: 12
-                color: Theme.bgSurfaceHeavy
-                border.color: Theme.accentBrass
-                border.width: 2
-                clip: true
+
+                Image {
+                    source: Theme.triptychSideArchSvg
+                    anchors.fill: parent
+                    fillMode: Image.Stretch
+                    smooth: true
+                    z: 0
+                }
 
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 20
-                    spacing: 12
+                    anchors.leftMargin: 40
+                    anchors.rightMargin: 40
+                    anchors.topMargin: 52
+                    anchors.bottomMargin: 76
+                    spacing: 10
+                    z: 2
 
                     // Date Header
                     Column {
@@ -555,7 +571,7 @@ PanelWindow {
                             text: dash.dayNum
                             color: Theme.accentBrass
                             font.family: Theme.fontDisplay
-                            font.pixelSize: 40
+                            font.pixelSize: 34
                             font.bold: true
                         }
                         Text {
@@ -808,23 +824,24 @@ PanelWindow {
                     }
 
                     Item { Layout.fillHeight: true }
+                }
 
-                    // CORE SYSTEM Base Plaque
-                    Rectangle {
-                        Layout.fillWidth: true
-                        Layout.preferredHeight: 38
-                        radius: 4
-                        color: Theme.bgElevated
-                        border.color: Theme.accentBrass
-                        border.width: 1
-                        Text {
-                            anchors.centerIn: parent
-                            text: "CORE SYSTEM"
-                            color: Theme.fgPrimary
-                            font.family: Theme.fontDisplay
-                            font.pixelSize: 13
-                            font.letterSpacing: 2.2
-                        }
+                // Engraved CORE SYSTEM label inside marble pedestal plaque
+                Item {
+                    z: 3
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    y: parent.height * (666 / 720)
+                    width: parent.width * (202 / 350)
+                    height: parent.height * (44 / 720)
+
+                    Text {
+                        anchors.centerIn: parent
+                        text: "CORE SYSTEM"
+                        color: "#3A2C16"
+                        font.family: Theme.fontDisplay
+                        font.pixelSize: 13
+                        font.bold: true
+                        font.letterSpacing: 2.2
                     }
                 }
             }

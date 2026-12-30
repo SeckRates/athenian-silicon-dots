@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="720" viewBox="0 0 350 720" fill="none">
+  <defs>
+    <!-- Cream / alabaster marble stone gradients matching temple_arch_frame.png -->
+    <linearGradient id="marbleArch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EBE5D7"/>
+      <stop offset="35%" stop-color="#D8D0C0"/>
+      <stop offset="72%" stop-color="#C9C0AF"/>
+      <stop offset="100%" stop-color="#8F8573"/>
+    </linearGradient>
+    <linearGradient id="marbleColL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8F8573"/>
+      <stop offset="28%" stop-color="#EBE5D7"/>
+      <stop offset="68%" stop-color="#C9C0AF"/>
+      <stop offset="100%" stop-color="#6B6253"/>
+    </linearGradient>
+    <linearGradient id="marbleColR" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6B6253"/>
+      <stop offset="32%" stop-color="#C9C0AF"/>
+      <stop offset="72%" stop-color="#EBE5D7"/>
+      <stop offset="100%" stop-color="#8F8573"/>
+    </linearGradient>
+    <linearGradient id="basaltCol" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0E1319"/>
+      <stop offset="30%" stop-color="#202934"/>
+      <stop offset="68%" stop-color="#161D26"/>
+      <stop offset="100%" stop-color="#0E1319"/>
+    </linearGradient>
+    <linearGradient id="brassGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5C88A"/>
+      <stop offset="45%" stop-color="#C8A464"/>
+      <stop offset="100%" stop-color="#6E542A"/>
+    </linearGradient>
+    <linearGradient id="brassHoriz" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6E542A"/>
+      <stop offset="30%" stop-color="#E5C88A"/>
+      <stop offset="65%" stop-color="#C8A464"/>
+      <stop offset="100%" stop-color="#4E3B1C"/>
+    </linearGradient>
+    <linearGradient id="cavityGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1218" stop-opacity="0.96"/>
+      <stop offset="35%" stop-color="#151A22" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#10151C" stop-opacity="0.97"/>
+    </linearGradient>
+    <linearGradient id="pedestalStone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EBE5D7"/>
+      <stop offset="22%" stop-color="#C9C0AF"/>
+      <stop offset="78%" stop-color="#A89E8B"/>
+      <stop offset="100%" stop-color="#4E463A"/>
+    </linearGradient>
+    <linearGradient id="plaqueCream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F1ECE0"/>
+      <stop offset="50%" stop-color="#E3DAC8"/>
+      <stop offset="100%" stop-color="#CFC5B2"/>
+    </linearGradient>
+    <linearGradient id="pcbCyanUp" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#4FB3C4" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#4FB3C4" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#8FF0FF" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="pcbCyanDown" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4FB3C4" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#4FB3C4" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#8FF0FF" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="cyanGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="1.4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- Small Greek-key meander unit for flanking base frieze -->
+    <pattern id="meanderMini" x="0" y="0" width="16" height="12" patternUnits="userSpaceOnUse">
+      <rect width="16" height="12" fill="#232830" fill-opacity="0.35"/>
+      <path d="M1 10 H13 V2 H5 V8 H10 V5 H8" stroke="#6E542A" stroke-width="1.4" fill="none"/>
+      <path d="M1 10 H13 V2 H5 V8 H10 V5 H8" stroke="#C8A464" stroke-opacity="0.8" stroke-width="0.7" fill="none"/>
+    </pattern>
+  </defs>
+
+  <!-- ══ Dark Obsidian Arched Interior Cavity (x=34..316, y=40..654) ══ -->
+  <path d="M 34 654 L 34 168 A 141 128 0 0 1 316 168 L 316 654 Z" fill="url(#cavityGrad)"/>
+  <!-- Subtle inner cyan & brass hairline inside arch opening -->
+  <path d="M 36.5 652 L 36.5 168 A 138.5 125.5 0 0 1 313.5 168 L 313.5 652" stroke="#4FB3C4" stroke-opacity="0.22" stroke-width="1"/>
+  <path d="M 34 652 L 34 168 A 141 128 0 0 1 316 168 L 316 652" stroke="#080A0D" stroke-width="2"/>
+
+  <!-- ══ Sculpted Marble Outer Arch Ring ══ -->
+  <path d="M 10 168 A 165 156 0 0 1 340 168 L 316 168 A 141 128 0 0 0 34 168 Z"
+        fill="url(#marbleArch)" stroke="#4E463A" stroke-width="1.4"/>
+  <!-- Outer sculpted molding edge -->
+  <path d="M 18 165 A 157 148 0 0 1 332 165"
+        stroke="#F6F2E8" stroke-opacity="0.75" stroke-width="1.6" fill="none"/>
+  <path d="M 24 166 A 151 141 0 0 1 326 166"
+        stroke="#8F8573" stroke-width="1.2" fill="none"/>
+  <!-- Golden brass inner archivolt trim -->
+  <path d="M 30 167 A 145 133 0 0 1 320 167"
+        stroke="url(#brassHoriz)" stroke-width="2.4" fill="none"/>
+  <path d="M 33.5 168 A 141.5 128.5 0 0 1 316.5 168"
+        stroke="#4E463A" stroke-width="1" fill="none"/>
+
+  <!-- Radial voussoir stone joint notches along the arch -->
+  <g stroke="#6B6253" stroke-opacity="0.55" stroke-width="0.9">
+    <line x1="25" y1="126" x2="46" y2="132"/>
+    <line x1="49" y1="86" x2="67" y2="99"/>
+    <line x1="87" y1="52" x2="100" y2="70"/>
+    <line x1="130" y1="27" x2="138" y2="49"/>
+    <line x1="220" y1="27" x2="212" y2="49"/>
+    <line x1="263" y1="52" x2="250" y2="70"/>
+    <line x1="301" y1="86" x2="283" y2="99"/>
+    <line x1="325" y1="126" x2="304" y2="132"/>
+  </g>
+
+  <!-- ══ Left & Right Acroteria Finials (at arch haunches) ══ -->
+  <g stroke="#4E463A" stroke-width="1.1">
+    <path d="M 8 150 Q 4 128 16 116 Q 18 128 24 124 Q 20 138 30 148 Z" fill="url(#marbleArch)"/>
+    <path d="M 14 146 Q 11 134 17 125" stroke="#C8A464" stroke-width="1" fill="none"/>
+    <path d="M 342 150 Q 346 128 334 116 Q 332 128 326 124 Q 330 138 320 148 Z" fill="url(#marbleArch)"/>
+    <path d="M 336 146 Q 339 134 333 125" stroke="#C8A464" stroke-width="1" fill="none"/>
+  </g>
+
+  <!-- ══ Central Carved Keystone (x=158..192, y=4..44) ══ -->
+  <g>
+    <polygon points="154,6 196,6 188,44 162,44" fill="url(#marbleArch)" stroke="#4E463A" stroke-width="1.4"/>
+    <polygon points="158,10 192,10 185,40 165,40" fill="none" stroke="#C8A464" stroke-width="1"/>
+    <!-- Recessed brass diamond emblem inside keystone -->
+    <polygon points="175,14 183,25 175,36 167,25" fill="url(#brassGrad)" stroke="#4E3B1C" stroke-width="0.9"/>
+    <circle cx="175" cy="25" r="2.6" fill="#8FF0FF" filter="url(#cyanGlow)"/>
+  </g>
+
+  <!-- ══ Dark Basalt Side Columns (y=192..652) ══ -->
+  <!-- Left Column (x=10..34, center x=22) -->
+  <g>
+    <rect x="10" y="192" width="24" height="448" fill="url(#basaltCol)" stroke="#3B4754" stroke-width="1"/>
+    <!-- Subtle dark vertical bevel highlights -->
+    <line x1="12" y1="194" x2="12" y2="638" stroke="#4D5C6B" stroke-opacity="0.45" stroke-width="0.8"/>
+    <line x1="32" y1="194" x2="32" y2="638" stroke="#080A0D" stroke-opacity="0.8" stroke-width="1"/>
+    <!-- Symmetrical top glowing cyan PCB trace bundle (center x=22) -->
+    <g filter="url(#cyanGlow)" stroke="url(#pcbCyanDown)" stroke-width="1.15" fill="none">
+      <path d="M 22 196 V 330"/>
+      <path d="M 18 196 V 268 L 14 276 V 308"/>
+      <path d="M 26 196 V 276 L 30 284 V 316"/>
+      <circle cx="22" cy="330" r="1.9" fill="#8FF0FF"/>
+      <circle cx="14" cy="308" r="1.8" fill="#8FF0FF"/>
+      <circle cx="30" cy="316" r="1.8" fill="#8FF0FF"/>
+    </g>
+    <!-- Symmetrical bottom glowing cyan PCB trace bundle (center x=22) -->
+    <g filter="url(#cyanGlow)" stroke="url(#pcbCyanUp)" stroke-width="1.15" fill="none">
+      <path d="M 22 636 V 496"/>
+      <path d="M 18 636 V 558 L 14 550 V 518"/>
+      <path d="M 26 636 V 550 L 30 542 V 510"/>
+      <circle cx="22" cy="496" r="1.9" fill="#8FF0FF"/>
+      <circle cx="14" cy="518" r="1.8" fill="#8FF0FF"/>
+      <circle cx="30" cy="510" r="1.8" fill="#8FF0FF"/>
+    </g>
+    <!-- Column attic base rings -->
+    <rect x="6" y="640" width="32" height="5" rx="2" fill="url(#marbleArch)" stroke="#4E463A" stroke-width="0.9"/>
+    <rect x="4" y="645" width="36" height="7" fill="url(#pedestalStone)" stroke="#4E463A" stroke-width="1"/>
+  </g>
+
+  <!-- Right Column (x=316..340, center x=328) -->
+  <g>
+    <rect x="316" y="192" width="24" height="448" fill="url(#basaltCol)" stroke="#3B4754" stroke-width="1"/>
+    <!-- Subtle dark vertical bevel highlights -->
+    <line x1="318" y1="194" x2="318" y2="638" stroke="#080A0D" stroke-opacity="0.8" stroke-width="1"/>
+    <line x1="338" y1="194" x2="338" y2="638" stroke="#4D5C6B" stroke-opacity="0.45" stroke-width="0.8"/>
+    <!-- Symmetrical top glowing cyan PCB trace bundle (center x=328) -->
+    <g filter="url(#cyanGlow)" stroke="url(#pcbCyanDown)" stroke-width="1.15" fill="none">
+      <path d="M 328 196 V 330"/>
+      <path d="M 324 196 V 276 L 320 284 V 316"/>
+      <path d="M 332 196 V 268 L 336 276 V 308"/>
+      <circle cx="328" cy="330" r="1.9" fill="#8FF0FF"/>
+      <circle cx="320" cy="316" r="1.8" fill="#8FF0FF"/>
+      <circle cx="336" cy="308" r="1.8" fill="#8FF0FF"/>
+    </g>
+    <!-- Symmetrical bottom glowing cyan PCB trace bundle (center x=328) -->
+    <g filter="url(#cyanGlow)" stroke="url(#pcbCyanUp)" stroke-width="1.15" fill="none">
+      <path d="M 328 636 V 496"/>
+      <path d="M 324 636 V 550 L 320 542 V 510"/>
+      <path d="M 332 636 V 558 L 336 550 V 518"/>
+      <circle cx="328" cy="496" r="1.9" fill="#8FF0FF"/>
+      <circle cx="320" cy="510" r="1.8" fill="#8FF0FF"/>
+      <circle cx="336" cy="518" r="1.8" fill="#8FF0FF"/>
+    </g>
+    <!-- Column attic base rings -->
+    <rect x="312" y="640" width="32" height="5" rx="2" fill="url(#marbleArch)" stroke="#4E463A" stroke-width="0.9"/>
+    <rect x="310" y="645" width="36" height="7" fill="url(#pedestalStone)" stroke="#4E463A" stroke-width="1"/>
+  </g>
+
+  <!-- ══ Aged-Brass Corinthian / Ionic Capitals (y=148..192) ══ -->
+  <!-- Left Capital (x=4..38) -->
+  <g stroke="#4E3B1C" stroke-width="1">
+    <rect x="2" y="148" width="38" height="7" fill="url(#marbleArch)" stroke="#4E463A"/>
+    <rect x="4" y="155" width="34" height="5" fill="url(#brassGrad)"/>
+    <path d="M 5 160 H 37 L 34 184 H 8 Z" fill="url(#brassGrad)"/>
+    <!-- Volute scrolls -->
+    <circle cx="7" cy="166" r="5" fill="url(#brassGrad)"/>
+    <circle cx="7" cy="166" r="2.2" fill="#6E542A"/>
+    <circle cx="35" cy="166" r="5" fill="url(#brassGrad)"/>
+    <circle cx="35" cy="166" r="2.2" fill="#6E542A"/>
+    <!-- Carved acanthus leaf ribs -->
+    <path d="M 14 184 Q 16 170 12 162 M 21 184 V 162 M 28 184 Q 26 170 30 162" stroke="#4E3B1C" stroke-width="0.9" fill="none"/>
+    <rect x="7" y="184" width="28" height="4" rx="1" fill="url(#brassHoriz)"/>
+    <rect x="9" y="188" width="24" height="4" fill="url(#marbleColL)" stroke="#4E463A"/>
+  </g>
+
+  <!-- Right Capital (x=312..346) -->
+  <g stroke="#4E3B1C" stroke-width="1">
+    <rect x="310" y="148" width="38" height="7" fill="url(#marbleArch)" stroke="#4E463A"/>
+    <rect x="312" y="155" width="34" height="5" fill="url(#brassGrad)"/>
+    <path d="M 313 160 H 345 L 342 184 H 316 Z" fill="url(#brassGrad)"/>
+    <!-- Volute scrolls -->
+    <circle cx="315" cy="166" r="5" fill="url(#brassGrad)"/>
+    <circle cx="315" cy="166" r="2.2" fill="#6E542A"/>
+    <circle cx="343" cy="166" r="5" fill="url(#brassGrad)"/>
+    <circle cx="343" cy="166" r="2.2" fill="#6E542A"/>
+    <!-- Carved acanthus leaf ribs -->
+    <path d="M 322 184 Q 324 170 320 162 M 329 184 V 162 M 336 184 Q 334 170 338 162" stroke="#4E3B1C" stroke-width="0.9" fill="none"/>
+    <rect x="315" y="184" width="28" height="4" rx="1" fill="url(#brassHoriz)"/>
+    <rect x="317" y="188" width="24" height="4" fill="url(#marbleColR)" stroke="#4E463A"/>
+  </g>
+
+  <!-- ══ Carved Marble Pedestal Base (y=652..720) ══ -->
+  <!-- Main lintel & stepped plinth body -->
+  <rect x="2" y="652" width="346" height="8" fill="url(#marbleArch)" stroke="#4E463A" stroke-width="1.2"/>
+  <rect x="6" y="660" width="338" height="50" fill="url(#pedestalStone)" stroke="#4E463A" stroke-width="1.2"/>
+  <!-- Bottom heavy base footing -->
+  <rect x="0" y="710" width="350" height="10" fill="#8F8573" stroke="#4E463A" stroke-width="1.2"/>
+  <line x1="2" y1="712" x2="348" y2="712" stroke="#EBE5D7" stroke-opacity="0.55" stroke-width="1"/>
+
+  <!-- Stepped side plinth blocks under columns -->
+  <rect x="4" y="660" width="38" height="50" fill="url(#marbleColL)" stroke="#4E463A" stroke-width="1"/>
+  <rect x="308" y="660" width="38" height="50" fill="url(#marbleColR)" stroke="#4E463A" stroke-width="1"/>
+
+  <!-- Flanking Greek-key meander accents between columns and center plaque -->
+  <rect x="42" y="676" width="30" height="12" fill="url(#meanderMini)" stroke="#6E542A" stroke-width="0.8"/>
+  <rect x="278" y="676" width="30" height="12" fill="url(#meanderMini)" stroke="#6E542A" stroke-width="0.8"/>
+
+  <!-- Recessed cream-marble center plaque (x=74..276, y=666..710) -->
+  <rect x="70" y="662" width="210" height="48" fill="#8F8573" stroke="#4E463A" stroke-width="1.2"/>
+  <rect x="74" y="666" width="202" height="44" rx="2" fill="url(#plaqueCream)" stroke="#C8A464" stroke-width="1.6"/>
+  <rect x="77" y="669" width="196" height="38" rx="1" fill="none" stroke="#8F8573" stroke-opacity="0.7" stroke-width="0.9"/>
+</svg>
