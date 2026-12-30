@@ -28,31 +28,46 @@ cp -a "${CONFIG_SRC}/." "${CONFIG_DST}/"
 chmod +x "${CONFIG_DST}/hypr/scripts/"*.sh 2>/dev/null || true
 chmod +x "${CONFIG_DST}/athenian/install_sddm_theme.sh" 2>/dev/null || true
 chmod +x "${CONFIG_DST}/scripts/telemetry/"*.sh 2>/dev/null || true
+chmod +x "${CONFIG_DST}/athenian/mpv-music/athenian_music.py" "${CONFIG_DST}/athenian/mpv-music/athenian-music" 2>/dev/null || true
+
+# Install Athenian MPV Music launcher wrapper into ~/.local/bin
+if [[ -f "${CONFIG_DST}/athenian/mpv-music/athenian-music" ]]; then
+    mkdir -p "${HOME}/.local/bin"
+    cp -f "${CONFIG_DST}/athenian/mpv-music/athenian-music" "${HOME}/.local/bin/athenian-music"
+    chmod +x "${HOME}/.local/bin/athenian-music"
+fi
 
 # Symlink gtk-dark.css -> gtk.css for GTK4 / Nautilus dark mode
 if [[ -f "${CONFIG_DST}/gtk-4.0/gtk.css" ]]; then
     ln -sf "${CONFIG_DST}/gtk-4.0/gtk.css" "${CONFIG_DST}/gtk-4.0/gtk-dark.css"
 fi
 
-# Initialize theme mode and Kitty palette if missing
+# Initialize theme mode, Kitty palette, and active YouTube Music icon if missing
 if [[ ! -f "${CONFIG_DST}/athenian/theme_mode" ]]; then
     echo "dark" > "${CONFIG_DST}/athenian/theme_mode"
 fi
 if [[ -f "${CONFIG_DST}/kitty/theme-dark.conf" && ! -f "${CONFIG_DST}/kitty/current-theme.conf" ]]; then
     cp -f "${CONFIG_DST}/kitty/theme-dark.conf" "${CONFIG_DST}/kitty/current-theme.conf"
 fi
+if [[ -f "${CONFIG_DST}/athenian/assets/icons/ytmusic.png" && ! -f "${CONFIG_DST}/athenian/assets/ytmusic_active.png" ]]; then
+    cp -f "${CONFIG_DST}/athenian/assets/icons/ytmusic.png" "${CONFIG_DST}/athenian/assets/ytmusic_active.png"
+fi
 
 # Install YouTube Music desktop entry if present
 if [[ -f "${CONFIG_DST}/athenian/youtube-music.desktop" ]]; then
     mkdir -p "${HOME}/.local/share/applications"
     cp -f "${CONFIG_DST}/athenian/youtube-music.desktop" "${HOME}/.local/share/applications/youtube-music.desktop"
+    if command -v update-desktop-database >/dev/null 2>&1; then
+        update-desktop-database "${HOME}/.local/share/applications" 2>/dev/null || true
+    fi
 fi
 
 echo ""
 echo "==> Done! Next steps:"
 echo "  1. Reload Hyprland & Quickshell: hyprctl reload && pkill -x quickshell && ~/.config/hypr/scripts/launch_shell.sh &"
-echo "  2. (Optional) Install SDDM greeter theme: sudo ~/.config/athenian/install_sddm_theme.sh"
+echo "  2. Launch Athenian MPV Music: ~/.local/bin/athenian-music (or click YouTube Music in your Dock / app menu)."
+echo "  3. (Optional) Install SDDM greeter theme: sudo ~/.config/athenian/install_sddm_theme.sh"
 echo "     Add --switch-dm to switch your active display manager to SDDM."
-echo "  3. (Optional) Load the YouTube Music theme extension in Chrome:"
+echo "  4. (Optional) Load the YouTube Music Chrome extension:"
 echo "     Open chrome://extensions -> Developer mode -> Load unpacked -> ~/.config/athenian/ytmusic-theme"
-echo "  4. Adjust monitor names/resolutions in ~/.config/hypr/hyprland.lua if your displays differ from DP-1 / HDMI-A-1."
+echo "  5. Adjust monitor names/resolutions in ~/.config/hypr/hyprland.lua if your displays differ from DP-1 / HDMI-A-1."
