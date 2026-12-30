@@ -497,6 +497,7 @@ PanelWindow {
                                         { icon: "", tip: "Term", cmd: ["kitty"] },
                                         { icon: "󰒓", tip: "Sys", cmd: ["kitty", "btop"] },
                                         { icon: "󰖟", tip: "Web", cmd: ["google-chrome-stable"] },
+                                        { icon: "", tip: "GNOME", cmd: [Quickshell.env("HOME") + "/.config/hypr/scripts/switch_to_gnome.sh"] },
                                         { icon: "󰍃", tip: "Logout", cmd: ["hyprctl", "dispatch", "hl.dsp.exit()"] },
                                         { icon: "⏻", tip: "Pwr", cmd: ["systemctl", "poweroff"], danger: true }
                                     ]
