@@ -1,0 +1,15 @@
+{
+  "uuid": "athenian-shell@SeckRates.local",
+  "name": "Athenian Silicon Shell",
+  "description": "Full Athenian Silicon desktop shell for GNOME 51: SECKRATES Top Bar with [ 01 : DEV ]..[ 06 : FFA ] scene tabs, live telemetry, Light/Dark toggle button, Left Carved Stone Pillar Dock, and 3-Arch Triptych Dashboard.",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "version": 1
+}

@@ -116,5 +116,6 @@ echo "     Open chrome://extensions -> Developer mode -> Load unpacked -> ~/.con
 echo "  5. (Optional) Load the Athenian Web Overrides Chrome extension (YouTube, Salesforce, Docs, Sheets, Gmail, Facebook):"
 echo "     Open chrome://extensions -> Developer mode -> Load unpacked -> ~/.config/athenian/athenian-silicon-web"
 echo "  6. (Optional) GNOME Shell & GTK3/4 themes installed in ~/.themes/ (Athenian-Silicon-Dark & Athenian-Silicon-Light)."
-echo "     Enable User Themes + athenian-workspaces@SeckRates.local ([ 01 : DEV ]..[ 06 : FFA ]) and run ~/.config/hypr/scripts/toggle_theme.sh dark|light to sync."
+echo "     Enable User Themes + athenian-shell@SeckRates.local (Top Bar, Light/Dark button, Pillar Dock, 3-Arch Triptych)."
+echo "     Shortcuts: Super+Shift+T toggles Dark/Light, Super+Space toggles the Triptych Dashboard."
 echo "  7. Adjust monitor names/resolutions in ~/.config/hypr/hyprland.lua if your displays differ from DP-1 / HDMI-A-1."
