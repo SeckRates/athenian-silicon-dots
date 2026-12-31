@@ -1,0 +1,91 @@
+/* Athenian Silicon — Shared Design Tokens (Dark & Light)
+ * Exact palette synced with quickshell/Theme.qml.
+ * Switches live via prefers-color-scheme.
+ */
+
+:root {
+  /* Dark Mode — Obsidian, Basalt, Cyan PCB, Aged Brass */
+  --as-bg-base: #0D1014;
+  --as-bg-surface: #151A22;
+  --as-bg-elevated: #1C232E;
+  --as-border: #232A36;
+  --as-border-gold: #C8A464;
+  --as-text-primary: #E8E6E1;
+  --as-text-muted: #7B8494;
+  --as-accent: #4FB3C4;
+  --as-accent-soft: rgba(79, 179, 196, 0.16);
+  --as-accent-dim: rgba(79, 179, 196, 0.35);
+  --as-brass: #C8A464;
+  --as-brass-soft: rgba(200, 164, 100, 0.16);
+  --as-brass-dim: rgba(200, 164, 100, 0.45);
+  --as-ok: #7EC699;
+  --as-err: #D16969;
+  --as-scroll-thumb: rgba(200, 164, 100, 0.38);
+  --as-scroll-track: #0D1014;
+
+  /* Warm marble card used for hardcoded HTML email bodies */
+  --as-reading-card-bg: #EFEAE0;
+  --as-reading-card-fg: #1B222C;
+
+  /* Inline SVG Greek-Key Meander (Dark — Aged Brass) */
+  --as-svg-meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8' fill='none'%3E%3Cpath d='M0 7 H10 V1 H2 V5 H6 V3 H4 M10 7 H12 V1 H22 V7 H14 V3 H18 V5 H16 M22 7 H24' stroke='%23C8A464' stroke-opacity='0.58' stroke-width='0.9'/%3E%3C/svg%3E");
+
+  /* Typography */
+  --as-font-display: "Cinzel", Georgia, serif;
+  --as-font-serif: "EB Garamond", Georgia, serif;
+  --as-font-mono: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Light Mode — Parian Alabaster, Travertine, Aegean Teal, Burnished Bronze */
+    --as-bg-base: #F3EFE6;
+    --as-bg-surface: #E7E0D2;
+    --as-bg-elevated: #DCD3C1;
+    --as-border: #C9BEA8;
+    --as-border-gold: #9A7432;
+    --as-text-primary: #1B222C;
+    --as-text-muted: #5A6472;
+    --as-accent: #1B7F91;
+    --as-accent-soft: rgba(27, 127, 145, 0.14);
+    --as-accent-dim: rgba(27, 127, 145, 0.32);
+    --as-brass: #9A7432;
+    --as-brass-soft: rgba(154, 116, 50, 0.14);
+    --as-brass-dim: rgba(154, 116, 50, 0.48);
+    --as-ok: #2D8653;
+    --as-err: #B84242;
+    --as-scroll-thumb: rgba(154, 116, 50, 0.42);
+    --as-scroll-track: #F3EFE6;
+
+    --as-reading-card-bg: #F7F4EC;
+    --as-reading-card-fg: #1B222C;
+
+    /* Inline SVG Greek-Key Meander (Light — Burnished Bronze) */
+    --as-svg-meander: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8' fill='none'%3E%3Cpath d='M0 7 H10 V1 H2 V5 H6 V3 H4 M10 7 H12 V1 H22 V7 H14 V3 H18 V5 H16 M22 7 H24' stroke='%239A7432' stroke-opacity='0.60' stroke-width='0.9'/%3E%3C/svg%3E");
+  }
+}
+
+/* Custom Athenian scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--as-scroll-thumb) var(--as-scroll-track);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--as-scroll-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--as-scroll-thumb);
+  border-radius: 4px;
+  border: 1px solid transparent;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--as-brass);
+}

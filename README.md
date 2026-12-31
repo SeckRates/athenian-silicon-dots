@@ -40,6 +40,7 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 | **SDDM Theme** | `config/athenian/sddm-theme-athenian/` | Custom Qt6 greeter (Dark & Light) with built-in QWERTY On-Screen Keyboard and Hyprland session default (`install_sddm_theme.sh`). |
 | **GTK4 / Nautilus** | `config/gtk-4.0/` | Mode-matched Dark basalt / Light alabaster PCB CSS themes for GNOME Files (`nautilus`). |
 | **YouTube Music Theme** | `config/athenian/ytmusic-theme/` | Optional Chrome unpacked extension (`v1.1.1`) styling `music.youtube.com` with PCB traces, brass meanders, astrolabe watermarks, and dynamic titlebar/favicon colors. |
+| **Athenian Web Overrides** | `config/athenian/athenian-silicon-web/` | Optional Chrome MV3 unpacked extension (`v1.0.0`) styling YouTube, Salesforce, Google Docs, Google Sheets, Gmail, and Facebook using live Dark/Light Athenian Silicon tokens. |
 | **Terminal & CLI** | `config/kitty/`, `config/btop/`, `config/yazi/`, `config/fastfetch/`, `config/starship.toml`, `config/rofi/`, `config/waybar/` | Matching Athenian Silicon styling (with live `kitty/theme-{dark,light}.conf` & `btop/themes/athenian-{dark,light}.theme` reload). |
 | **XDG Portals** | `config/xdg-desktop-portal/` | `hyprland-portals.conf` routing `ScreenCast`, `Screenshot`, `GlobalShortcuts`, and `Settings` portals cleanly. |
 | **Assets & Icons** | `config/athenian/assets/` | Dark & Light wallpapers, marble grain, classical arches, SVGs (`dock_pillar_frame*.svg`, `triptych_side_arch*.svg`, `circuit_current_ring.svg`, etc.), and 13 `256×256` RGBA app icons per mode. |
@@ -90,6 +91,7 @@ Existing directories in `~/.config/` are automatically backed up to `~/.config/a
 ### Post-install (Optional)
 - **SDDM greeter theme:** `sudo ~/.config/athenian/install_sddm_theme.sh` (add `--switch-dm` to enable SDDM).
 - **YouTube Music Chrome extension (optional browser styling):** Load `~/.config/athenian/ytmusic-theme` unpacked via `chrome://extensions` (Developer mode).
+- **Athenian Web Overrides Chrome extension (optional 6-app styling):** Load `~/.config/athenian/athenian-silicon-web` unpacked via `chrome://extensions` (Developer mode) to theme YouTube, Salesforce, Google Docs, Google Sheets, Gmail, and Facebook live with your system color scheme.
 - **Monitors:** Update monitor outputs and coordinates in `~/.config/hypr/hyprland.lua` to match your setup.
 
 ## Updating the MPV Music Player Playlist

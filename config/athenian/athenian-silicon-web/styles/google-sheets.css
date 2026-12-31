@@ -1,0 +1,109 @@
+/* Athenian Silicon — Google Sheets (UI Chrome Only)
+ * Spreadsheet grid <canvas> is intentionally untouched (no invert hacks).
+ */
+
+/* Top header, menu bar & toolbar */
+#docs-chrome,
+#docs-header,
+#docs-menubar,
+#docs-toolbar-wrapper,
+#docs-toolbar,
+.docs-titlebar-buttons {
+  background-color: var(--as-bg-surface) !important;
+  color: var(--as-text-primary) !important;
+  border-color: var(--as-border) !important;
+}
+
+#docs-chrome {
+  border-bottom: 1px solid var(--as-brass-dim) !important;
+}
+
+.docs-title-input {
+  font-family: var(--as-font-display) !important;
+  color: var(--as-text-primary) !important;
+  background: transparent !important;
+}
+
+.docs-menubar .menu-button,
+.goog-toolbar-button,
+.goog-toolbar-menu-button,
+.goog-toolbar-combo-button-input,
+.goog-toolbar-select {
+  color: var(--as-text-primary) !important;
+}
+
+.goog-toolbar-button-hover,
+.goog-toolbar-menu-button-hover,
+.goog-toolbar-button-checked,
+.goog-toolbar-menu-button-open {
+  background-color: var(--as-accent-soft) !important;
+  border-color: var(--as-border-gold) !important;
+}
+
+/* Dark-mode-only icon tinting so dark toolbar glyphs remain crisp */
+@media (prefers-color-scheme: dark) {
+  .docs-icon-img {
+    filter: invert(0.86) sepia(0.14) hue-rotate(8deg) !important;
+  }
+}
+
+/* Formula bar & name box */
+#formula-bar,
+.formula-bar-with-name-box-wrapper,
+#t-name-box,
+#t-formula-bar-input,
+#t-formula-bar-input-container {
+  background-color: var(--as-bg-elevated) !important;
+  color: var(--as-text-primary) !important;
+  border-color: var(--as-border) !important;
+  font-family: var(--as-font-mono) !important;
+}
+
+/* Bottom sheet tab bar */
+.docs-sheet-container,
+.docs-sheet-outer-container,
+.docs-sheet-container-bar,
+.grid-bottom-bar {
+  background-color: var(--as-bg-surface) !important;
+  border-top: 1px solid var(--as-border) !important;
+}
+
+.docs-sheet-tab {
+  background-color: var(--as-bg-elevated) !important;
+  color: var(--as-text-muted) !important;
+  border-color: var(--as-border) !important;
+  font-family: var(--as-font-serif) !important;
+}
+
+.docs-sheet-tab:hover {
+  color: var(--as-text-primary) !important;
+  background-color: var(--as-accent-soft) !important;
+}
+
+.docs-sheet-active-tab {
+  background-color: var(--as-bg-base) !important;
+  color: var(--as-accent) !important;
+  border-bottom: 2px solid var(--as-border-gold) !important;
+}
+
+/* Right companion bar & dropdown menus */
+.companion-app-switcher-container,
+.docs-companion-sidebar-container,
+.goog-menu {
+  background-color: var(--as-bg-surface) !important;
+  border-color: var(--as-border-gold) !important;
+}
+
+.goog-menuitem,
+.goog-menuitem-content {
+  color: var(--as-text-primary) !important;
+}
+
+.goog-menuitem-highlight,
+.goog-menuitem-hover {
+  background-color: var(--as-accent-soft) !important;
+}
+
+.goog-menuseparator {
+  border-color: var(--as-border) !important;
+}

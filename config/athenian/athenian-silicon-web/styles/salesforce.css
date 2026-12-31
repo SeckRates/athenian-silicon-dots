@@ -1,0 +1,147 @@
+/* Athenian Silicon — Salesforce Lightning (SLDS Custom Properties)
+ * Targets --lwc-*, --slds-c-*, --slds-g-* tokens and structural SLDS regions.
+ */
+
+:root {
+  /* LWC Base Surfaces & Text */
+  --lwc-colorBackground: var(--as-bg-base);
+  --lwc-colorBackgroundAlt: var(--as-bg-surface);
+  --lwc-colorBackgroundAlt2: var(--as-bg-elevated);
+  --lwc-colorBackgroundButtonDefault: var(--as-bg-elevated);
+  --lwc-colorBackgroundButtonDefaultHover: var(--as-accent-soft);
+  --lwc-colorBackgroundInput: var(--as-bg-elevated);
+  --lwc-colorBackgroundInputActive: var(--as-bg-elevated);
+  --lwc-colorBackgroundRowHover: var(--as-accent-soft);
+  --lwc-colorBackgroundModal: var(--as-bg-surface);
+  --lwc-colorBackgroundShade: var(--as-bg-surface);
+  --lwc-colorBackgroundLight: var(--as-bg-surface);
+  --lwc-colorBorder: var(--as-border);
+  --lwc-colorBorderButtonDefault: var(--as-border);
+  --lwc-colorBorderInput: var(--as-border);
+  --lwc-colorBorderInputActive: var(--as-border-gold);
+  --lwc-colorBorderBrand: var(--as-border-gold);
+  --lwc-colorTextDefault: var(--as-text-primary);
+  --lwc-colorTextWeak: var(--as-text-muted);
+  --lwc-colorTextLabel: var(--as-text-muted);
+  --lwc-colorTextLink: var(--as-accent);
+  --lwc-colorTextLinkHover: var(--as-brass);
+  --lwc-colorBrand: var(--as-accent);
+  --lwc-brandAccessible: var(--as-accent);
+  --lwc-brandAccessibleActive: var(--as-brass);
+  --lwc-brandBackgroundPrimary: var(--as-bg-base);
+  --lwc-brandHeader: var(--as-bg-surface);
+  --lwc-brandPrimary: var(--as-accent);
+  --lwc-colorTextSuccess: var(--as-ok);
+  --lwc-colorTextError: var(--as-err);
+
+  /* SLDS Global Styling Hooks */
+  --slds-g-color-neutral-base-100: var(--as-bg-surface);
+  --slds-g-color-neutral-base-95: var(--as-bg-base);
+  --slds-g-color-neutral-base-90: var(--as-bg-elevated);
+  --slds-g-color-neutral-base-80: var(--as-border);
+  --slds-g-color-neutral-base-30: var(--as-text-muted);
+  --slds-g-color-neutral-base-10: var(--as-text-primary);
+  --slds-g-color-border-base-1: var(--as-border);
+  --slds-g-color-brand-base-50: var(--as-accent);
+  --slds-g-color-accent-1: var(--as-brass);
+
+  /* SLDS Component Hooks */
+  --slds-c-card-color-background: var(--as-bg-surface);
+  --slds-c-card-color-border: var(--as-border);
+  --slds-c-card-text-color: var(--as-text-primary);
+  --slds-c-button-brand-color-background: var(--as-accent);
+  --slds-c-button-brand-color-border: var(--as-accent);
+  --slds-c-button-brand-text-color: var(--as-bg-base);
+  --slds-c-button-neutral-color-background: var(--as-bg-elevated);
+  --slds-c-button-neutral-color-border: var(--as-border);
+  --slds-c-button-neutral-text-color: var(--as-text-primary);
+  --slds-c-input-color-background: var(--as-bg-elevated);
+  --slds-c-input-color-border: var(--as-border);
+  --slds-c-input-color-border-focus: var(--as-border-gold);
+  --slds-c-input-text-color: var(--as-text-primary);
+  --slds-c-modal-content-color-background: var(--as-bg-surface);
+  --slds-c-modal-header-color-background: var(--as-bg-surface);
+  --slds-c-modal-footer-color-background: var(--as-bg-elevated);
+}
+
+/* Global header & Lightning navigation bar */
+.slds-global-header,
+.slds-global-header_container,
+.oneHeader {
+  background-color: var(--as-bg-surface) !important;
+  color: var(--as-text-primary) !important;
+  border-bottom: 1px solid var(--as-border) !important;
+}
+
+.slds-context-bar,
+.slds-context-bar__secondary {
+  background-color: var(--as-bg-surface) !important;
+  border-top: 1px solid var(--as-border) !important;
+  border-bottom: 2px solid var(--as-brass-dim) !important;
+}
+
+.slds-context-bar__item.slds-is-active,
+.slds-context-bar__item:hover {
+  background-color: var(--as-accent-soft) !important;
+  border-bottom-color: var(--as-border-gold) !important;
+}
+
+.slds-context-bar__label-action,
+.slds-context-bar__app-name {
+  color: var(--as-text-primary) !important;
+  font-family: var(--as-font-serif) !important;
+}
+
+.slds-context-bar__app-name {
+  font-family: var(--as-font-display) !important;
+}
+
+/* Workspace canvas & cards */
+body,
+.desktop,
+.oneWorkspace,
+.slds-template__container {
+  background-color: var(--as-bg-base) !important;
+  color: var(--as-text-primary) !important;
+}
+
+.slds-card,
+.forceRelatedListSingleContainer,
+.forceHighlightsPanel,
+.slds-page-header {
+  background-color: var(--as-bg-surface) !important;
+  color: var(--as-text-primary) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+.slds-card__header-title,
+.slds-page-header__title {
+  font-family: var(--as-font-display) !important;
+  color: var(--as-text-primary) !important;
+}
+
+/* Modals */
+.slds-modal__container,
+.slds-modal__header,
+.slds-modal__content,
+.slds-modal__footer {
+  background-color: var(--as-bg-surface) !important;
+  color: var(--as-text-primary) !important;
+  border-color: var(--as-border-gold) !important;
+}
+
+/* Inputs & search */
+.slds-input,
+.slds-textarea,
+.slds-select {
+  background-color: var(--as-bg-elevated) !important;
+  color: var(--as-text-primary) !important;
+  border-color: var(--as-border) !important;
+}
+
+.slds-input:focus,
+.slds-textarea:focus,
+.slds-select:focus {
+  border-color: var(--as-border-gold) !important;
+  box-shadow: 0 0 0 1px var(--as-border-gold) !important;
+}

@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Athenian Silicon — Web Overrides",
+  "version": "1.0.0",
+  "description": "Live-reactive Greco-Silicon Dark & Light CSS overrides for YouTube, Salesforce, Google Docs, Google Sheets, Gmail, and Facebook.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "css": ["styles/tokens.css", "styles/youtube.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://*.lightning.force.com/*",
+        "https://*.salesforce.com/*"
+      ],
+      "css": ["styles/tokens.css", "styles/salesforce.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://docs.google.com/document/*"],
+      "css": ["styles/tokens.css", "styles/google-docs.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://docs.google.com/spreadsheets/*"],
+      "css": ["styles/tokens.css", "styles/google-sheets.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://mail.google.com/*"],
+      "css": ["styles/tokens.css", "styles/gmail.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.facebook.com/*"],
+      "css": ["styles/tokens.css", "styles/facebook.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

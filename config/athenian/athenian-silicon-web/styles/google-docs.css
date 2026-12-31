@@ -1,0 +1,101 @@
+/* Athenian Silicon — Google Docs (UI Chrome Only)
+ * Document <canvas> is intentionally untouched (no invert hacks).
+ */
+
+body,
+.kix-appview-editor {
+  background-color: var(--as-bg-base) !important;
+}
+
+/* Top header, menu bar & document title */
+#docs-chrome,
+#docs-header,
+.docs-titlebar-buttons,
+#docs-menubar {
+  background-color: var(--as-bg-surface) !important;
+  color: var(--as-text-primary) !important;
+  border-color: var(--as-border) !important;
+}
+
+#docs-chrome {
+  border-bottom: 1px solid var(--as-brass-dim) !important;
+}
+
+.docs-title-input {
+  font-family: var(--as-font-display) !important;
+  color: var(--as-text-primary) !important;
+  background: transparent !important;
+}
+
+/* Toolbar & ruler chrome */
+#docs-toolbar-wrapper,
+#docs-toolbar,
+.docs-toolbar,
+.kix-ruler-background-inner,
+.kix-ruler-background {
+  background-color: var(--as-bg-elevated) !important;
+  border-color: var(--as-border) !important;
+}
+
+.docs-menubar .menu-button,
+.goog-toolbar-button,
+.goog-toolbar-menu-button,
+.goog-toolbar-combo-button-input,
+.goog-toolbar-select {
+  color: var(--as-text-primary) !important;
+}
+
+.goog-toolbar-button-hover,
+.goog-toolbar-menu-button-hover,
+.goog-toolbar-button-checked,
+.goog-toolbar-menu-button-open {
+  background-color: var(--as-accent-soft) !important;
+  border-color: var(--as-border-gold) !important;
+}
+
+/* Dark-mode-only icon tinting so dark toolbar glyphs remain crisp */
+@media (prefers-color-scheme: dark) {
+  .docs-icon-img {
+    filter: invert(0.86) sepia(0.14) hue-rotate(8deg) !important;
+  }
+}
+
+/* Left document outline & right companion sidebar */
+.navigation-widget,
+.navigation-widget-content,
+.companion-app-switcher-container,
+.docs-companion-sidebar-container {
+  background-color: var(--as-bg-surface) !important;
+  color: var(--as-text-primary) !important;
+  border-color: var(--as-border) !important;
+}
+
+.navigation-item-content {
+  font-family: var(--as-font-serif) !important;
+  color: var(--as-text-muted) !important;
+}
+
+.navigation-item-content:hover,
+.location-indicator-highlight {
+  color: var(--as-accent) !important;
+}
+
+/* Menus & dropdowns */
+.goog-menu {
+  background-color: var(--as-bg-surface) !important;
+  border: 1px solid var(--as-border-gold) !important;
+}
+
+.goog-menuitem,
+.goog-menuitem-content {
+  color: var(--as-text-primary) !important;
+}
+
+.goog-menuitem-highlight,
+.goog-menuitem-hover {
+  background-color: var(--as-accent-soft) !important;
+}
+
+.goog-menuseparator {
+  border-color: var(--as-border) !important;
+}

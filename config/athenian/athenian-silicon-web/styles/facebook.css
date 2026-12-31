@@ -1,0 +1,59 @@
+/* Athenian Silicon — Facebook (CSS Custom Properties Only)
+ * Intentionally avoids obfuscated classes; overrides native FB design tokens.
+ */
+
+:root,
+.__fb-dark-mode,
+.__fb-light-mode {
+  /* Backgrounds & Surfaces */
+  --web-wash: var(--as-bg-base) !important;
+  --surface-background: var(--as-bg-surface) !important;
+  --card-background: var(--as-bg-surface) !important;
+  --card-background-flat: var(--as-bg-elevated) !important;
+  --nav-bar-background: var(--as-bg-surface) !important;
+  --nav-bar-background-gradient: linear-gradient(180deg, var(--as-bg-surface), var(--as-bg-base)) !important;
+  --popover-background: var(--as-bg-surface) !important;
+  --messenger-card-background: var(--as-bg-surface) !important;
+  --messenger-reply-background: var(--as-bg-elevated) !important;
+  --comment-background: var(--as-bg-elevated) !important;
+  --secondary-button-background: var(--as-bg-elevated) !important;
+  --secondary-button-background-floating: var(--as-bg-elevated) !important;
+  --secondary-button-background-on-dark: var(--as-bg-elevated) !important;
+  --hover-overlay: var(--as-accent-soft) !important;
+  --press-overlay: var(--as-brass-soft) !important;
+  --wash: var(--as-bg-base) !important;
+
+  /* Borders & Dividers */
+  --divider: var(--as-border) !important;
+  --divider-on-color: var(--as-brass-dim) !important;
+  --media-inner-border: var(--as-border) !important;
+  --input-border-color: var(--as-border) !important;
+  --input-border-color-hover: var(--as-border-gold) !important;
+
+  /* Typography */
+  --primary-text: var(--as-text-primary) !important;
+  --primary-text-on-media: var(--as-text-primary) !important;
+  --secondary-text: var(--as-text-muted) !important;
+  --secondary-text-on-media: var(--as-text-muted) !important;
+  --placeholder-text: var(--as-text-muted) !important;
+  --disabled-text: var(--as-text-muted) !important;
+
+  /* Accents & Status */
+  --accent: var(--as-accent) !important;
+  --primary-button-background: var(--as-accent) !important;
+  --primary-button-text: var(--as-bg-base) !important;
+  --base-blue: var(--as-accent) !important;
+  --blue-link: var(--as-accent) !important;
+  --notification-badge: var(--as-brass) !important;
+  --positive: var(--as-ok) !important;
+  --negative: var(--as-err) !important;
+}
+
+body {
+  background-color: var(--as-bg-base) !important;
+  color: var(--as-text-primary) !important;
+}
+
+[role="banner"] {
+  border-bottom: 1px solid var(--as-brass-dim) !important;
+}

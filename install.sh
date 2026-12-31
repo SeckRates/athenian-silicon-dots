@@ -73,4 +73,6 @@ echo "  3. (Optional) Install SDDM greeter theme: sudo ~/.config/athenian/instal
 echo "     Add --switch-dm to switch your active display manager to SDDM."
 echo "  4. (Optional) Load the YouTube Music Chrome extension:"
 echo "     Open chrome://extensions -> Developer mode -> Load unpacked -> ~/.config/athenian/ytmusic-theme"
-echo "  5. Adjust monitor names/resolutions in ~/.config/hypr/hyprland.lua if your displays differ from DP-1 / HDMI-A-1."
+echo "  5. (Optional) Load the Athenian Web Overrides Chrome extension (YouTube, Salesforce, Docs, Sheets, Gmail, Facebook):"
+echo "     Open chrome://extensions -> Developer mode -> Load unpacked -> ~/.config/athenian/athenian-silicon-web"
+echo "  6. Adjust monitor names/resolutions in ~/.config/hypr/hyprland.lua if your displays differ from DP-1 / HDMI-A-1."

@@ -1,0 +1,131 @@
+/* Athenian Silicon — YouTube (--yt-spec-* CSS Variables)
+ * Syncs smoothly with both Dark and Light system color schemes.
+ */
+
+html,
+html[dark],
+ytd-app,
+ytd-masthead,
+#content.ytd-app {
+  --yt-spec-base-background: var(--as-bg-base) !important;
+  --yt-spec-raised-background: var(--as-bg-surface) !important;
+  --yt-spec-menu-background: var(--as-bg-surface) !important;
+  --yt-spec-inverted-background: var(--as-text-primary) !important;
+  --yt-spec-additive-background: var(--as-accent-soft) !important;
+  --yt-spec-outline: var(--as-border) !important;
+  --yt-spec-10-percent-layer: var(--as-brass-soft) !important;
+  --yt-spec-brand-background-solid: var(--as-bg-surface) !important;
+  --yt-spec-brand-background-primary: var(--as-bg-surface) !important;
+  --yt-spec-brand-background-secondary: var(--as-bg-elevated) !important;
+  --yt-spec-general-background-a: var(--as-bg-base) !important;
+  --yt-spec-general-background-b: var(--as-bg-surface) !important;
+  --yt-spec-general-background-c: var(--as-bg-elevated) !important;
+  --yt-spec-text-primary: var(--as-text-primary) !important;
+  --yt-spec-text-primary-inverse: var(--as-bg-base) !important;
+  --yt-spec-text-secondary: var(--as-text-muted) !important;
+  --yt-spec-text-disabled: var(--as-text-muted) !important;
+  --yt-spec-call-to-action: var(--as-accent) !important;
+  --yt-spec-call-to-action-inverse: var(--as-bg-base) !important;
+  --yt-spec-suggested-action: var(--as-accent-soft) !important;
+  --yt-spec-brand-icon-active: var(--as-accent) !important;
+  --yt-spec-brand-icon-inactive: var(--as-text-muted) !important;
+  --yt-spec-icon-active-other: var(--as-brass) !important;
+  --yt-spec-icon-inactive: var(--as-text-muted) !important;
+  --yt-spec-badge-chip-background: var(--as-bg-elevated) !important;
+  --yt-spec-verified-badge-background: var(--as-brass) !important;
+  --yt-spec-static-brand-red: var(--as-accent) !important;
+  --yt-spec-themed-blue: var(--as-accent) !important;
+  --yt-spec-themed-green: var(--as-ok) !important;
+}
+
+body,
+ytd-app,
+#page-manager.ytd-app {
+  background-color: var(--as-bg-base) !important;
+  color: var(--as-text-primary) !important;
+}
+
+/* Masthead with Greek-key meander hairline */
+ytd-masthead,
+#masthead-container.ytd-app {
+  background-color: var(--as-bg-surface) !important;
+}
+
+ytd-masthead::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background-image: var(--as-svg-meander);
+  background-repeat: repeat-x;
+  background-size: 24px 6px;
+  border-bottom: 1px solid var(--as-brass-dim);
+  pointer-events: none;
+}
+
+/* Guide sidebar & mini-guide */
+ytd-guide-renderer,
+#guide-content.ytd-app,
+ytd-mini-guide-renderer,
+ytd-mini-guide-entry-renderer {
+  background-color: var(--as-bg-surface) !important;
+  border-color: var(--as-border) !important;
+}
+
+ytd-guide-entry-renderer[active] paper-item,
+ytd-guide-entry-renderer[active] tp-yt-paper-item {
+  background-color: var(--as-accent-soft) !important;
+  border-left: 2px solid var(--as-border-gold) !important;
+}
+
+/* Search box */
+yt-searchbox .ytSearchboxComponentInputBox,
+#search-form #container.ytd-searchbox {
+  background-color: var(--as-bg-elevated) !important;
+  border: 1px solid var(--as-border) !important;
+  color: var(--as-text-primary) !important;
+}
+
+yt-searchbox .ytSearchboxComponentInputBox:focus-within,
+#search-form #container.ytd-searchbox[has-focus] {
+  border-color: var(--as-border-gold) !important;
+}
+
+/* Feed filter chips */
+yt-chip-cloud-chip-renderer[chip-style="STYLE_DEFAULT"] #chip-container {
+  background-color: var(--as-bg-elevated) !important;
+  border: 1px solid var(--as-border) !important;
+  color: var(--as-text-primary) !important;
+}
+
+yt-chip-cloud-chip-renderer[selected] #chip-container {
+  background-color: var(--as-accent-soft) !important;
+  border-color: var(--as-border-gold) !important;
+  color: var(--as-accent) !important;
+}
+
+/* Watch page title */
+ytd-watch-metadata #title h1,
+h1.ytd-watch-metadata {
+  font-family: var(--as-font-display) !important;
+  color: var(--as-text-primary) !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* Player progress bar — Cyan PCB to Aged Brass gradient */
+.ytp-play-progress,
+.ytp-swatch-background-color {
+  background: linear-gradient(90deg, var(--as-accent), var(--as-brass)) !important;
+}
+
+.ytp-scrubber-button {
+  background: var(--as-brass) !important;
+}
+
+/* Video card hover accent */
+ytd-rich-item-renderer:hover #meta #video-title,
+ytd-compact-video-renderer:hover #video-title {
+  color: var(--as-accent) !important;
+}

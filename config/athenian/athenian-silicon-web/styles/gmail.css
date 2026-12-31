@@ -1,0 +1,157 @@
+/* Athenian Silicon — Gmail (Structural Selectors)
+ * Includes a warm marble reading card on .ii.gt so hardcoded dark-text
+ * HTML newsletters remain readable in Dark Mode.
+ */
+
+/* Main app background & outer shell */
+body,
+.nH,
+.bkK > .nH {
+  background-color: var(--as-bg-base) !important;
+  color: var(--as-text-primary) !important;
+}
+
+/* Top header & search bar */
+header[role="banner"],
+.gb_Cd,
+.gb_Td {
+  background-color: var(--as-bg-surface) !important;
+  border-bottom: 1px solid var(--as-border) !important;
+}
+
+form[role="search"],
+.gb_Xe,
+.gb_Ue {
+  background-color: var(--as-bg-elevated) !important;
+  border: 1px solid var(--as-border) !important;
+  border-radius: 6px !important;
+}
+
+form[role="search"]:focus-within {
+  border-color: var(--as-border-gold) !important;
+}
+
+form[role="search"] input {
+  color: var(--as-text-primary) !important;
+  font-family: var(--as-font-serif) !important;
+}
+
+/* Left navigation sidebar */
+.aeN,
+.akc,
+.wT {
+  background-color: var(--as-bg-surface) !important;
+}
+
+/* Compose button — brass/gold primary action */
+.T-I.T-I-KE.L3 {
+  background-color: var(--as-brass) !important;
+  color: var(--as-bg-base) !important;
+  font-family: var(--as-font-display) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  border: 1px solid var(--as-border-gold) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+
+.T-I.T-I-KE.L3:hover {
+  filter: brightness(1.08);
+}
+
+/* Sidebar label items */
+.TO .nU > .n0,
+.aim .n0 {
+  color: var(--as-text-muted) !important;
+  font-family: var(--as-font-serif) !important;
+}
+
+.TO.nZ .nU > .n0,
+.TO.nq .nU > .n0 {
+  color: var(--as-accent) !important;
+}
+
+.TO.nZ .TN {
+  background-color: var(--as-accent-soft) !important;
+  border-left: 2px solid var(--as-border-gold) !important;
+}
+
+/* Inbox email rows */
+tr.zA {
+  background-color: var(--as-bg-base) !important;
+  color: var(--as-text-muted) !important;
+  border-bottom: 1px solid var(--as-border) !important;
+}
+
+/* Unread emails */
+tr.zA.zE {
+  background-color: var(--as-bg-surface) !important;
+  color: var(--as-text-primary) !important;
+}
+
+tr.zA.zE .bog {
+  font-weight: 700 !important;
+  color: var(--as-text-primary) !important;
+}
+
+/* Row hover & selected state */
+tr.zA:hover,
+tr.zA.x7 {
+  background-color: var(--as-bg-elevated) !important;
+  box-shadow: inset 2px 0 0 var(--as-accent) !important;
+}
+
+/* Reading pane & email subject */
+.hP {
+  font-family: var(--as-font-display) !important;
+  color: var(--as-text-primary) !important;
+}
+
+.adn,
+.gs {
+  background-color: var(--as-bg-base) !important;
+  color: var(--as-text-primary) !important;
+}
+
+/* Warm marble reading card keeps hardcoded HTML newsletters legible */
+.ii.gt {
+  background-color: var(--as-reading-card-bg) !important;
+  color: var(--as-reading-card-fg) !important;
+  border: 1px solid var(--as-brass-dim) !important;
+  border-radius: 6px !important;
+  padding: 16px 20px !important;
+}
+
+/* Sender & metadata text */
+.gD {
+  color: var(--as-text-primary) !important;
+}
+
+.g3,
+.hb {
+  color: var(--as-text-muted) !important;
+}
+
+/* Compose popup window */
+.nH.Hd,
+.M9,
+.aaZ,
+.Am.Al.editable {
+  background-color: var(--as-bg-surface) !important;
+  color: var(--as-text-primary) !important;
+  border-color: var(--as-border-gold) !important;
+}
+
+.aoT {
+  background-color: transparent !important;
+  color: var(--as-text-primary) !important;
+  font-family: var(--as-font-serif) !important;
+}
+
+/* Toolbar & right companion bar */
+.G-atb,
+.bAw,
+.brC-aT5-aOt-Jw {
+  background-color: var(--as-bg-surface) !important;
+  border-color: var(--as-border) !important;
+}
