@@ -1,4 +1,4 @@
-/* Athenian Silicon — Facebook (CSS Custom Properties Only)
+/* Athenian Silicon — Facebook (CSS Custom Properties + PCB Circuit Traces)
  * Intentionally avoids obfuscated classes; overrides native FB design tokens.
  */
 
@@ -49,11 +49,47 @@
   --negative: var(--as-err) !important;
 }
 
+/* Dual-flank PCB circuit boards on main wash */
 body {
   background-color: var(--as-bg-base) !important;
+  background-image: var(--as-svg-pcb-vert), var(--as-svg-pcb-vert-r) !important;
+  background-repeat: repeat-y, repeat-y !important;
+  background-position: left top, right top !important;
+  background-attachment: fixed, fixed !important;
   color: var(--as-text-primary) !important;
 }
 
+/* Top banner with horizontal PCB traces & Greek-key meander hairline */
 [role="banner"] {
-  border-bottom: 1px solid var(--as-brass-dim) !important;
+  background-image: var(--as-svg-pcb-horiz) !important;
+  background-repeat: repeat-x !important;
+  background-position: left center !important;
+  border-bottom: none !important;
+}
+
+[role="banner"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background-image: var(--as-svg-meander);
+  background-repeat: repeat-x;
+  background-size: 24px 5px;
+  border-bottom: 1px solid var(--as-brass-dim);
+  pointer-events: none;
+}
+
+/* Left navigation rail & right complementary rail PCB traces */
+[role="navigation"] {
+  background-image: var(--as-svg-pcb-vert) !important;
+  background-repeat: repeat-y !important;
+  background-position: left top !important;
+}
+
+[role="complementary"] {
+  background-image: var(--as-svg-pcb-vert-r) !important;
+  background-repeat: repeat-y !important;
+  background-position: right top !important;
 }

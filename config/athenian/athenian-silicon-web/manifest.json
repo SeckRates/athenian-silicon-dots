@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Athenian Silicon — Web Overrides",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Live-reactive Greco-Silicon Dark & Light CSS overrides for YouTube, Salesforce, Google Docs, Google Sheets, Gmail, and Facebook.",
   "content_scripts": [
     {

@@ -1,8 +1,8 @@
-/* Athenian Silicon — Google Sheets (UI Chrome Only)
+/* Athenian Silicon — Google Sheets (UI Chrome + PCB Circuit Traces)
  * Spreadsheet grid <canvas> is intentionally untouched (no invert hacks).
  */
 
-/* Top header, menu bar & toolbar */
+/* Top header, menu bar & toolbar with horizontal PCB traces */
 #docs-chrome,
 #docs-header,
 #docs-menubar,
@@ -14,30 +14,70 @@
   border-color: var(--as-border) !important;
 }
 
+#docs-chrome,
+#docs-header {
+  background-image: var(--as-svg-pcb-horiz) !important;
+  background-repeat: repeat-x !important;
+  background-position: left center !important;
+}
+
 #docs-chrome {
   border-bottom: 1px solid var(--as-brass-dim) !important;
 }
 
+/* Prevent Cinzel descender/ascender clipping */
 .docs-title-input {
   font-family: var(--as-font-display) !important;
   color: var(--as-text-primary) !important;
   background: transparent !important;
+  font-size: 15px !important;
+  line-height: 24px !important;
+  padding-top: 2px !important;
+  height: auto !important;
 }
 
+/* Eliminates white toolbar pill boxes */
 .docs-menubar .menu-button,
 .goog-toolbar-button,
 .goog-toolbar-menu-button,
-.goog-toolbar-combo-button-input,
-.goog-toolbar-select {
+.goog-toolbar-combo-button,
+.goog-toolbar-select,
+.goog-toolbar-button-inner-box,
+.goog-toolbar-menu-button-inner-box,
+.goog-toolbar-button-outer-box,
+#docs-omnibox-toolbar,
+.docs-toolbar-mode-switcher,
+.docs-toolbar-button-split-left,
+.docs-toolbar-button-split-right {
+  background-color: transparent !important;
+  background-image: none !important;
   color: var(--as-text-primary) !important;
+  border-color: transparent !important;
+}
+
+.goog-toolbar-combo-button-input,
+#fontFamilySelect,
+#fontSizeSelect,
+#zoomSelect,
+#docs-omnibox-toolbar .docs-omnibox-input {
+  background-color: var(--as-bg-base) !important;
+  color: var(--as-text-primary) !important;
+  border: 1px solid var(--as-border) !important;
+  border-radius: 4px !important;
 }
 
 .goog-toolbar-button-hover,
 .goog-toolbar-menu-button-hover,
 .goog-toolbar-button-checked,
-.goog-toolbar-menu-button-open {
+.goog-toolbar-menu-button-open,
+.goog-toolbar-button-selected {
   background-color: var(--as-accent-soft) !important;
   border-color: var(--as-border-gold) !important;
+  border-radius: 4px !important;
+}
+
+.goog-toolbar-separator {
+  border-left-color: var(--as-border) !important;
 }
 
 /* Dark-mode-only icon tinting so dark toolbar glyphs remain crisp */
@@ -47,12 +87,15 @@
   }
 }
 
-/* Formula bar & name box */
+/* Formula bar & name box (eliminates white input strip) */
 #formula-bar,
+#formula-bar-wrapper,
 .formula-bar-with-name-box-wrapper,
 #t-name-box,
 #t-formula-bar-input,
-#t-formula-bar-input-container {
+#t-formula-bar-input-container,
+#t-formula-bar-input .cell-input,
+.formula-bar-separator {
   background-color: var(--as-bg-elevated) !important;
   color: var(--as-text-primary) !important;
   border-color: var(--as-border) !important;
@@ -65,19 +108,26 @@
 .docs-sheet-container-bar,
 .grid-bottom-bar {
   background-color: var(--as-bg-surface) !important;
-  border-top: 1px solid var(--as-border) !important;
+  border-top: 1px solid var(--as-brass-dim) !important;
 }
 
 .docs-sheet-tab {
   background-color: var(--as-bg-elevated) !important;
-  color: var(--as-text-muted) !important;
+  color: var(--as-text-primary) !important;
   border-color: var(--as-border) !important;
   font-family: var(--as-font-serif) !important;
 }
 
-.docs-sheet-tab:hover {
+.docs-sheet-tab .docs-sheet-tab-name {
+  color: var(--as-text-primary) !important;
+  opacity: 0.78;
+}
+
+.docs-sheet-tab:hover,
+.docs-sheet-tab:hover .docs-sheet-tab-name {
   color: var(--as-text-primary) !important;
   background-color: var(--as-accent-soft) !important;
+  opacity: 1;
 }
 
 .docs-sheet-active-tab {
@@ -86,12 +136,26 @@
   border-bottom: 2px solid var(--as-border-gold) !important;
 }
 
-/* Right companion bar & dropdown menus */
+.docs-sheet-active-tab .docs-sheet-tab-name {
+  color: var(--as-accent) !important;
+  opacity: 1;
+  font-weight: 600 !important;
+}
+
+/* Right companion bar with vertical PCB traces */
 .companion-app-switcher-container,
-.docs-companion-sidebar-container,
+.docs-companion-sidebar-container {
+  background-color: var(--as-bg-surface) !important;
+  background-image: var(--as-svg-pcb-vert-r) !important;
+  background-repeat: repeat-y !important;
+  background-position: right top !important;
+  border-left: 1px solid var(--as-border) !important;
+}
+
+/* Dropdown menus */
 .goog-menu {
   background-color: var(--as-bg-surface) !important;
-  border-color: var(--as-border-gold) !important;
+  border: 1px solid var(--as-border-gold) !important;
 }
 
 .goog-menuitem,

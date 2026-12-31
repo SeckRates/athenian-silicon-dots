@@ -1,4 +1,4 @@
-/* Athenian Silicon — Salesforce Lightning (SLDS Custom Properties)
+/* Athenian Silicon — Salesforce Lightning (SLDS + PCB Circuit Traces)
  * Targets --lwc-*, --slds-c-*, --slds-g-* tokens and structural SLDS regions.
  */
 
@@ -64,20 +64,47 @@
   --slds-c-modal-footer-color-background: var(--as-bg-elevated);
 }
 
-/* Global header & Lightning navigation bar */
+/* Global header & Lightning navigation bar (eliminates white strip below nav) */
 .slds-global-header,
 .slds-global-header_container,
-.oneHeader {
+.oneHeader,
+.bBottom,
+.oneSystemOnlyAppnav,
+.tabBar,
+.oneConsoleTabset,
+.forceChatterStyle {
   background-color: var(--as-bg-surface) !important;
   color: var(--as-text-primary) !important;
-  border-bottom: 1px solid var(--as-border) !important;
+  border-color: var(--as-border) !important;
+}
+
+.slds-global-header,
+.slds-context-bar {
+  background-image: var(--as-svg-pcb-horiz) !important;
+  background-repeat: repeat-x !important;
+  background-position: left center !important;
 }
 
 .slds-context-bar,
 .slds-context-bar__secondary {
+  position: relative !important;
   background-color: var(--as-bg-surface) !important;
   border-top: 1px solid var(--as-border) !important;
-  border-bottom: 2px solid var(--as-brass-dim) !important;
+  border-bottom: none !important;
+}
+
+.slds-context-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background-image: var(--as-svg-meander);
+  background-repeat: repeat-x;
+  background-size: 24px 5px;
+  border-bottom: 1px solid var(--as-brass-dim);
+  pointer-events: none;
 }
 
 .slds-context-bar__item.slds-is-active,
@@ -96,12 +123,16 @@
   font-family: var(--as-font-display) !important;
 }
 
-/* Workspace canvas & cards */
+/* Workspace canvas with flanking PCB circuit boards */
 body,
 .desktop,
 .oneWorkspace,
 .slds-template__container {
   background-color: var(--as-bg-base) !important;
+  background-image: var(--as-svg-pcb-vert), var(--as-svg-pcb-vert-r) !important;
+  background-repeat: repeat-y, repeat-y !important;
+  background-position: left top, right top !important;
+  background-attachment: fixed, fixed !important;
   color: var(--as-text-primary) !important;
 }
 
@@ -118,6 +149,56 @@ body,
 .slds-page-header__title {
   font-family: var(--as-font-display) !important;
   color: var(--as-text-primary) !important;
+}
+
+/* Field labels & values — legible contrast across dense record layouts */
+.test-id__field-label,
+.slds-form-element__label,
+records-record-layout-item label,
+.slds-text-title,
+.slds-text-body_small {
+  color: var(--as-text-muted) !important;
+}
+
+.test-id__field-value,
+lightning-formatted-text,
+lightning-formatted-name,
+lightning-formatted-number,
+records-formula-output {
+  color: var(--as-text-primary) !important;
+}
+
+/* Activity panel controls, accordion headers & buttons (eliminates white boxes) */
+.slds-section__title-action,
+.slds-accordion__summary-action,
+.slds-button_neutral,
+.slds-button_outline-brand,
+.slds-button_icon-border,
+.slds-button_icon-border-filled,
+.timelineFilter,
+.slds-tabs_default__nav,
+.runtime_sales_activitiesActivityTimeline2 .slds-button {
+  background-color: var(--as-bg-elevated) !important;
+  color: var(--as-text-primary) !important;
+  border-color: var(--as-border) !important;
+}
+
+.slds-section__title-action:hover,
+.slds-accordion__summary-action:hover,
+.slds-button_neutral:hover,
+.slds-button_outline-brand:hover,
+.slds-button_icon-border:hover,
+.slds-button_icon-border-filled:hover,
+.runtime_sales_activitiesActivityTimeline2 .slds-button:hover {
+  background-color: var(--as-accent-soft) !important;
+  border-color: var(--as-border-gold) !important;
+  color: var(--as-accent) !important;
+}
+
+.slds-tabs_default__item.slds-is-active .slds-tabs_default__link,
+.slds-tabs_default__link:hover {
+  color: var(--as-accent) !important;
+  border-bottom-color: var(--as-border-gold) !important;
 }
 
 /* Modals */

@@ -1,4 +1,4 @@
-/* Athenian Silicon — Gmail (Structural Selectors)
+/* Athenian Silicon — Gmail (Structural Selectors + PCB Circuit Traces)
  * Includes a warm marble reading card on .ii.gt so hardcoded dark-text
  * HTML newsletters remain readable in Dark Mode.
  */
@@ -11,12 +11,30 @@ body,
   color: var(--as-text-primary) !important;
 }
 
-/* Top header & search bar */
+/* Top header with horizontal PCB traces & brass meander hairline */
 header[role="banner"],
 .gb_Cd,
 .gb_Td {
+  position: relative !important;
   background-color: var(--as-bg-surface) !important;
-  border-bottom: 1px solid var(--as-border) !important;
+  background-image: var(--as-svg-pcb-horiz) !important;
+  background-repeat: repeat-x !important;
+  background-position: left center !important;
+  border-bottom: none !important;
+}
+
+header[role="banner"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 5px;
+  background-image: var(--as-svg-meander);
+  background-repeat: repeat-x;
+  background-size: 24px 5px;
+  border-bottom: 1px solid var(--as-brass-dim);
+  pointer-events: none;
 }
 
 form[role="search"],
@@ -36,11 +54,27 @@ form[role="search"] input {
   font-family: var(--as-font-serif) !important;
 }
 
-/* Left navigation sidebar */
+/* Google Chat status pill & account strip */
+.gb_Ec,
+[data-tooltip*="Active"],
+.aT5-aOt-I {
+  background-color: var(--as-bg-elevated) !important;
+  color: var(--as-text-primary) !important;
+  border: 1px solid var(--as-border) !important;
+}
+
+/* Left navigation sidebar with vertical PCB traces */
 .aeN,
 .akc,
 .wT {
   background-color: var(--as-bg-surface) !important;
+}
+
+.aeN,
+.akc {
+  background-image: var(--as-svg-pcb-vert) !important;
+  background-repeat: repeat-y !important;
+  background-position: left top !important;
 }
 
 /* Compose button — brass/gold primary action */
@@ -59,21 +93,64 @@ form[role="search"] input {
   filter: brightness(1.08);
 }
 
-/* Sidebar label items */
+/* Sidebar label items — crisp contrast */
 .TO .nU > .n0,
-.aim .n0 {
-  color: var(--as-text-muted) !important;
+.aim .n0,
+.bsU,
+.CL,
+.aAv,
+.aAu {
+  color: var(--as-text-primary) !important;
   font-family: var(--as-font-serif) !important;
+}
+
+.TO .nU > .n0 {
+  opacity: 0.84;
+}
+
+/* Active Inbox pill — replaces harsh light-blue pill */
+.TO.nZ,
+.TO.nZ .TN,
+.TO.nZ .aio,
+.wT .nZ,
+.aHS-bnt.nZ .TN {
+  background-color: var(--as-accent-soft) !important;
+  color: var(--as-accent) !important;
+  border-left: 2px solid var(--as-border-gold) !important;
+  border-radius: 0 6px 6px 0 !important;
 }
 
 .TO.nZ .nU > .n0,
 .TO.nq .nU > .n0 {
   color: var(--as-accent) !important;
+  opacity: 1 !important;
 }
 
-.TO.nZ .TN {
-  background-color: var(--as-accent-soft) !important;
-  border-left: 2px solid var(--as-border-gold) !important;
+/* Dark-mode-only UI glyph inversion (avoids avatars & user images) */
+@media (prefers-color-scheme: dark) {
+  .T-I-J3,
+  .qj,
+  .aT5-aOt-I-JX,
+  .gb_d svg,
+  .gb_Ve svg,
+  .asf,
+  .ar9,
+  .bBe,
+  .aqJ,
+  .aKw,
+  .CJ {
+    filter: invert(0.86) sepia(0.10) hue-rotate(170deg) !important;
+  }
+}
+
+/* Inline email label chips (e.g., Salesforce Task) */
+.at,
+.av,
+.ar.as {
+  background-color: var(--as-bg-elevated) !important;
+  color: var(--as-accent) !important;
+  border: 1px solid var(--as-border-gold) !important;
+  border-radius: 4px !important;
 }
 
 /* Inbox email rows */
@@ -148,10 +225,16 @@ tr.zA.x7 {
   font-family: var(--as-font-serif) !important;
 }
 
-/* Toolbar & right companion bar */
+/* Toolbar & right companion rail with PCB traces */
 .G-atb,
 .bAw,
 .brC-aT5-aOt-Jw {
   background-color: var(--as-bg-surface) !important;
   border-color: var(--as-border) !important;
+}
+
+.bAw {
+  background-image: var(--as-svg-pcb-vert-r) !important;
+  background-repeat: repeat-y !important;
+  background-position: right top !important;
 }

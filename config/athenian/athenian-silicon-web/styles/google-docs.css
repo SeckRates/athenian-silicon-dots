@@ -1,13 +1,18 @@
-/* Athenian Silicon — Google Docs (UI Chrome Only)
+/* Athenian Silicon — Google Docs (UI Chrome + PCB Circuit Traces)
  * Document <canvas> is intentionally untouched (no invert hacks).
  */
 
+/* Workspace backdrop framing the document page with PCB circuit boards */
 body,
 .kix-appview-editor {
   background-color: var(--as-bg-base) !important;
+  background-image: var(--as-svg-pcb-vert), var(--as-svg-pcb-vert-r) !important;
+  background-repeat: repeat-y, repeat-y !important;
+  background-position: left top, right top !important;
+  background-attachment: fixed, fixed !important;
 }
 
-/* Top header, menu bar & document title */
+/* Top header, menu bar & document title with horizontal PCB traces */
 #docs-chrome,
 #docs-header,
 .docs-titlebar-buttons,
@@ -17,40 +22,89 @@ body,
   border-color: var(--as-border) !important;
 }
 
+#docs-chrome,
+#docs-header {
+  background-image: var(--as-svg-pcb-horiz) !important;
+  background-repeat: repeat-x !important;
+  background-position: left center !important;
+}
+
 #docs-chrome {
   border-bottom: 1px solid var(--as-brass-dim) !important;
 }
 
+/* Prevent Cinzel descender/ascender clipping */
 .docs-title-input {
   font-family: var(--as-font-display) !important;
   color: var(--as-text-primary) !important;
   background: transparent !important;
+  font-size: 15px !important;
+  line-height: 24px !important;
+  padding-top: 2px !important;
+  height: auto !important;
 }
 
 /* Toolbar & ruler chrome */
 #docs-toolbar-wrapper,
 #docs-toolbar,
-.docs-toolbar,
-.kix-ruler-background-inner,
-.kix-ruler-background {
+.docs-toolbar {
   background-color: var(--as-bg-elevated) !important;
   border-color: var(--as-border) !important;
 }
 
+#kix-ruler,
+.kix-ruler-background,
+.kix-ruler-background-inner,
+.kix-ruler-face,
+#kix-vertical-ruler {
+  background-color: var(--as-bg-surface) !important;
+  border-color: var(--as-border) !important;
+  color: var(--as-text-muted) !important;
+}
+
+/* Eliminates white toolbar pill boxes */
 .docs-menubar .menu-button,
 .goog-toolbar-button,
 .goog-toolbar-menu-button,
-.goog-toolbar-combo-button-input,
-.goog-toolbar-select {
+.goog-toolbar-combo-button,
+.goog-toolbar-select,
+.goog-toolbar-button-inner-box,
+.goog-toolbar-menu-button-inner-box,
+.goog-toolbar-button-outer-box,
+#docs-omnibox-toolbar,
+.docs-toolbar-mode-switcher,
+.docs-toolbar-button-split-left,
+.docs-toolbar-button-split-right {
+  background-color: transparent !important;
+  background-image: none !important;
   color: var(--as-text-primary) !important;
+  border-color: transparent !important;
+}
+
+.goog-toolbar-combo-button-input,
+#fontFamilySelect,
+#fontSizeSelect,
+#headingStyleSelect,
+#zoomSelect,
+#docs-omnibox-toolbar .docs-omnibox-input {
+  background-color: var(--as-bg-base) !important;
+  color: var(--as-text-primary) !important;
+  border: 1px solid var(--as-border) !important;
+  border-radius: 4px !important;
 }
 
 .goog-toolbar-button-hover,
 .goog-toolbar-menu-button-hover,
 .goog-toolbar-button-checked,
-.goog-toolbar-menu-button-open {
+.goog-toolbar-menu-button-open,
+.goog-toolbar-button-selected {
   background-color: var(--as-accent-soft) !important;
   border-color: var(--as-border-gold) !important;
+  border-radius: 4px !important;
+}
+
+.goog-toolbar-separator {
+  border-left-color: var(--as-border) !important;
 }
 
 /* Dark-mode-only icon tinting so dark toolbar glyphs remain crisp */
@@ -60,14 +114,51 @@ body,
   }
 }
 
-/* Left document outline & right companion sidebar */
+/* Left document tabs/outline & right companion sidebar with PCB traces */
 .navigation-widget,
 .navigation-widget-content,
-.companion-app-switcher-container,
-.docs-companion-sidebar-container {
+.navigation-widget-header,
+.outlines-widget,
+.outlines-widget-chaptered,
+.docs-doc-tabs-header,
+.kix-outlines-widget-header-contents {
   background-color: var(--as-bg-surface) !important;
   color: var(--as-text-primary) !important;
   border-color: var(--as-border) !important;
+}
+
+.navigation-widget {
+  background-image: var(--as-svg-pcb-vert) !important;
+  background-repeat: repeat-y !important;
+  background-position: left top !important;
+}
+
+.companion-app-switcher-container,
+.docs-companion-sidebar-container {
+  background-color: var(--as-bg-surface) !important;
+  background-image: var(--as-svg-pcb-vert-r) !important;
+  background-repeat: repeat-y !important;
+  background-position: right top !important;
+  color: var(--as-text-primary) !important;
+  border-left: 1px solid var(--as-border) !important;
+}
+
+.chapter-item,
+.chapter-item-header,
+.navigation-item {
+  background-color: transparent !important;
+  color: var(--as-text-primary) !important;
+  border: 1px solid transparent !important;
+  border-radius: 6px !important;
+}
+
+.chapter-item-selected,
+.navigation-item-selected,
+.navigation-widget [aria-selected="true"],
+.outlines-widget [aria-selected="true"] {
+  background-color: var(--as-accent-soft) !important;
+  border: 1px solid var(--as-border-gold) !important;
+  color: var(--as-accent) !important;
 }
 
 .navigation-item-content {

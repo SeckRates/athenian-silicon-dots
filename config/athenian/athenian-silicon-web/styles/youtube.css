@@ -1,4 +1,4 @@
-/* Athenian Silicon — YouTube (--yt-spec-* CSS Variables)
+/* Athenian Silicon — YouTube (--yt-spec-* + PCB Circuit Traces)
  * Syncs smoothly with both Dark and Light system color schemes.
  */
 
@@ -42,13 +42,23 @@ body,
 ytd-app,
 #page-manager.ytd-app {
   background-color: var(--as-bg-base) !important;
+  background-image: var(--as-svg-pcb-vert), var(--as-svg-pcb-vert-r) !important;
+  background-repeat: repeat-y, repeat-y !important;
+  background-position: left top, right top !important;
+  background-attachment: fixed, fixed !important;
   color: var(--as-text-primary) !important;
 }
 
-/* Masthead with Greek-key meander hairline */
+/* Masthead with horizontal PCB traces & Greek-key meander hairline */
 ytd-masthead,
 #masthead-container.ytd-app {
   background-color: var(--as-bg-surface) !important;
+}
+
+ytd-masthead {
+  background-image: var(--as-svg-pcb-horiz) !important;
+  background-repeat: repeat-x !important;
+  background-position: left center !important;
 }
 
 ytd-masthead::after {
@@ -65,13 +75,21 @@ ytd-masthead::after {
   pointer-events: none;
 }
 
-/* Guide sidebar & mini-guide */
+/* Guide sidebar & mini-guide with vertical PCB traces */
 ytd-guide-renderer,
 #guide-content.ytd-app,
 ytd-mini-guide-renderer,
 ytd-mini-guide-entry-renderer {
   background-color: var(--as-bg-surface) !important;
   border-color: var(--as-border) !important;
+}
+
+ytd-guide-renderer,
+#guide-content.ytd-app,
+ytd-mini-guide-renderer {
+  background-image: var(--as-svg-pcb-vert) !important;
+  background-repeat: repeat-y !important;
+  background-position: left top !important;
 }
 
 ytd-guide-entry-renderer[active] paper-item,
