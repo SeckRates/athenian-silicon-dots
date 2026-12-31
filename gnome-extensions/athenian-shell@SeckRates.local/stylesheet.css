@@ -181,7 +181,7 @@
 }
 
 .athenian-triptych-row {
-  spacing: 26px;
+  spacing: 32px;
 }
 
 .athenian-arch {
@@ -192,17 +192,17 @@
 }
 
 .athenian-arch-side {
-  width: 340px;
-  height: 640px;
+  width: 440px;
+  height: 780px;
   background-color: transparent;
   background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/triptych_side_arch.svg");
   background-size: 100% 100%;
-  padding: 66px 34px 28px 34px;
+  padding: 86px 46px 34px 46px;
 }
 
 .athenian-arch-center {
-  width: 430px;
-  height: 640px;
+  width: 500px;
+  height: 780px;
   background-color: transparent;
   border: none;
   border-radius: 0;
@@ -211,22 +211,22 @@
 }
 
 .athenian-temple-stack {
-  width: 420px;
-  height: 545px;
+  width: 480px;
+  height: 635px;
 }
 
 .athenian-socrates-bg {
-  width: 320px;
-  height: 420px;
-  margin-top: 86px;
+  width: 368px;
+  height: 485px;
+  margin-top: 98px;
   background-image: url("file:///home/SeckRates/.config/athenian/assets/socrates_arch.png");
   background-size: contain;
   background-position: center center;
 }
 
 .athenian-temple-frame {
-  width: 420px;
-  height: 545px;
+  width: 480px;
+  height: 635px;
   background-image: url("file:///home/SeckRates/.config/athenian/assets/temple_arch_frame.png");
   background-size: 100% 100%;
 }
@@ -260,12 +260,14 @@
 }
 
 .athenian-app-list {
-  spacing: 4px;
+  spacing: 6px;
+  padding: 2px 4px;
 }
 
 .athenian-app-row {
   border-radius: 6px;
-  padding: 6px 8px;
+  min-height: 44px;
+  padding: 7px 10px;
   border: 1px solid transparent;
   background-color: transparent;
   transition-duration: 140ms;
@@ -301,8 +303,8 @@
   letter-spacing: 0.12em;
   color: #1B222C;
   border-top: none;
-  padding-top: 6px;
-  margin-top: 6px;
+  padding-top: 10px;
+  margin-top: 10px;
 }
 
 .athenian-center-plaque {
@@ -363,14 +365,14 @@
 }
 
 .athenian-meter-track {
-  height: 6px;
-  width: 240px;
+  height: 7px;
+  width: 320px;
   background-color: #232A36;
   border-radius: 3px;
 }
 
 .athenian-meter-fill {
-  height: 6px;
+  height: 7px;
   border-radius: 3px;
   background-color: #4FB3C4;
 }
@@ -385,7 +387,7 @@
 
 .athenian-kv-label {
   font-family: monospace;
-  font-size: 0.78em;
+  font-size: 0.80em;
   color: #96A0B0;
   margin-top: 3px;
 }

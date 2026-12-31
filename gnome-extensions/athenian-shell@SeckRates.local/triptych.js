@@ -1,5 +1,6 @@
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import Pango from 'gi://Pango';
 import Shell from 'gi://Shell';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
@@ -107,6 +108,7 @@ export class TriptychOverlay {
             style_class: 'athenian-app-scroll',
             hscrollbar_policy: St.PolicyType.NEVER,
             vscrollbar_policy: St.PolicyType.AUTOMATIC,
+            clip_to_allocation: true,
             y_expand: true,
         });
         this._appList = new St.BoxLayout({
@@ -225,6 +227,7 @@ export class TriptychOverlay {
                 style_class: 'athenian-metric-label',
                 text: `${key.toUpperCase()}: --`,
             });
+            lbl.clutter_text.ellipsize = Pango.EllipsizeMode.END;
             const track = new St.Widget({style_class: 'athenian-meter-track'});
             const fill = new St.Widget({style_class: `athenian-meter-fill athenian-meter-${key}`});
             fill.set_width(12);
@@ -237,6 +240,9 @@ export class TriptychOverlay {
         this._dockerLabel = new St.Label({style_class: 'athenian-kv-label', text: 'DOCKER:  --'});
         this._tunnelLabel = new St.Label({style_class: 'athenian-kv-label', text: 'TUNNEL:  --'});
         this._uptimeLabel = new St.Label({style_class: 'athenian-kv-label', text: 'UPTIME:  --'});
+        this._dockerLabel.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        this._tunnelLabel.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        this._uptimeLabel.clutter_text.ellipsize = Pango.EllipsizeMode.END;
         metrics.add_child(this._dockerLabel);
         metrics.add_child(this._tunnelLabel);
         metrics.add_child(this._uptimeLabel);
@@ -254,6 +260,7 @@ export class TriptychOverlay {
         });
         npText.add_child(new St.Label({style_class: 'athenian-np-head', text: 'NOW PLAYING'}));
         this._npTitle = new St.Label({style_class: 'athenian-np-title', text: 'Idle'});
+        this._npTitle.clutter_text.ellipsize = Pango.EllipsizeMode.END;
         npText.add_child(this._npTitle);
         npCard.add_child(npText);
 
@@ -346,14 +353,20 @@ export class TriptychOverlay {
                 y_align: Clutter.ActorAlign.CENTER,
                 x_expand: true,
             });
-            row.add_child(item.iconActor());
+            const ic = item.iconActor();
+            ic.y_align = Clutter.ActorAlign.CENTER;
+            row.add_child(ic);
             const textCol = new St.BoxLayout({
                 orientation: Clutter.Orientation.VERTICAL,
                 style_class: 'athenian-app-text',
                 x_expand: true,
             });
-            textCol.add_child(new St.Label({style_class: 'athenian-app-name', text: item.name}));
-            textCol.add_child(new St.Label({style_class: 'athenian-app-sub', text: item.subtitle}));
+            const nameLbl = new St.Label({style_class: 'athenian-app-name', text: item.name});
+            const subLbl = new St.Label({style_class: 'athenian-app-sub', text: item.subtitle});
+            nameLbl.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+            subLbl.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+            textCol.add_child(nameLbl);
+            textCol.add_child(subLbl);
             row.add_child(textCol);
             btn.set_child(row);
             btn.connect('clicked', () => {
@@ -380,7 +393,7 @@ export class TriptychOverlay {
                 return;
             b.lbl.text = text;
             const clamped = Math.max(2, Math.min(100, Number(pct) || 0));
-            b.fill.set_width(Math.round((240 * clamped) / 100));
+            b.fill.set_width(Math.round((320 * clamped) / 100));
         };
 
         if (data.sys) {
