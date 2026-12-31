@@ -6,7 +6,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {PINNED_APPS, TOGGLE_SCRIPT, fileIcon, spawnDetached} from './utils.js';
 
-const DOCK_WIDTH = 78;
+const DOCK_WIDTH = 82;
 
 export class TriptychOverlay {
     constructor() {

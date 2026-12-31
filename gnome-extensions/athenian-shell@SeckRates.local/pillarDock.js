@@ -1,11 +1,12 @@
 import Clutter from 'gi://Clutter';
 import GLib from 'gi://GLib';
+import Pango from 'gi://Pango';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {PINNED_APPS, fileIcon, spawnDetached} from './utils.js';
 
-const DOCK_WIDTH = 78;
+const DOCK_WIDTH = 82;
 
 export class PillarDock {
     constructor(onToggleTriptych) {
@@ -20,7 +21,7 @@ export class PillarDock {
             style_class: 'athenian-pillar-dock',
             orientation: Clutter.Orientation.VERTICAL,
             reactive: true,
-            x_align: Clutter.ActorAlign.START,
+            x_align: Clutter.ActorAlign.FILL,
             y_align: Clutter.ActorAlign.FILL,
         });
         if (isLight)
@@ -30,9 +31,13 @@ export class PillarDock {
         const clockBox = new St.BoxLayout({
             style_class: 'athenian-dock-clock',
             orientation: Clutter.Orientation.VERTICAL,
+            x_expand: true,
             x_align: Clutter.ActorAlign.CENTER,
         });
-        clockBox.add_child(fileIcon('icons/sundial.png', 28, 'athenian-dock-sundial'));
+        const sundialIcon = fileIcon('icons/sundial.png', 28, 'athenian-dock-sundial');
+        sundialIcon.x_align = Clutter.ActorAlign.CENTER;
+        sundialIcon.y_align = Clutter.ActorAlign.CENTER;
+        clockBox.add_child(sundialIcon);
         this._timeLabel = new St.Label({
             style_class: 'athenian-dock-time',
             text: '00:00',
@@ -55,25 +60,35 @@ export class PillarDock {
         const iconsBox = new St.BoxLayout({
             style_class: 'athenian-dock-icons',
             orientation: Clutter.Orientation.VERTICAL,
+            x_expand: true,
             x_align: Clutter.ActorAlign.CENTER,
         });
 
+        const archIcon = fileIcon('arch_silicon_logo.png', 36);
+        archIcon.x_align = Clutter.ActorAlign.CENTER;
+        archIcon.y_align = Clutter.ActorAlign.CENTER;
         const archBtn = new St.Button({
             style_class: 'athenian-dock-btn athenian-dock-arch-btn',
-            child: fileIcon('arch_silicon_logo.png', 36),
+            child: archIcon,
             can_focus: true,
             x_align: Clutter.ActorAlign.CENTER,
         });
         archBtn.connect('clicked', () => this._onToggleTriptych());
         iconsBox.add_child(archBtn);
 
-        const sep = new St.Widget({style_class: 'athenian-dock-sep'});
+        const sep = new St.Widget({
+            style_class: 'athenian-dock-sep',
+            x_align: Clutter.ActorAlign.CENTER,
+        });
         iconsBox.add_child(sep);
 
         for (const app of PINNED_APPS.filter(a => a.dock)) {
+            const ic = fileIcon(app.icon, 36);
+            ic.x_align = Clutter.ActorAlign.CENTER;
+            ic.y_align = Clutter.ActorAlign.CENTER;
             const btn = new St.Button({
                 style_class: 'athenian-dock-btn',
-                child: fileIcon(app.icon, 36),
+                child: ic,
                 can_focus: true,
                 x_align: Clutter.ActorAlign.CENTER,
             });
@@ -90,18 +105,25 @@ export class PillarDock {
         const pedBtn = new St.Button({
             style_class: 'athenian-dock-pedestal',
             can_focus: true,
+            x_expand: true,
             x_align: Clutter.ActorAlign.CENTER,
         });
         const pedBox = new St.BoxLayout({
             orientation: Clutter.Orientation.VERTICAL,
+            x_expand: true,
             x_align: Clutter.ActorAlign.CENTER,
         });
-        pedBox.add_child(fileIcon('sr_medallion.png', 38, 'athenian-dock-sr'));
-        pedBox.add_child(new St.Label({
+        const srIcon = fileIcon('sr_medallion.png', 38, 'athenian-dock-sr');
+        srIcon.x_align = Clutter.ActorAlign.CENTER;
+        srIcon.y_align = Clutter.ActorAlign.CENTER;
+        pedBox.add_child(srIcon);
+        const pedLabel = new St.Label({
             style_class: 'athenian-dock-ped-label',
             text: 'SECKRATES',
             x_align: Clutter.ActorAlign.CENTER,
-        }));
+        });
+        pedLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+        pedBox.add_child(pedLabel);
         pedBtn.set_child(pedBox);
         pedBtn.connect('clicked', () => this._onToggleTriptych());
         this._dock.add_child(pedBtn);

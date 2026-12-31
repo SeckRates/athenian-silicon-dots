@@ -753,9 +753,12 @@ StScrollBar StButton#hhandle:active {
 }
 
 .athenian-pillar-dock {
+  width: 82px;
   background-color: rgba(231, 224, 210, 0.96);
   background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/dock_pillar_frame_light.svg");
+  background-size: 82px 100%;
   border-right: 2px solid #9A7432;
+  padding: 12px 2px;
   box-shadow: 3px 0 18px rgba(27, 34, 44, 0.20);
 }
 

@@ -25,10 +25,15 @@ export class TopBarController {
 
         this._brandBtn = new St.Button({
             style_class: 'athenian-brand-btn',
-            label: 'SECKRATES',
             can_focus: true,
             y_align: Clutter.ActorAlign.CENTER,
         });
+        const brandLabel = new St.Label({
+            text: 'SECKRATES',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        brandLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+        this._brandBtn.set_child(brandLabel);
         this._brandBtn.connect('clicked', () => this._onToggleTriptych());
         this._leftBox.add_child(this._brandBtn);
 
@@ -95,7 +100,7 @@ export class TopBarController {
             y_align: Clutter.ActorAlign.CENTER,
         });
         this._winTitle.clutter_text.ellipsize = Pango.EllipsizeMode.END;
-        this._winTitle.set_style('max-width: 420px;');
+        this._winTitle.set_style('max-width: 220px;');
         Main.panel._centerBox.insert_child_at_index(this._winTitle, 0);
 
         // Right: Telemetry pill + Light/Dark toggle button
@@ -107,17 +112,23 @@ export class TopBarController {
 
         this._telemetryLabel = new St.Label({
             style_class: 'athenian-telemetry-pill',
-            text: 'CPU --% · VRAM -- · --',
+            text: 'CPU --% · --',
             y_align: Clutter.ActorAlign.CENTER,
         });
+        this._telemetryLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
         this._rightBox.add_child(this._telemetryLabel);
 
         this._themeBtn = new St.Button({
             style_class: 'athenian-theme-btn',
-            label: isLight ? '☾ DARK' : '☀ LIGHT',
             can_focus: true,
             y_align: Clutter.ActorAlign.CENTER,
         });
+        this._themeLabel = new St.Label({
+            text: isLight ? '☾ DARK' : '☀ LIGHT',
+            y_align: Clutter.ActorAlign.CENTER,
+        });
+        this._themeLabel.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
+        this._themeBtn.set_child(this._themeLabel);
         this._themeBtn.connect('clicked', () => {
             spawnDetached([TOGGLE_SCRIPT, 'toggle']);
         });
@@ -147,8 +158,8 @@ export class TopBarController {
     }
 
     setTheme(isLight) {
-        if (this._themeBtn)
-            this._themeBtn.label = isLight ? '☾ DARK' : '☀ LIGHT';
+        if (this._themeLabel)
+            this._themeLabel.text = isLight ? '☾ DARK' : '☀ LIGHT';
     }
 
     updateTelemetry(data) {
@@ -156,8 +167,7 @@ export class TopBarController {
             return;
         const cpu = data.sys?.cpu_pct ?? '--';
         const vram = data.gpu ? `${data.gpu.used_gb}G ${data.gpu.temp}°C` : '--';
-        const dkr = data.docker?.label ?? '--';
-        this._telemetryLabel.text = `CPU ${cpu}% · ${vram} · ${dkr}`;
+        this._telemetryLabel.text = `CPU ${cpu}% · ${vram}`;
     }
 
     _syncWorkspaces() {
@@ -244,6 +254,7 @@ export class TopBarController {
         this._wsBar = null;
         this._wsButtons = [];
         this._telemetryLabel = null;
+        this._themeLabel = null;
         this._themeBtn = null;
     }
 }
