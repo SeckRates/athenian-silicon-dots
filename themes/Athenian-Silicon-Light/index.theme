@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Athenian-Silicon-Light
+Comment=Athenian Silicon Light — Parian alabaster, Aegean teal, and burnished bronze for GNOME Shell & GTK
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Athenian-Silicon-Light
+MetacityTheme=Athenian-Silicon-Light
+IconTheme=Adwaita
+CursorTheme=Adwaita
+ButtonLayout=:minimize,maximize,close

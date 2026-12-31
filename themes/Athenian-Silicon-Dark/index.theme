@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Athenian-Silicon-Dark
+Comment=Athenian Silicon Dark — Obsidian basalt, cyan PCB traces, and aged brass for GNOME Shell & GTK
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Athenian-Silicon-Dark
+MetacityTheme=Athenian-Silicon-Dark
+IconTheme=Adwaita
+CursorTheme=Adwaita
+ButtonLayout=:minimize,maximize,close

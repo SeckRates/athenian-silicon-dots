@@ -90,11 +90,19 @@ fi
 if command -v gsettings >/dev/null 2>&1; then
     if [[ "$TARGET" == "light" ]]; then
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-light' 2>/dev/null || true
-        gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface gtk-theme 'Athenian-Silicon-Light' 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.user-theme name 'Athenian-Silicon-Light' 2>/dev/null || true
     else
         gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark' 2>/dev/null || true
-        gsettings set org.gnome.desktop.interface gtk-theme 'Adwaita-dark' 2>/dev/null || true
+        gsettings set org.gnome.desktop.interface gtk-theme 'Athenian-Silicon-Dark' 2>/dev/null || true
+        gsettings set org.gnome.shell.extensions.user-theme name 'Athenian-Silicon-Dark' 2>/dev/null || true
     fi
+    gsettings set org.gnome.desktop.interface accent-color 'teal' 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface document-font-name 'EB Garamond 12' 2>/dev/null || true
+    gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font 10' 2>/dev/null || true
+    gsettings set org.gnome.desktop.background picture-uri "file://$ASSETS_DIR/colonnade_wallpaper_light.jpg" 2>/dev/null || true
+    gsettings set org.gnome.desktop.background picture-uri-dark "file://$ASSETS_DIR/colonnade_wallpaper.png" 2>/dev/null || true
+    gsettings set org.gnome.desktop.screensaver picture-uri "file://$WP" 2>/dev/null || true
 fi
 
 # 5. Kitty terminal palette (live reload via SIGUSR1)

@@ -39,6 +39,7 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 | **Athenian MPV Music** | `config/athenian/mpv-music/` | Standalone Qt6/QML (`PySide6`) player driving headless `mpv` + `yt-dlp`, with album art + ambient glow, animated visualizer, `lrclib.net` + YouTube captions time-synced scrolling lyrics, interactive "Up Next" queue, MPRIS2 D-Bus integration, and live Dark/Light theme sync. |
 | **SDDM Theme** | `config/athenian/sddm-theme-athenian/` | Custom Qt6 greeter (Dark & Light) with built-in QWERTY On-Screen Keyboard and Hyprland session default (`install_sddm_theme.sh`). |
 | **GTK4 / Nautilus** | `config/gtk-4.0/` | Mode-matched Dark basalt / Light alabaster PCB CSS themes for GNOME Files (`nautilus`). |
+| **GNOME Shell & GTK3 Theme** | `themes/Athenian-Silicon-{Dark,Light}/` | Full GNOME Shell 51+ (`user-theme`), GTK3, and bundled GTK4 themes with matching wallpapers, fonts, and live `toggle_theme.sh` sync. |
 | **YouTube Music Theme** | `config/athenian/ytmusic-theme/` | Optional Chrome unpacked extension (`v1.1.1`) styling `music.youtube.com` with PCB traces, brass meanders, astrolabe watermarks, and dynamic titlebar/favicon colors. |
 | **Athenian Web Overrides** | `config/athenian/athenian-silicon-web/` | Optional Chrome MV3 unpacked extension (`v1.0.0`) styling YouTube, Salesforce, Google Docs, Google Sheets, Gmail, and Facebook using live Dark/Light Athenian Silicon tokens. |
 | **Terminal & CLI** | `config/kitty/`, `config/btop/`, `config/yazi/`, `config/fastfetch/`, `config/starship.toml`, `config/rofi/`, `config/waybar/` | Matching Athenian Silicon styling (with live `kitty/theme-{dark,light}.conf` & `btop/themes/athenian-{dark,light}.theme` reload). |
@@ -52,7 +53,7 @@ Inspired by [Dsaquel/dots](https://github.com/Dsaquel/dots).
 | `Super` (tap) / `Super + Space` / `Ctrl + Alt + Delete` | Toggle Triptych Dashboard |
 | `Super + D` / `Super + Alt + D` | Pediment Launcher / Rofi fallback |
 | `Super + B` | Toggle Pillar Dock & Vitrail Frame |
-| `Super + Shift + T` | Toggle Dark ↔ Light Mode live (Quickshell, wallpaper, Hyprlock, GTK4, Kitty, btop, MPV Music) |
+| `Super + Shift + T` | Toggle Dark ↔ Light Mode live (Quickshell, wallpaper, Hyprlock, GNOME Shell, GTK3/4, Kitty, btop, MPV Music) |
 | `Super + N` | Trigger 3 sample notifications (Normal message, Low info, Critical alert) |
 | `Super + Return` / `Super + E` | Kitty terminal / Nautilus (Files) |
 | `Super + 1..6` | Switch paired scenes on both monitors |

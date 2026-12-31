@@ -1,0 +1,136 @@
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained.css");
+
+/* Athenian Silicon Light — GTK3 Theme
+ * Alabaster #F3EFE6 | Travertine #E7E0D2 | Elevated #DCD3C1 | Border #C9BEA8
+ * Aegean Teal #1B7F91 | Burnished Bronze #9A7432 | Text #1B222C | Muted #5A6472
+ * Note: GTK3 CSS does not support var(--...); use @define-color tokens.
+ */
+
+@define-color theme_bg_color #E7E0D2;
+@define-color theme_fg_color #1B222C;
+@define-color theme_base_color #F3EFE6;
+@define-color theme_text_color #1B222C;
+@define-color theme_selected_bg_color #1B7F91;
+@define-color theme_selected_fg_color #F3EFE6;
+@define-color borders #C9BEA8;
+@define-color unfocused_borders #DCD3C1;
+@define-color insensitive_bg_color #E7E0D2;
+@define-color insensitive_fg_color #5A6472;
+@define-color insensitive_base_color #F3EFE6;
+@define-color theme_unfocused_bg_color #ECE6D9;
+@define-color theme_unfocused_fg_color #5A6472;
+@define-color theme_unfocused_base_color #F3EFE6;
+@define-color theme_unfocused_text_color #5A6472;
+@define-color theme_unfocused_selected_bg_color rgba(27, 127, 145, 0.24);
+@define-color theme_unfocused_selected_fg_color #1B222C;
+@define-color warning_color #9A7432;
+@define-color error_color #B84242;
+@define-color success_color #2D8653;
+
+window,
+.background {
+  background-color: @theme_base_color;
+  color: @theme_fg_color;
+}
+
+headerbar {
+  background-image: none;
+  background-color: #E7E0D2;
+  color: #1B222C;
+  border-bottom: 1px solid rgba(154, 116, 50, 0.48);
+  box-shadow: none;
+}
+
+headerbar:backdrop {
+  background-color: #ECE6D9;
+  border-bottom: 1px solid #C9BEA8;
+}
+
+.sidebar,
+placessidebar,
+stacksidebar {
+  background-color: #E7E0D2;
+  border-right: 1px solid #C9BEA8;
+}
+
+.sidebar row:selected,
+placessidebar row:selected {
+  background-color: rgba(27, 127, 145, 0.14);
+  color: #1B7F91;
+  border-left: 2px solid #9A7432;
+}
+
+button {
+  background-image: none;
+  background-color: #DCD3C1;
+  color: #1B222C;
+  border: 1px solid #C9BEA8;
+  border-radius: 5px;
+  box-shadow: none;
+}
+
+button:hover {
+  background-color: rgba(27, 127, 145, 0.14);
+  border-color: rgba(154, 116, 50, 0.55);
+}
+
+button:checked,
+button:active {
+  background-color: rgba(27, 127, 145, 0.20);
+  border-color: #9A7432;
+  color: #1B7F91;
+}
+
+button.suggested-action {
+  background-color: #1B7F91;
+  color: #F3EFE6;
+  border-color: #9A7432;
+}
+
+button.destructive-action {
+  background-color: #B84242;
+  color: #F3EFE6;
+  border-color: #B84242;
+}
+
+entry {
+  background-color: #F3EFE6;
+  color: #1B222C;
+  border: 1px solid #C9BEA8;
+  border-radius: 5px;
+  caret-color: #1B7F91;
+}
+
+entry:focus {
+  border-color: #9A7432;
+  box-shadow: inset 0 0 0 1px rgba(27, 127, 145, 0.32);
+}
+
+menu,
+popover,
+popover.background {
+  background-color: #F3EFE6;
+  color: #1B222C;
+  border: 1px solid rgba(154, 116, 50, 0.52);
+  border-radius: 6px;
+}
+
+menuitem:hover {
+  background-color: rgba(27, 127, 145, 0.14);
+  color: #1B222C;
+}
+
+scrollbar {
+  background-color: #F3EFE6;
+}
+
+scrollbar slider {
+  background-color: rgba(154, 116, 50, 0.42);
+  border-radius: 4px;
+  min-width: 6px;
+  min-height: 6px;
+}
+
+scrollbar slider:hover {
+  background-color: #9A7432;
+}

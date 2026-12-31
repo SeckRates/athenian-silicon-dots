@@ -24,6 +24,23 @@ done
 # Copy config files into ~/.config/
 cp -a "${CONFIG_SRC}/." "${CONFIG_DST}/"
 
+# Install GNOME Shell / GTK3 / GTK4 themes into ~/.themes/
+if [[ -d "${REPO_DIR}/themes" ]]; then
+    mkdir -p "${HOME}/.themes"
+    for theme_dir in "${REPO_DIR}/themes"/Athenian-Silicon-*; do
+        [[ -d "${theme_dir}" ]] || continue
+        tname="$(basename "${theme_dir}")"
+        if [[ -e "${HOME}/.themes/${tname}" ]]; then
+            mkdir -p "${BACKUP_DIR}/themes"
+            cp -a "${HOME}/.themes/${tname}" "${BACKUP_DIR}/themes/${tname}"
+            echo "  [backup] ${HOME}/.themes/${tname} -> ${BACKUP_DIR}/themes/${tname}"
+            rm -rf "${HOME}/.themes/${tname}"
+        fi
+        cp -a "${theme_dir}" "${HOME}/.themes/${tname}"
+        echo "  [theme] Installed ${tname} -> ${HOME}/.themes/${tname}"
+    done
+fi
+
 # Ensure scripts are executable
 chmod +x "${CONFIG_DST}/hypr/scripts/"*.sh 2>/dev/null || true
 chmod +x "${CONFIG_DST}/athenian/install_sddm_theme.sh" 2>/dev/null || true
@@ -75,4 +92,6 @@ echo "  4. (Optional) Load the YouTube Music Chrome extension:"
 echo "     Open chrome://extensions -> Developer mode -> Load unpacked -> ~/.config/athenian/ytmusic-theme"
 echo "  5. (Optional) Load the Athenian Web Overrides Chrome extension (YouTube, Salesforce, Docs, Sheets, Gmail, Facebook):"
 echo "     Open chrome://extensions -> Developer mode -> Load unpacked -> ~/.config/athenian/athenian-silicon-web"
-echo "  6. Adjust monitor names/resolutions in ~/.config/hypr/hyprland.lua if your displays differ from DP-1 / HDMI-A-1."
+echo "  6. (Optional) GNOME Shell & GTK3/4 themes installed in ~/.themes/ (Athenian-Silicon-Dark & Athenian-Silicon-Light)."
+echo "     Enable the User Themes extension and run ~/.config/hypr/scripts/toggle_theme.sh dark|light to sync."
+echo "  7. Adjust monitor names/resolutions in ~/.config/hypr/hyprland.lua if your displays differ from DP-1 / HDMI-A-1."

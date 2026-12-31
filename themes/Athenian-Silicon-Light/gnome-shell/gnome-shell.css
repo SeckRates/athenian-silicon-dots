@@ -1,0 +1,636 @@
+@import url("resource:///org/gnome/shell/theme/gnome-shell-light.css");
+
+/* Athenian Silicon Light — GNOME Shell 51.2 Theme
+ * Alabaster #F3EFE6 | Travertine #E7E0D2 | Elevated #DCD3C1 | Border #C9BEA8
+ * Aegean Teal #1B7F91 | Burnished Bronze #9A7432 | Text #1B222C | Muted #5A6472
+ * Ok #2D8653 | Err #B84242
+ * Note: St CSS does not support var(--...), backdrop-filter, calc(), or flex/grid.
+ */
+
+stage {
+  color: #1B222C;
+  font-family: "EB Garamond", "Adwaita Sans", Georgia, serif;
+}
+
+/* ── Top Panel ──────────────────────────────────────────────────────────── */
+#panel {
+  background-color: rgba(231, 224, 210, 0.95);
+  border-bottom: 1px solid rgba(154, 116, 50, 0.50);
+  color: #1B222C;
+  font-weight: 500;
+  height: 2.35em;
+  box-shadow: 0 2px 10px rgba(27, 34, 44, 0.14);
+}
+
+#panel:overview,
+#panel.unlock-screen,
+#panel.login-screen {
+  background-color: rgba(243, 239, 230, 0.80);
+  border-bottom: 1px solid rgba(154, 116, 50, 0.40);
+}
+
+#panel .panel-button {
+  color: #1B222C;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  margin: 2px 2px;
+  padding: 0 8px;
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+  font-size: 0.92em;
+  transition-duration: 150ms;
+}
+
+#panel .panel-button:hover {
+  background-color: rgba(27, 127, 145, 0.14);
+  border-color: rgba(154, 116, 50, 0.48);
+  color: #1B222C;
+}
+
+#panel .panel-button:active,
+#panel .panel-button:overview,
+#panel .panel-button:focus,
+#panel .panel-button:checked {
+  background-color: rgba(27, 127, 145, 0.20);
+  border-color: #9A7432;
+  color: #1B7F91;
+  box-shadow: inset 0 -2px 0 #1B7F91;
+}
+
+#panel .panel-button.clock-display {
+  font-family: "Cinzel", "EB Garamond", Georgia, serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #1B222C;
+}
+
+#panel .panel-button.clock-display .clock {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#panel .panel-button.clock-display:hover .clock,
+#panel .panel-button.clock-display:active .clock,
+#panel .panel-button.clock-display:checked .clock {
+  background-color: transparent;
+  color: #9A7432;
+}
+
+#panel .panel-button .workspace-dot {
+  background-color: #1B7F91;
+}
+
+#panel .panel-button .panel-status-indicators-box,
+#panel .panel-button .panel-status-menu-box {
+  color: #1B222C;
+}
+
+#panel .screencast-indicator,
+#panel .remote-access-indicator,
+#panel .privacy-indicator {
+  color: #9A7432;
+}
+
+/* ── Overview & Search ──────────────────────────────────────────────────── */
+#overviewGroup {
+  background-color: rgba(243, 239, 230, 0.90);
+}
+
+#overview {
+  spacing: 24px;
+}
+
+.search-entry {
+  background-color: rgba(231, 224, 210, 0.96);
+  border: 1px solid rgba(154, 116, 50, 0.52);
+  border-radius: 6px;
+  color: #1B222C;
+  caret-color: #1B7F91;
+  selected-color: #F3EFE6;
+  selection-background-color: #1B7F91;
+  padding: 6px 14px;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.08em;
+  box-shadow: 0 4px 16px rgba(27, 34, 44, 0.12);
+}
+
+.search-entry:hover {
+  background-color: #DCD3C1;
+  border-color: #9A7432;
+}
+
+.search-entry:focus {
+  background-color: #F3EFE6;
+  border: 1px solid #1B7F91;
+  box-shadow: 0 0 0 1px rgba(27, 127, 145, 0.36);
+}
+
+.search-entry .search-entry-icon {
+  color: #9A7432;
+}
+
+.search-entry StLabel.hint-text {
+  color: #5A6472;
+}
+
+.search-section-content {
+  background-color: rgba(231, 224, 210, 0.96);
+  border: 1px solid #C9BEA8;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(27, 34, 44, 0.12);
+}
+
+.search-provider-icon:focus,
+.search-provider-icon:hover,
+.search-provider-icon:selected,
+.list-search-result:focus,
+.list-search-result:hover,
+.list-search-result:selected {
+  background-color: rgba(27, 127, 145, 0.14);
+  border: 1px solid rgba(154, 116, 50, 0.48);
+}
+
+/* ── Dash & App Grid ────────────────────────────────────────────────────── */
+#dash .dash-background {
+  background-color: rgba(231, 224, 210, 0.96);
+  border: 1px solid rgba(154, 116, 50, 0.52);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(27, 34, 44, 0.18);
+}
+
+#dash .dash-separator {
+  background-color: rgba(154, 116, 50, 0.35);
+}
+
+#dash .dash-item-container .overview-tile .overview-icon,
+#dash .dash-item-container .grid-search-result .overview-icon,
+#dash .dash-item-container .show-apps .overview-icon {
+  border-radius: 8px;
+}
+
+#dash .dash-item-container .overview-tile:hover .overview-icon,
+#dash .dash-item-container .overview-tile:focus .overview-icon,
+#dash .dash-item-container .show-apps:hover .overview-icon,
+#dash .dash-item-container .show-apps:checked .overview-icon {
+  background-color: rgba(27, 127, 145, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(154, 116, 50, 0.55);
+}
+
+.dash-label {
+  background-color: #E7E0D2;
+  color: #1B222C;
+  border: 1px solid #9A7432;
+  border-radius: 5px;
+  padding: 4px 10px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.9em;
+}
+
+.app-grid-running-dot {
+  background-color: #1B7F91;
+  width: 6px;
+  height: 6px;
+  border-radius: 3px;
+}
+
+.overview-tile,
+.grid-search-result {
+  color: #1B222C;
+  border-radius: 8px;
+}
+
+.overview-tile:hover,
+.overview-tile:focus,
+.overview-tile:selected,
+.grid-search-result:hover,
+.grid-search-result:focus {
+  background-color: rgba(27, 127, 145, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(154, 116, 50, 0.50);
+}
+
+.workspace-thumbnail-indicator {
+  border: 2px solid #1B7F91;
+  border-radius: 6px;
+  background-color: rgba(27, 127, 145, 0.08);
+}
+
+.window-caption {
+  background-color: rgba(231, 224, 210, 0.96);
+  color: #1B222C;
+  border: 1px solid rgba(154, 116, 50, 0.48);
+  border-radius: 5px;
+  padding: 4px 10px;
+}
+
+.window-close {
+  background-color: #B84242;
+  color: #F3EFE6;
+  border: 1px solid #9A7432;
+}
+
+/* ── Popovers & Menus ───────────────────────────────────────────────────── */
+.popup-menu-content,
+.candidate-popup-content {
+  background-color: rgba(243, 239, 230, 0.97);
+  border: 1px solid rgba(154, 116, 50, 0.55);
+  border-radius: 8px;
+  color: #1B222C;
+  box-shadow: 0 10px 28px rgba(27, 34, 44, 0.22);
+}
+
+.popup-menu-item {
+  color: #1B222C;
+  border-radius: 5px;
+  border: 1px solid transparent;
+}
+
+.popup-menu-item:hover,
+.popup-menu-item:selected,
+.popup-menu-item:focus {
+  background-color: rgba(27, 127, 145, 0.14);
+  border-color: rgba(27, 127, 145, 0.32);
+  color: #1B222C;
+}
+
+.popup-menu-item:active {
+  background-color: #1B7F91;
+  color: #F3EFE6;
+}
+
+.popup-menu-item:insensitive {
+  color: #5A6472;
+}
+
+.popup-inactive-menu-item {
+  color: #5A6472;
+}
+
+.popup-separator-menu-item .popup-separator-menu-item-separator {
+  background-color: rgba(154, 116, 50, 0.32);
+  height: 1px;
+}
+
+.toggle-switch {
+  background-color: #C9BEA8;
+  border: 1px solid #5A6472;
+}
+
+.toggle-switch:checked {
+  background-color: #1B7F91;
+  border-color: #9A7432;
+}
+
+/* ── Quick Settings ─────────────────────────────────────────────────────── */
+.quick-settings {
+  background-color: rgba(243, 239, 230, 0.97);
+  border: 1px solid rgba(154, 116, 50, 0.55);
+  border-radius: 10px;
+  color: #1B222C;
+}
+
+.quick-toggle,
+.quick-toggle-has-menu {
+  background-color: #E7E0D2;
+  color: #1B222C;
+  border: 1px solid #C9BEA8;
+  border-radius: 8px;
+}
+
+.quick-toggle:hover,
+.quick-toggle-has-menu .quick-toggle:hover,
+.quick-toggle-has-menu .quick-toggle-menu-button:hover {
+  background-color: #DCD3C1;
+  border-color: rgba(154, 116, 50, 0.52);
+}
+
+.quick-toggle:checked,
+.quick-toggle-has-menu .quick-toggle:checked,
+.quick-toggle-has-menu .quick-toggle-menu-button:checked {
+  background-color: #1B7F91;
+  color: #F3EFE6;
+  border-color: #9A7432;
+}
+
+.quick-toggle-has-menu .quick-toggle-separator {
+  background-color: rgba(154, 116, 50, 0.32);
+}
+
+.quick-toggle-has-menu:checked .quick-toggle-separator {
+  background-color: rgba(243, 239, 230, 0.30);
+}
+
+.quick-toggle-menu {
+  background-color: #E7E0D2;
+  border: 1px solid rgba(154, 116, 50, 0.48);
+  border-radius: 8px;
+  color: #1B222C;
+}
+
+.quick-toggle-menu .header .title {
+  font-family: "Cinzel", Georgia, serif;
+  color: #1B222C;
+}
+
+.quick-toggle-menu .header .subtitle {
+  color: #5A6472;
+}
+
+.quick-toggle-menu .header .icon.active {
+  background-color: #1B7F91;
+  color: #F3EFE6;
+}
+
+.quick-slider .slider,
+.slider {
+  -barlevel-height: 5px;
+  -barlevel-background-color: #C9BEA8;
+  -barlevel-border-width: 1px;
+  -barlevel-border-color: rgba(154, 116, 50, 0.40);
+  -barlevel-active-background-color: #1B7F91;
+  -barlevel-active-border-color: #9A7432;
+  -barlevel-overdrive-color: #B84242;
+  -slider-handle-border-width: 1px;
+  -slider-handle-border-color: #9A7432;
+  color: #1B222C;
+}
+
+.quick-settings-system-item .icon-button {
+  background-color: #E7E0D2;
+  border: 1px solid #C9BEA8;
+  color: #1B222C;
+}
+
+.quick-settings-system-item .icon-button:hover {
+  background-color: rgba(27, 127, 145, 0.14);
+  border-color: #9A7432;
+}
+
+/* ── Calendar & Date Menu ───────────────────────────────────────────────── */
+.datemenu-popover {
+  background-color: rgba(243, 239, 230, 0.97);
+  border: 1px solid rgba(154, 116, 50, 0.55);
+  border-radius: 10px;
+}
+
+.datemenu-today-button {
+  color: #1B222C;
+  border-radius: 6px;
+}
+
+.datemenu-today-button:hover,
+.datemenu-today-button:focus {
+  background-color: rgba(27, 127, 145, 0.12);
+}
+
+.datemenu-today-button .day-label {
+  color: #9A7432;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 600;
+}
+
+.datemenu-today-button .date-label {
+  color: #1B222C;
+  font-family: "Cinzel", Georgia, serif;
+}
+
+.calendar {
+  background-color: #E7E0D2;
+  border: 1px solid #C9BEA8;
+  border-radius: 8px;
+  color: #1B222C;
+}
+
+.calendar .calendar-month-header .calendar-month-label {
+  color: #9A7432;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+}
+
+.calendar .calendar-month-header .pager-button {
+  color: #1B222C;
+  border-radius: 5px;
+}
+
+.calendar .calendar-month-header .pager-button:hover {
+  background-color: rgba(27, 127, 145, 0.14);
+  color: #1B7F91;
+}
+
+.calendar .calendar-day-heading {
+  color: #9A7432;
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+}
+
+.calendar .calendar-day {
+  color: #1B222C;
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+  border-radius: 6px;
+}
+
+.calendar .calendar-day:hover,
+.calendar .calendar-day:focus {
+  background-color: #DCD3C1;
+  box-shadow: inset 0 0 0 1px rgba(154, 116, 50, 0.48);
+}
+
+.calendar .calendar-day.calendar-other-month {
+  color: #5A6472;
+}
+
+.calendar .calendar-day.calendar-today {
+  background-color: #1B7F91;
+  color: #F3EFE6;
+  font-weight: 700;
+  border: 1px solid #9A7432;
+}
+
+.calendar .calendar-day.calendar-today:hover {
+  background-color: #2191A6;
+}
+
+.events-button,
+.world-clocks-button,
+.weather-button {
+  background-color: #E7E0D2;
+  border: 1px solid #C9BEA8;
+  border-radius: 8px;
+  color: #1B222C;
+}
+
+.events-button:hover,
+.world-clocks-button:hover,
+.weather-button:hover {
+  background-color: #DCD3C1;
+  border-color: rgba(154, 116, 50, 0.52);
+}
+
+.events-button .events-box .events-title,
+.world-clocks-button .world-clocks-header,
+.weather-button .weather-box .weather-header-box .weather-header {
+  color: #9A7432;
+  font-family: "Cinzel", Georgia, serif;
+}
+
+/* ── Notifications & Messages ───────────────────────────────────────────── */
+.notification-banner,
+.message {
+  background-color: rgba(243, 239, 230, 0.97);
+  border: 1px solid rgba(154, 116, 50, 0.55);
+  border-radius: 8px;
+  color: #1B222C;
+  box-shadow: 0 6px 20px rgba(27, 34, 44, 0.18);
+}
+
+.notification-banner:hover,
+.message:hover {
+  background-color: #E7E0D2;
+  border-color: #9A7432;
+}
+
+.message-list-controls {
+  color: #5A6472;
+}
+
+.message .message-header .message-source-title,
+.notification-banner .message-title {
+  color: #9A7432;
+  font-family: "Cinzel", Georgia, serif;
+  font-weight: 700;
+}
+
+.message .message-body,
+.notification-banner .message-body {
+  color: #1B222C;
+}
+
+.message .message-header .message-header-content .event-time {
+  color: #5A6472;
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+}
+
+.message .message-header .message-close-button,
+.message .message-header .message-expand-button,
+.message-notification-group .message-collapse-button {
+  background-color: #E7E0D2;
+  color: #1B222C;
+  border: 1px solid #C9BEA8;
+}
+
+.message .message-header .message-close-button:hover,
+.message .message-header .message-expand-button:hover,
+.message-notification-group .message-collapse-button:hover {
+  background-color: rgba(184, 66, 66, 0.18);
+  border-color: #B84242;
+  color: #1B222C;
+}
+
+.notification-button,
+.message-media-control {
+  background-color: #E7E0D2;
+  border: 1px solid #C9BEA8;
+  color: #1B222C;
+  border-radius: 5px;
+}
+
+.notification-button:hover,
+.message-media-control:hover {
+  background-color: rgba(27, 127, 145, 0.14);
+  border-color: #9A7432;
+  color: #1B7F91;
+}
+
+/* ── Dialogs, Buttons, OSD & Switcher ───────────────────────────────────── */
+.modal-dialog {
+  background-color: #F3EFE6;
+  border: 1px solid #9A7432;
+  border-radius: 10px;
+  color: #1B222C;
+  box-shadow: 0 12px 34px rgba(27, 34, 44, 0.25);
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button,
+.button {
+  background-color: #E7E0D2;
+  color: #1B222C;
+  border: 1px solid #C9BEA8;
+  border-radius: 6px;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:hover,
+.button:hover {
+  background-color: rgba(27, 127, 145, 0.14);
+  border-color: #9A7432;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default,
+.button.default {
+  background-color: #1B7F91;
+  color: #F3EFE6;
+  border-color: #9A7432;
+  font-weight: 600;
+}
+
+.modal-dialog .modal-dialog-button-box .modal-dialog-button:default:hover,
+.button.default:hover {
+  background-color: #2191A6;
+}
+
+.osd-window {
+  background-color: rgba(243, 239, 230, 0.96);
+  border: 1px solid #9A7432;
+  border-radius: 10px;
+  color: #1B222C;
+  box-shadow: 0 8px 24px rgba(27, 34, 44, 0.22);
+}
+
+.osd-window .level {
+  -barlevel-background-color: #C9BEA8;
+  -barlevel-active-background-color: #1B7F91;
+  -barlevel-overdrive-color: #B84242;
+  -barlevel-border-color: rgba(154, 116, 50, 0.44);
+}
+
+.switcher-list {
+  background-color: rgba(243, 239, 230, 0.97);
+  border: 1px solid #9A7432;
+  border-radius: 10px;
+  color: #1B222C;
+  box-shadow: 0 12px 30px rgba(27, 34, 44, 0.24);
+}
+
+.switcher-list .item-box:hover,
+.switcher-list .item-box:selected {
+  background-color: rgba(27, 127, 145, 0.14);
+  border: 1px solid #9A7432;
+  border-radius: 8px;
+}
+
+.resize-popup {
+  background-color: #F3EFE6;
+  color: #1B7F91;
+  border: 1px solid #9A7432;
+  border-radius: 5px;
+  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────────────── */
+StScrollBar {
+  padding: 2px;
+}
+
+StScrollBar StBin#trough {
+  background-color: transparent;
+}
+
+StScrollBar StButton#vhandle,
+StScrollBar StButton#hhandle {
+  background-color: rgba(154, 116, 50, 0.42);
+  border-radius: 4px;
+}
+
+StScrollBar StButton#vhandle:hover,
+StScrollBar StButton#hhandle:hover,
+StScrollBar StButton#vhandle:active,
+StScrollBar StButton#hhandle:active {
+  background-color: #9A7432;
+}
