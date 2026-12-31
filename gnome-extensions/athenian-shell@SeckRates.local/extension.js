@@ -1,6 +1,7 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
+import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {PillarDock} from './pillarDock.js';
 import {TopBarController} from './topBar.js';
@@ -14,13 +15,20 @@ export default class AthenianShellExtension extends Extension {
         });
         this._isLight = this._interfaceSettings.get_string('color-scheme') === 'prefer-light';
 
-        this._triptych = new TriptychOverlay();
+        this._origOverviewToggle = Main.overview.toggle;
+        this._triptych = new TriptychOverlay(() => {
+            this._origOverviewToggle.call(Main.overview);
+        });
         this._topBar = new TopBarController(() => this._triptych.toggle());
         this._dock = new PillarDock(() => this._triptych.toggle());
 
         this._triptych.enable(this._isLight);
         this._topBar.enable(this._isLight);
         this._dock.enable(this._isLight);
+
+        Main.overview.toggle = () => {
+            this._triptych.toggle();
+        };
 
         this._schemeSigId = this._interfaceSettings.connect(
             'changed::color-scheme',
@@ -97,6 +105,11 @@ export default class AthenianShellExtension extends Extension {
             this._schemeSigId = null;
         }
         this._interfaceSettings = null;
+
+        if (this._origOverviewToggle) {
+            Main.overview.toggle = this._origOverviewToggle;
+            this._origOverviewToggle = null;
+        }
 
         this._dock?.disable();
         this._topBar?.disable();

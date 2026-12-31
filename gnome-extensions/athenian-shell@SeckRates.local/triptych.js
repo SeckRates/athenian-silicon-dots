@@ -9,7 +9,8 @@ import {PINNED_APPS, TOGGLE_SCRIPT, fileIcon, spawnDetached} from './utils.js';
 const DOCK_WIDTH = 82;
 
 export class TriptychOverlay {
-    constructor() {
+    constructor(onOpenNativeOverview = null) {
+        this._onOpenNativeOverview = onOpenNativeOverview;
         this._scrim = null;
         this._grab = null;
         this._isOpen = false;
@@ -40,7 +41,12 @@ export class TriptychOverlay {
         });
 
         this._scrim.connect('key-press-event', (_a, event) => {
-            if (event.get_key_symbol() === Clutter.KEY_Escape) {
+            const sym = event.get_key_symbol();
+            if (
+                sym === Clutter.KEY_Escape ||
+                sym === Clutter.KEY_Super_L ||
+                sym === Clutter.KEY_Super_R
+            ) {
                 this.close();
                 return Clutter.EVENT_STOP;
             }
@@ -125,14 +131,23 @@ export class TriptychOverlay {
             x_align: Clutter.ActorAlign.CENTER,
         });
 
-        this._socratesBox = new St.Bin({
-            style_class: 'athenian-socrates-frame',
+        const templeStack = new St.Widget({
+            style_class: 'athenian-temple-stack',
+            layout_manager: new Clutter.BinLayout(),
             x_align: Clutter.ActorAlign.CENTER,
-            y_expand: true,
             y_align: Clutter.ActorAlign.CENTER,
         });
-        this._updateSocratesImage();
-        arch.add_child(this._socratesBox);
+        templeStack.add_child(new St.Widget({
+            style_class: 'athenian-socrates-bg',
+            x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.START,
+        }));
+        templeStack.add_child(new St.Widget({
+            style_class: 'athenian-temple-frame',
+            x_expand: true,
+            y_expand: true,
+        }));
+        arch.add_child(templeStack);
 
         arch.add_child(new St.Label({
             style_class: 'athenian-center-plaque',
@@ -147,6 +162,7 @@ export class TriptychOverlay {
         const actionDefs = [
             {icon: 'system-lock-screen-symbolic', fn: () => spawnDetached(['loginctl', 'lock-session'])},
             {icon: 'weather-clear-night-symbolic', fn: () => spawnDetached([TOGGLE_SCRIPT, 'toggle'])},
+            {icon: 'view-grid-symbolic', fn: () => this._onOpenNativeOverview?.()},
             {icon: 'preferences-system-symbolic', fn: () => spawnDetached(['gnome-control-center'])},
             {icon: 'system-log-out-symbolic', fn: () => spawnDetached(['gnome-session-quit', '--logout', '--no-prompt'])},
             {icon: 'system-shutdown-symbolic', fn: () => spawnDetached(['gnome-session-quit', '--power-off'])},
@@ -268,10 +284,7 @@ export class TriptychOverlay {
     }
 
     _updateSocratesImage() {
-        if (!this._socratesBox)
-            return;
-        const img = this._isLight ? 'socrates_arch_light.png' : 'socrates_arch.png';
-        this._socratesBox.set_child(fileIcon(img, 360, 'athenian-socrates-img'));
+        // Socrates portrait and temple frame swap via .light CSS rules
     }
 
     _refreshAppList(query) {

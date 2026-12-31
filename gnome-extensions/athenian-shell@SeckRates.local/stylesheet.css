@@ -103,13 +103,14 @@
   background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/dock_pillar_frame.svg");
   background-size: 82px 100%;
   border-right: 2px solid #C8A464;
-  padding: 12px 2px;
+  padding: 20px 2px 22px 2px;
   box-shadow: 3px 0 18px rgba(0, 0, 0, 0.50);
 }
 
 .athenian-dock-clock {
-  spacing: 2px;
-  padding-bottom: 6px;
+  spacing: 4px;
+  padding-top: 14px;
+  padding-bottom: 10px;
 }
 
 .athenian-dock-time {
@@ -154,7 +155,8 @@
 
 .athenian-dock-pedestal {
   border-radius: 8px;
-  padding: 4px 2px;
+  margin-bottom: 18px;
+  padding: 6px 2px;
   border: 1px solid transparent;
   transition-duration: 160ms;
 }
@@ -183,23 +185,50 @@
 }
 
 .athenian-arch {
-  background-color: rgba(21, 26, 34, 0.96);
-  border: 2px solid #C8A464;
-  border-radius: 140px 140px 10px 10px;
-  padding: 26px 20px 16px 20px;
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .athenian-arch-side {
-  width: 310px;
-  height: 540px;
+  width: 340px;
+  height: 640px;
+  background-color: transparent;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/triptych_side_arch.svg");
+  background-size: 100% 100%;
+  padding: 66px 34px 28px 34px;
 }
 
 .athenian-arch-center {
-  width: 360px;
-  height: 540px;
-  border-radius: 160px 160px 10px 10px;
-  background-color: rgba(17, 22, 29, 0.92);
+  width: 430px;
+  height: 640px;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+.athenian-temple-stack {
+  width: 420px;
+  height: 545px;
+}
+
+.athenian-socrates-bg {
+  width: 320px;
+  height: 420px;
+  margin-top: 86px;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/socrates_arch.png");
+  background-size: contain;
+  background-position: center center;
+}
+
+.athenian-temple-frame {
+  width: 420px;
+  height: 545px;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/temple_arch_frame.png");
+  background-size: 100% 100%;
 }
 
 .athenian-arch-header {
@@ -270,10 +299,10 @@
   font-size: 0.84em;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #C8A464;
-  border-top: 1px solid rgba(200, 164, 100, 0.45);
-  padding-top: 10px;
-  margin-top: 8px;
+  color: #1B222C;
+  border-top: none;
+  padding-top: 6px;
+  margin-top: 6px;
 }
 
 .athenian-center-plaque {
@@ -490,16 +519,31 @@
 
 .athenian-triptych-scrim.light .athenian-arch,
 .athenian-triptych-scrim.light .athenian-arch-center {
-  background-color: rgba(243, 239, 230, 0.96);
-  border-color: #9A7432;
-  box-shadow: 0 14px 36px rgba(27, 34, 44, 0.24);
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.athenian-triptych-scrim.light .athenian-arch-side {
+  background-color: transparent;
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/triptych_side_arch_light.svg");
+  background-size: 100% 100%;
+  border: none;
+  box-shadow: none;
+}
+
+.athenian-triptych-scrim.light .athenian-socrates-bg {
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/socrates_arch_light.png");
 }
 
 .athenian-triptych-scrim.light .athenian-arch-title,
-.athenian-triptych-scrim.light .athenian-arch-pedestal,
 .athenian-triptych-scrim.light .athenian-right-day,
 .athenian-triptych-scrim.light .athenian-np-head {
   color: #9A7432;
+}
+
+.athenian-triptych-scrim.light .athenian-arch-pedestal {
+  color: #1B222C;
 }
 
 .athenian-triptych-scrim.light .athenian-search-entry {
