@@ -155,11 +155,20 @@ export class TopBarController {
 
         this._syncWorkspaces();
         this._syncWindowTitle();
+        this.setTheme(isLight);
     }
 
     setTheme(isLight) {
         if (this._themeLabel)
             this._themeLabel.text = isLight ? '☾ DARK' : '☀ LIGHT';
+        for (const actor of [this._leftBox, this._winTitle, this._rightBox]) {
+            if (!actor)
+                continue;
+            if (isLight)
+                actor.add_style_class_name('light');
+            else
+                actor.remove_style_class_name('light');
+        }
     }
 
     updateTelemetry(data) {

@@ -396,3 +396,168 @@
   border-color: #4FB3C4;
   color: #4FB3C4;
 }
+
+/* ── Live Light Mode Overrides (higher specificity than user-theme cascade) ─ */
+.athenian-top-left.light .athenian-brand-btn,
+.athenian-top-right.light .athenian-theme-btn {
+  color: #9A7432;
+  background-color: #DCD3C1;
+  border-color: rgba(154, 116, 50, 0.65);
+}
+
+.athenian-top-left.light .athenian-brand-btn:hover,
+.athenian-top-right.light .athenian-theme-btn:hover {
+  background-color: rgba(27, 127, 145, 0.16);
+  border-color: #1B7F91;
+  color: #1B7F91;
+}
+
+.athenian-top-left.light .athenian-ws-btn {
+  color: #5A6472;
+  background-color: rgba(220, 211, 193, 0.85);
+  border-color: #C9BEA8;
+}
+
+.athenian-top-left.light .athenian-ws-btn:hover {
+  color: #1B222C;
+  background-color: rgba(27, 127, 145, 0.14);
+  border-color: rgba(154, 116, 50, 0.55);
+}
+
+.athenian-top-left.light .athenian-ws-btn.occupied {
+  color: #1B222C;
+  border-color: rgba(154, 116, 50, 0.48);
+}
+
+.athenian-top-left.light .athenian-ws-btn.active {
+  color: #1B7F91;
+  background-color: rgba(27, 127, 145, 0.18);
+  border-color: #9A7432;
+  box-shadow: inset 0 -2px 0 #1B7F91;
+}
+
+.athenian-win-title.light {
+  color: #5A6472;
+}
+
+.athenian-top-right.light .athenian-telemetry-pill {
+  color: #1B222C;
+  background-color: rgba(220, 211, 193, 0.88);
+  border-color: #C9BEA8;
+}
+
+.athenian-pillar-dock.light {
+  width: 82px;
+  background-color: rgba(231, 224, 210, 0.96);
+  background-image: url("file:///home/SeckRates/.config/athenian/assets/svg/dock_pillar_frame_light.svg");
+  background-size: 82px 100%;
+  border-right: 2px solid #9A7432;
+  box-shadow: 3px 0 18px rgba(27, 34, 44, 0.20);
+}
+
+.athenian-pillar-dock.light .athenian-dock-time {
+  color: #1B222C;
+}
+
+.athenian-pillar-dock.light .athenian-dock-date,
+.athenian-pillar-dock.light .athenian-dock-ped-label {
+  color: #9A7432;
+}
+
+.athenian-pillar-dock.light .athenian-dock-sep {
+  background-color: rgba(154, 116, 50, 0.50);
+}
+
+.athenian-pillar-dock.light .athenian-dock-btn {
+  border-color: rgba(27, 127, 145, 0.42);
+  background-color: rgba(243, 239, 230, 0.86);
+}
+
+.athenian-pillar-dock.light .athenian-dock-btn:hover {
+  border-color: #1B7F91;
+  background-color: rgba(27, 127, 145, 0.18);
+  box-shadow: 0 0 10px rgba(27, 127, 145, 0.32);
+}
+
+.athenian-pillar-dock.light .athenian-dock-pedestal:hover {
+  border-color: rgba(154, 116, 50, 0.58);
+  background-color: rgba(154, 116, 50, 0.12);
+}
+
+.athenian-triptych-scrim.light {
+  background-color: rgba(243, 239, 230, 0.78);
+}
+
+.athenian-triptych-scrim.light .athenian-arch,
+.athenian-triptych-scrim.light .athenian-arch-center {
+  background-color: rgba(243, 239, 230, 0.96);
+  border-color: #9A7432;
+  box-shadow: 0 14px 36px rgba(27, 34, 44, 0.24);
+}
+
+.athenian-triptych-scrim.light .athenian-arch-title,
+.athenian-triptych-scrim.light .athenian-arch-pedestal,
+.athenian-triptych-scrim.light .athenian-right-day,
+.athenian-triptych-scrim.light .athenian-np-head {
+  color: #9A7432;
+}
+
+.athenian-triptych-scrim.light .athenian-search-entry {
+  background-color: #E7E0D2;
+  border-color: rgba(154, 116, 50, 0.58);
+  color: #1B222C;
+  caret-color: #1B7F91;
+}
+
+.athenian-triptych-scrim.light .athenian-search-entry:focus {
+  border-color: #1B7F91;
+}
+
+.athenian-triptych-scrim.light .athenian-app-name,
+.athenian-triptych-scrim.light .athenian-metric-label,
+.athenian-triptych-scrim.light .athenian-np-title {
+  color: #1B222C;
+}
+
+.athenian-triptych-scrim.light .athenian-app-sub,
+.athenian-triptych-scrim.light .athenian-right-sub,
+.athenian-triptych-scrim.light .athenian-kv-label {
+  color: #5A6472;
+}
+
+.athenian-triptych-scrim.light .athenian-app-row:hover,
+.athenian-triptych-scrim.light .athenian-app-row:focus {
+  background-color: rgba(27, 127, 145, 0.14);
+  border-color: rgba(154, 116, 50, 0.52);
+}
+
+.athenian-triptych-scrim.light .athenian-action-btn,
+.athenian-triptych-scrim.light .athenian-np-card,
+.athenian-triptych-scrim.light .athenian-np-btn {
+  background-color: #E7E0D2;
+  border-color: #C9BEA8;
+  color: #1B222C;
+}
+
+.athenian-triptych-scrim.light .athenian-action-btn:hover,
+.athenian-triptych-scrim.light .athenian-np-btn:hover {
+  background-color: rgba(27, 127, 145, 0.16);
+  border-color: #1B7F91;
+  color: #1B7F91;
+}
+
+.athenian-triptych-scrim.light .athenian-meter-track {
+  background-color: #C9BEA8;
+}
+
+.athenian-triptych-scrim.light .athenian-meter-fill {
+  background-color: #1B7F91;
+}
+
+.athenian-triptych-scrim.light .athenian-meter-vram {
+  background-color: #9A7432;
+}
+
+.athenian-triptych-scrim.light .athenian-meter-ram {
+  background-color: #2D8653;
+}
