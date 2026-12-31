@@ -52,6 +52,18 @@ if [[ -d "${REPO_DIR}/icons/Athenian-Silicon" ]]; then
     echo "  [icons] Installed Athenian-Silicon -> ${HOME}/.local/share/icons/Athenian-Silicon"
 fi
 
+# Install GNOME Shell extensions into ~/.local/share/gnome-shell/extensions/
+if [[ -d "${REPO_DIR}/gnome-extensions" ]]; then
+    mkdir -p "${HOME}/.local/share/gnome-shell/extensions"
+    for ext_dir in "${REPO_DIR}/gnome-extensions"/*; do
+        [[ -d "${ext_dir}" ]] || continue
+        ename="$(basename "${ext_dir}")"
+        rm -rf "${HOME}/.local/share/gnome-shell/extensions/${ename}"
+        cp -a "${ext_dir}" "${HOME}/.local/share/gnome-shell/extensions/${ename}"
+        echo "  [ext] Installed ${ename} -> ${HOME}/.local/share/gnome-shell/extensions/${ename}"
+    done
+fi
+
 # Ensure scripts are executable
 chmod +x "${CONFIG_DST}/hypr/scripts/"*.sh 2>/dev/null || true
 chmod +x "${CONFIG_DST}/athenian/install_sddm_theme.sh" 2>/dev/null || true
@@ -104,5 +116,5 @@ echo "     Open chrome://extensions -> Developer mode -> Load unpacked -> ~/.con
 echo "  5. (Optional) Load the Athenian Web Overrides Chrome extension (YouTube, Salesforce, Docs, Sheets, Gmail, Facebook):"
 echo "     Open chrome://extensions -> Developer mode -> Load unpacked -> ~/.config/athenian/athenian-silicon-web"
 echo "  6. (Optional) GNOME Shell & GTK3/4 themes installed in ~/.themes/ (Athenian-Silicon-Dark & Athenian-Silicon-Light)."
-echo "     Enable the User Themes extension and run ~/.config/hypr/scripts/toggle_theme.sh dark|light to sync."
+echo "     Enable User Themes + athenian-workspaces@SeckRates.local ([ 01 : DEV ]..[ 06 : FFA ]) and run ~/.config/hypr/scripts/toggle_theme.sh dark|light to sync."
 echo "  7. Adjust monitor names/resolutions in ~/.config/hypr/hyprland.lua if your displays differ from DP-1 / HDMI-A-1."
