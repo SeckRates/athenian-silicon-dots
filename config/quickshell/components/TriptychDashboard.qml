@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import ".."
 
@@ -30,9 +31,71 @@ PanelWindow {
 
     property string appFilter: ""
     property int selectedAppIndex: 0
+    property string rightTab: "system"
+    readonly property string audioBtScript: Quickshell.env("HOME") + "/.config/scripts/telemetry/audio_bt_control.sh"
+    property int sinkVol: 100
+    property bool sinkMute: false
+    property var audioSinks: []
+    property int sourceVol: 100
+    property bool sourceMute: false
+    property var audioSources: []
+    property bool btPowered: false
+    property bool btDiscovering: false
+    property var btDevices: []
+    property string btBusyMac: ""
     property string dayNum: Qt.formatDateTime(new Date(), "dd")
     property string monthName: Qt.formatDateTime(new Date(), "MMMM").toUpperCase()
     property string dayLine: Qt.formatDateTime(new Date(), "dddd • HH:mm")
+
+    function refreshAudioBt() {
+        if (!audioBtProc.running) {
+            audioBtProc.running = true
+        }
+    }
+
+    function runAudioBt(args, delayMs) {
+        const cmd = [dash.audioBtScript].concat(args)
+        Quickshell.execDetached(cmd)
+        delayedAudioRefresh.interval = delayMs || 260
+        delayedAudioRefresh.restart()
+    }
+
+    Process {
+        id: audioBtProc
+        command: [dash.audioBtScript, "status"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const d = JSON.parse(this.text.trim())
+                    if (!sinkSliderMa.pressed) dash.sinkVol = d.sink_vol ?? 0
+                    dash.sinkMute = Boolean(d.sink_mute)
+                    dash.audioSinks = d.sinks || []
+                    if (!sourceSliderMa.pressed) dash.sourceVol = d.source_vol ?? 0
+                    dash.sourceMute = Boolean(d.source_mute)
+                    dash.audioSources = d.sources || []
+                    dash.btPowered = Boolean(d.bt_powered)
+                    dash.btDiscovering = Boolean(d.bt_discovering)
+                    dash.btDevices = d.bt_devices || []
+                    dash.btBusyMac = ""
+                } catch (e) {}
+            }
+        }
+    }
+
+    Timer {
+        id: delayedAudioRefresh
+        interval: 260
+        repeat: false
+        onTriggered: dash.refreshAudioBt()
+    }
+
+    Timer {
+        id: audioBtTimer
+        interval: 2000
+        running: dash.shown && dash.rightTab === "audio"
+        repeat: true
+        onTriggered: dash.refreshAudioBt()
+    }
 
     Timer {
         interval: 10000
@@ -81,6 +144,7 @@ PanelWindow {
             selectedAppIndex = 0
             appSearch.text = ""
             appSearch.forceActiveFocus()
+            dash.refreshAudioBt()
         }
     }
 
@@ -603,6 +667,69 @@ PanelWindow {
                         opacity: 0.6
                     }
 
+                    // Compact Right-Arch Mode Switcher: [ SYSTEM ] | [ AUDIO & BT ]
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 28
+                        spacing: 6
+
+                        Repeater {
+                            model: [
+                                { id: "system", label: "SYSTEM", icon: "󰍛" },
+                                { id: "audio",  label: "AUDIO & BT", icon: "󰕾" }
+                            ]
+                            delegate: Rectangle {
+                                required property var modelData
+                                readonly property bool active: dash.rightTab === modelData.id
+                                Layout.fillWidth: true
+                                Layout.fillHeight: true
+                                radius: 5
+                                color: active ? Theme.bgElevated : Theme.bgCanvas
+                                border.color: active ? Theme.accentCyan : (tabMa.containsMouse ? Theme.accentBrassDim : Theme.borderDim)
+                                border.width: 1
+
+                                Row {
+                                    anchors.centerIn: parent
+                                    spacing: 6
+                                    Text {
+                                        text: modelData.icon
+                                        color: active ? Theme.accentCyan : Theme.accentBrass
+                                        font.family: Theme.fontIcons
+                                        font.pixelSize: 12
+                                    }
+                                    Text {
+                                        text: modelData.label
+                                        color: active ? Theme.fgPrimary : Theme.fgMuted
+                                        font.family: Theme.fontDisplay
+                                        font.pixelSize: 10
+                                        font.bold: active
+                                        font.letterSpacing: 1.0
+                                    }
+                                }
+
+                                MouseArea {
+                                    id: tabMa
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        dash.rightTab = modelData.id
+                                        if (modelData.id === "audio") {
+                                            dash.refreshAudioBt()
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // ── TAB 1: SYSTEM (Observability + Localhost Services + Now Playing) ──
+                    ColumnLayout {
+                        visible: dash.rightTab === "system"
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        spacing: 10
+
                     // Silicon Observability Card
                     Rectangle {
                         Layout.fillWidth: true
@@ -889,6 +1016,503 @@ PanelWindow {
                             }
                         }
                     }
+                    } // end SYSTEM tab
+
+                    // ── TAB 2: AUDIO & BT (Speaker, Microphone, Bluetooth) ───
+                    ColumnLayout {
+                        visible: dash.rightTab === "audio"
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        spacing: 8
+
+                        // Card 1: SPEAKER / OUTPUT
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 152
+                            radius: 8
+                            color: Theme.bgCanvas
+                            border.color: Theme.borderDim
+                            border.width: 1
+
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 10
+                                spacing: 6
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 6
+                                    Text {
+                                        text: dash.sinkMute || dash.sinkVol === 0 ? "󰝟" : "󰕾"
+                                        color: dash.sinkMute ? Theme.statusErr : Theme.accentCyan
+                                        font.family: Theme.fontIcons
+                                        font.pixelSize: 14
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                dash.sinkMute = !dash.sinkMute
+                                                dash.runAudioBt(["toggle-sink-mute"], 220)
+                                            }
+                                        }
+                                    }
+                                    Text {
+                                        text: "SPEAKER"
+                                        color: Theme.accentBrass
+                                        font.family: Theme.fontDisplay
+                                        font.pixelSize: 10
+                                        font.letterSpacing: 1.4
+                                    }
+                                    Item { Layout.fillWidth: true }
+                                    Text {
+                                        text: dash.sinkMute ? "MUTED" : (dash.sinkVol + "%")
+                                        color: dash.sinkMute ? Theme.statusErr : Theme.accentCyan
+                                        font.family: Theme.fontMono
+                                        font.pixelSize: 10
+                                        font.bold: true
+                                    }
+                                }
+
+                                // Volume Slider (0..150%)
+                                Item {
+                                    id: sinkTrack
+                                    Layout.fillWidth: true
+                                    Layout.preferredHeight: 18
+                                    readonly property real ratio: dash.sinkMute ? 0 : Math.max(0, Math.min(1, dash.sinkVol / 150))
+
+                                    Rectangle {
+                                        anchors.left: parent.left
+                                        anchors.right: parent.right
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        height: 6
+                                        radius: 3
+                                        color: Theme.bgElevated
+                                        Rectangle {
+                                            anchors.left: parent.left
+                                            anchors.top: parent.top
+                                            anchors.bottom: parent.bottom
+                                            width: parent.width * sinkTrack.ratio
+                                            radius: 3
+                                            color: dash.sinkVol > 100 ? Theme.accentBrass : Theme.accentCyan
+                                        }
+                                    }
+                                    Rectangle {
+                                        width: 12; height: 12; radius: 6
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        x: Math.max(0, Math.min(sinkTrack.width - width, sinkTrack.width * sinkTrack.ratio - width / 2))
+                                        color: Theme.accentBrass
+                                        border.color: Theme.accentCyan
+                                        border.width: 1.5
+                                    }
+                                    MouseArea {
+                                        id: sinkSliderMa
+                                        anchors.fill: parent
+                                        cursorShape: Qt.PointingHandCursor
+                                        function setFromX(mx, applyNow) {
+                                            const r = Math.max(0, Math.min(1, mx / Math.max(1, width)))
+                                            const pct = Math.round(r * 150)
+                                            dash.sinkVol = pct
+                                            if (pct > 0) dash.sinkMute = false
+                                            if (applyNow) dash.runAudioBt(["set-sink-vol", String(pct)], 300)
+                                        }
+                                        onPressed: function(mouse) { setFromX(mouse.x, false) }
+                                        onPositionChanged: function(mouse) { if (pressed) setFromX(mouse.x, false) }
+                                        onReleased: function(mouse) { setFromX(mouse.x, true) }
+                                    }
+                                }
+
+                                // Speakers List
+                                Flickable {
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    clip: true
+                                    contentWidth: width
+                                    contentHeight: sinkListCol.implicitHeight
+                                    boundsBehavior: Flickable.StopAtBounds
+
+                                    Column {
+                                        id: sinkListCol
+                                        width: parent.width
+                                        spacing: 4
+                                        Repeater {
+                                            model: dash.audioSinks
+                                            delegate: Rectangle {
+                                                required property var modelData
+                                                width: sinkListCol.width
+                                                height: 24
+                                                radius: 4
+                                                color: modelData.active ? Qt.rgba(Theme.accentCyan.r, Theme.accentCyan.g, Theme.accentCyan.b, 0.16)
+                                                     : (sinkItemMa.containsMouse ? Theme.bgElevated : Theme.bgSurface)
+                                                border.color: modelData.active ? Theme.accentCyan : Theme.borderDim
+                                                border.width: 1
+
+                                                RowLayout {
+                                                    anchors.fill: parent
+                                                    anchors.leftMargin: 7
+                                                    anchors.rightMargin: 7
+                                                    spacing: 6
+                                                    Rectangle {
+                                                        width: 6; height: 6; radius: 3
+                                                        color: modelData.active ? Theme.accentCyan : Theme.fgMuted
+                                                    }
+                                                    Text {
+                                                        Layout.fillWidth: true
+                                                        text: modelData.label
+                                                        color: modelData.active ? Theme.accentCyan : Theme.fgPrimary
+                                                        font.family: Theme.fontMono
+                                                        font.pixelSize: 9
+                                                        elide: Text.ElideRight
+                                                    }
+                                                }
+                                                MouseArea {
+                                                    id: sinkItemMa
+                                                    anchors.fill: parent
+                                                    hoverEnabled: true
+                                                    cursorShape: Qt.PointingHandCursor
+                                                    onClicked: dash.runAudioBt(["set-sink", modelData.name], 320)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Card 2: MICROPHONE / INPUT
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 142
+                            radius: 8
+                            color: Theme.bgCanvas
+                            border.color: Theme.borderDim
+                            border.width: 1
+
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 10
+                                spacing: 6
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 6
+                                    Text {
+                                        text: dash.sourceMute || dash.sourceVol === 0 ? "󰍭" : "󰍬"
+                                        color: dash.sourceMute ? Theme.statusErr : Theme.statusOk
+                                        font.family: Theme.fontIcons
+                                        font.pixelSize: 14
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                dash.sourceMute = !dash.sourceMute
+                                                dash.runAudioBt(["toggle-source-mute"], 220)
+                                            }
+                                        }
+                                    }
+                                    Text {
+                                        text: "MICROPHONE"
+                                        color: Theme.accentBrass
+                                        font.family: Theme.fontDisplay
+                                        font.pixelSize: 10
+                                        font.letterSpacing: 1.4
+                                    }
+                                    Item { Layout.fillWidth: true }
+                                    Text {
+                                        text: dash.sourceMute ? "MUTED" : (dash.sourceVol + "%")
+                                        color: dash.sourceMute ? Theme.statusErr : Theme.statusOk
+                                        font.family: Theme.fontMono
+                                        font.pixelSize: 10
+                                        font.bold: true
+                                    }
+                                }
+
+                                // Mic Gain Slider (0..150%)
+                                Item {
+                                    id: sourceTrack
+                                    Layout.fillWidth: true
+                                    Layout.preferredHeight: 18
+                                    readonly property real ratio: dash.sourceMute ? 0 : Math.max(0, Math.min(1, dash.sourceVol / 150))
+
+                                    Rectangle {
+                                        anchors.left: parent.left
+                                        anchors.right: parent.right
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        height: 6
+                                        radius: 3
+                                        color: Theme.bgElevated
+                                        Rectangle {
+                                            anchors.left: parent.left
+                                            anchors.top: parent.top
+                                            anchors.bottom: parent.bottom
+                                            width: parent.width * sourceTrack.ratio
+                                            radius: 3
+                                            color: dash.sourceVol > 100 ? Theme.accentBrass : Theme.statusOk
+                                        }
+                                    }
+                                    Rectangle {
+                                        width: 12; height: 12; radius: 6
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        x: Math.max(0, Math.min(sourceTrack.width - width, sourceTrack.width * sourceTrack.ratio - width / 2))
+                                        color: Theme.accentBrass
+                                        border.color: Theme.statusOk
+                                        border.width: 1.5
+                                    }
+                                    MouseArea {
+                                        id: sourceSliderMa
+                                        anchors.fill: parent
+                                        cursorShape: Qt.PointingHandCursor
+                                        function setFromX(mx, applyNow) {
+                                            const r = Math.max(0, Math.min(1, mx / Math.max(1, width)))
+                                            const pct = Math.round(r * 150)
+                                            dash.sourceVol = pct
+                                            if (pct > 0) dash.sourceMute = false
+                                            if (applyNow) dash.runAudioBt(["set-source-vol", String(pct)], 300)
+                                        }
+                                        onPressed: function(mouse) { setFromX(mouse.x, false) }
+                                        onPositionChanged: function(mouse) { if (pressed) setFromX(mouse.x, false) }
+                                        onReleased: function(mouse) { setFromX(mouse.x, true) }
+                                    }
+                                }
+
+                                // Mics List
+                                Flickable {
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    clip: true
+                                    contentWidth: width
+                                    contentHeight: srcListCol.implicitHeight
+                                    boundsBehavior: Flickable.StopAtBounds
+
+                                    Column {
+                                        id: srcListCol
+                                        width: parent.width
+                                        spacing: 4
+                                        Repeater {
+                                            model: dash.audioSources
+                                            delegate: Rectangle {
+                                                required property var modelData
+                                                width: srcListCol.width
+                                                height: 24
+                                                radius: 4
+                                                color: modelData.active ? Qt.rgba(Theme.statusOk.r, Theme.statusOk.g, Theme.statusOk.b, 0.16)
+                                                     : (srcItemMa.containsMouse ? Theme.bgElevated : Theme.bgSurface)
+                                                border.color: modelData.active ? Theme.statusOk : Theme.borderDim
+                                                border.width: 1
+
+                                                RowLayout {
+                                                    anchors.fill: parent
+                                                    anchors.leftMargin: 7
+                                                    anchors.rightMargin: 7
+                                                    spacing: 6
+                                                    Rectangle {
+                                                        width: 6; height: 6; radius: 3
+                                                        color: modelData.active ? Theme.statusOk : Theme.fgMuted
+                                                    }
+                                                    Text {
+                                                        Layout.fillWidth: true
+                                                        text: modelData.label
+                                                        color: modelData.active ? Theme.statusOk : Theme.fgPrimary
+                                                        font.family: Theme.fontMono
+                                                        font.pixelSize: 9
+                                                        elide: Text.ElideRight
+                                                    }
+                                                }
+                                                MouseArea {
+                                                    id: srcItemMa
+                                                    anchors.fill: parent
+                                                    hoverEnabled: true
+                                                    cursorShape: Qt.PointingHandCursor
+                                                    onClicked: dash.runAudioBt(["set-source", modelData.name], 320)
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        // Card 3: BLUETOOTH DEVICES
+                        Rectangle {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            radius: 8
+                            color: Theme.bgCanvas
+                            border.color: Theme.borderDim
+                            border.width: 1
+
+                            ColumnLayout {
+                                anchors.fill: parent
+                                anchors.margins: 10
+                                spacing: 6
+
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: 6
+                                    Text {
+                                        text: dash.btPowered ? "󰂯" : "󰂲"
+                                        color: dash.btPowered ? Theme.accentCyan : Theme.fgMuted
+                                        font.family: Theme.fontIcons
+                                        font.pixelSize: 13
+                                    }
+                                    Text {
+                                        text: "BLUETOOTH"
+                                        color: Theme.accentBrass
+                                        font.family: Theme.fontDisplay
+                                        font.pixelSize: 10
+                                        font.letterSpacing: 1.2
+                                    }
+                                    Item { Layout.fillWidth: true }
+
+                                    // Scan button
+                                    Rectangle {
+                                        width: 22; height: 20; radius: 4
+                                        color: scanMa.containsMouse ? Theme.bgElevated : Theme.bgSurface
+                                        border.color: dash.btDiscovering ? Theme.accentCyan : Theme.borderDim
+                                        border.width: 1
+                                        Text {
+                                            anchors.centerIn: parent
+                                            text: "󰑐"
+                                            color: dash.btDiscovering ? Theme.accentCyan : Theme.accentBrass
+                                            font.family: Theme.fontIcons
+                                            font.pixelSize: 11
+                                        }
+                                        MouseArea {
+                                            id: scanMa
+                                            anchors.fill: parent
+                                            hoverEnabled: true
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: dash.runAudioBt(["bt-scan"], 1000)
+                                        }
+                                    }
+
+                                    // Blueman manager button
+                                    Rectangle {
+                                        width: 22; height: 20; radius: 4
+                                        color: bmMa.containsMouse ? Theme.bgElevated : Theme.bgSurface
+                                        border.color: Theme.borderDim
+                                        border.width: 1
+                                        Text {
+                                            anchors.centerIn: parent
+                                            text: "󰒓"
+                                            color: Theme.fgMuted
+                                            font.family: Theme.fontIcons
+                                            font.pixelSize: 11
+                                        }
+                                        MouseArea {
+                                            id: bmMa
+                                            anchors.fill: parent
+                                            hoverEnabled: true
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                Quickshell.execDetached(["blueman-manager"])
+                                                dash.shown = false
+                                            }
+                                        }
+                                    }
+
+                                    // Power toggle pill
+                                    Rectangle {
+                                        width: 34; height: 20; radius: 4
+                                        color: dash.btPowered ? Qt.rgba(Theme.accentCyan.r, Theme.accentCyan.g, Theme.accentCyan.b, 0.18) : Theme.bgSurface
+                                        border.color: dash.btPowered ? Theme.accentCyan : Theme.borderDim
+                                        border.width: 1
+                                        Text {
+                                            anchors.centerIn: parent
+                                            text: dash.btPowered ? "ON" : "OFF"
+                                            color: dash.btPowered ? Theme.accentCyan : Theme.fgMuted
+                                            font.family: Theme.fontMono
+                                            font.pixelSize: 9
+                                            font.bold: true
+                                        }
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                const next = dash.btPowered ? "off" : "on"
+                                                dash.btPowered = !dash.btPowered
+                                                dash.runAudioBt(["bt-power", next], 700)
+                                            }
+                                        }
+                                    }
+                                }
+
+                                Flickable {
+                                    Layout.fillWidth: true
+                                    Layout.fillHeight: true
+                                    clip: true
+                                    contentWidth: width
+                                    contentHeight: btListCol.implicitHeight
+                                    boundsBehavior: Flickable.StopAtBounds
+
+                                    Column {
+                                        id: btListCol
+                                        width: parent.width
+                                        spacing: 4
+
+                                        Repeater {
+                                            model: dash.btDevices
+                                            delegate: Rectangle {
+                                                required property var modelData
+                                                width: btListCol.width
+                                                height: 28
+                                                radius: 4
+                                                color: modelData.connected ? Qt.rgba(Theme.statusOk.r, Theme.statusOk.g, Theme.statusOk.b, 0.14)
+                                                     : (btItemMa.containsMouse ? Theme.bgElevated : Theme.bgSurface)
+                                                border.color: modelData.connected ? Theme.statusOk : Theme.borderDim
+                                                border.width: 1
+
+                                                RowLayout {
+                                                    anchors.fill: parent
+                                                    anchors.leftMargin: 8
+                                                    anchors.rightMargin: 8
+                                                    spacing: 6
+                                                    Rectangle {
+                                                        width: 6; height: 6; radius: 3
+                                                        color: modelData.connected ? Theme.statusOk : (modelData.paired ? Theme.accentBrass : Theme.fgMuted)
+                                                    }
+                                                    Text {
+                                                        Layout.fillWidth: true
+                                                        text: modelData.name
+                                                        color: modelData.connected ? Theme.fgPrimary : Theme.fgMuted
+                                                        font.family: Theme.fontMono
+                                                        font.pixelSize: 9
+                                                        elide: Text.ElideRight
+                                                    }
+                                                    Text {
+                                                        text: dash.btBusyMac === modelData.mac ? "…"
+                                                            : (modelData.connected ? "DISC" : "CONN")
+                                                        color: modelData.connected ? Theme.statusOk : Theme.accentCyan
+                                                        font.family: Theme.fontMono
+                                                        font.pixelSize: 8
+                                                        font.bold: true
+                                                    }
+                                                }
+                                                MouseArea {
+                                                    id: btItemMa
+                                                    anchors.fill: parent
+                                                    hoverEnabled: true
+                                                    cursorShape: Qt.PointingHandCursor
+                                                    onClicked: {
+                                                        dash.btBusyMac = modelData.mac
+                                                        dash.runAudioBt(["bt-toggle", modelData.mac], 1800)
+                                                    }
+                                                }
+                                            }
+                                        }
+
+                                        Text {
+                                            visible: !dash.btPowered || !dash.btDevices || dash.btDevices.length === 0
+                                            width: btListCol.width
+                                            text: !dash.btPowered ? "Bluetooth is off" : "No devices found — tap 󰑐 to scan"
+                                            color: Theme.fgMuted
+                                            font.family: Theme.fontMono
+                                            font.pixelSize: 9
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    } // end AUDIO & BT tab
                 }
 
                 // Engraved CORE SYSTEM label inside marble pedestal plaque
