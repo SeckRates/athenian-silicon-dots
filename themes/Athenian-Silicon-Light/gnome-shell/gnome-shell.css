@@ -9,23 +9,28 @@
 
 stage {
   color: #1B222C;
-  font-family: "EB Garamond", "Adwaita Sans", Georgia, serif;
+  font-family: serif;
 }
 
-/* ── Top Panel ──────────────────────────────────────────────────────────── */
+/* ── Top / Bottom Panel ─────────────────────────────────────────────────── */
 #panel {
-  background-color: rgba(231, 224, 210, 0.95);
-  border-bottom: 1px solid rgba(154, 116, 50, 0.50);
+  background-color: rgba(231, 224, 210, 0.96);
+  background-image: url("assets/panel_meander_light.svg");
+  background-repeat: repeat-x;
+  background-position: top left;
+  border-top: 2px solid #9A7432;
+  border-bottom: 1px solid rgba(154, 116, 50, 0.48);
   color: #1B222C;
   font-weight: 500;
   height: 2.35em;
-  box-shadow: 0 2px 10px rgba(27, 34, 44, 0.14);
+  box-shadow: 0 -3px 14px rgba(154, 116, 50, 0.18), 0 2px 10px rgba(27, 34, 44, 0.14);
 }
 
 #panel:overview,
 #panel.unlock-screen,
 #panel.login-screen {
-  background-color: rgba(243, 239, 230, 0.80);
+  background-color: rgba(243, 239, 230, 0.85);
+  border-top: 1px solid rgba(154, 116, 50, 0.48);
   border-bottom: 1px solid rgba(154, 116, 50, 0.40);
 }
 
@@ -35,7 +40,7 @@ stage {
   border: 1px solid transparent;
   margin: 2px 2px;
   padding: 0 8px;
-  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+  font-family: monospace;
   font-size: 0.92em;
   transition-duration: 150ms;
 }
@@ -57,7 +62,7 @@ stage {
 }
 
 #panel .panel-button.clock-display {
-  font-family: "Cinzel", "EB Garamond", Georgia, serif;
+  font-family: Cinzel, serif;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: #1B222C;
@@ -91,6 +96,56 @@ stage {
   color: #9A7432;
 }
 
+/* ── Dash in Panel (dash-in-panel@fthx) ─────────────────────────────────── */
+.dash-in-panel-show-apps-button {
+  background-color: #DCD3C1;
+  border: 1px solid rgba(154, 116, 50, 0.55);
+  border-radius: 8px;
+  color: #1B222C;
+  padding: 0 6px;
+  margin-right: 12px;
+  margin-left: 4px;
+  transition-duration: 150ms;
+}
+
+.dash-in-panel-show-apps-button:hover {
+  background-color: rgba(27, 127, 145, 0.16);
+  border-color: #1B7F91;
+  color: #1B7F91;
+  box-shadow: 0 0 8px rgba(27, 127, 145, 0.22);
+}
+
+.dash-in-panel-icon {
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  transition-duration: 150ms;
+}
+
+.dash-in-panel-icon:hover {
+  background-color: rgba(27, 127, 145, 0.14);
+  border-color: rgba(154, 116, 50, 0.55);
+  box-shadow: inset 0 -2px 0 rgba(154, 116, 50, 0.65);
+}
+
+.dash-in-panel-focused-app,
+.dash-in-panel-colored-focused-app {
+  background-color: rgba(27, 127, 145, 0.18);
+  border: 1px solid #1B7F91;
+  box-shadow: inset 0 -2px 0 #9A7432;
+}
+
+.dash-in-panel-icon-colored-dot {
+  background-color: #1B7F91;
+}
+
+.dash-in-panel-separator {
+  margin-right: 8px;
+  margin-left: 8px;
+  width: 1px;
+  background-color: rgba(154, 116, 50, 0.55);
+}
+
 /* ── Overview & Search ──────────────────────────────────────────────────── */
 #overviewGroup {
   background-color: rgba(243, 239, 230, 0.90);
@@ -109,7 +164,7 @@ stage {
   selected-color: #F3EFE6;
   selection-background-color: #1B7F91;
   padding: 6px 14px;
-  font-family: "EB Garamond", Georgia, serif;
+  font-family: serif;
   font-size: 1.08em;
   box-shadow: 0 4px 16px rgba(27, 34, 44, 0.12);
 }
@@ -182,7 +237,7 @@ stage {
   border: 1px solid #9A7432;
   border-radius: 5px;
   padding: 4px 10px;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: Cinzel, serif;
   font-size: 0.9em;
 }
 
@@ -327,7 +382,7 @@ stage {
 }
 
 .quick-toggle-menu .header .title {
-  font-family: "Cinzel", Georgia, serif;
+  font-family: Cinzel, serif;
   color: #1B222C;
 }
 
@@ -384,13 +439,13 @@ stage {
 
 .datemenu-today-button .day-label {
   color: #9A7432;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: Cinzel, serif;
   font-weight: 600;
 }
 
 .datemenu-today-button .date-label {
   color: #1B222C;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: Cinzel, serif;
 }
 
 .calendar {
@@ -402,7 +457,7 @@ stage {
 
 .calendar .calendar-month-header .calendar-month-label {
   color: #9A7432;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: Cinzel, serif;
   font-weight: 700;
 }
 
@@ -418,12 +473,12 @@ stage {
 
 .calendar .calendar-day-heading {
   color: #9A7432;
-  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+  font-family: monospace;
 }
 
 .calendar .calendar-day {
   color: #1B222C;
-  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+  font-family: monospace;
   border-radius: 6px;
 }
 
@@ -468,7 +523,7 @@ stage {
 .world-clocks-button .world-clocks-header,
 .weather-button .weather-box .weather-header-box .weather-header {
   color: #9A7432;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: Cinzel, serif;
 }
 
 /* ── Notifications & Messages ───────────────────────────────────────────── */
@@ -494,7 +549,7 @@ stage {
 .message .message-header .message-source-title,
 .notification-banner .message-title {
   color: #9A7432;
-  font-family: "Cinzel", Georgia, serif;
+  font-family: Cinzel, serif;
   font-weight: 700;
 }
 
@@ -505,7 +560,7 @@ stage {
 
 .message .message-header .message-header-content .event-time {
   color: #5A6472;
-  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+  font-family: monospace;
 }
 
 .message .message-header .message-close-button,
@@ -610,7 +665,7 @@ stage {
   color: #1B7F91;
   border: 1px solid #9A7432;
   border-radius: 5px;
-  font-family: "JetBrainsMono Nerd Font", "JetBrainsMono", monospace;
+  font-family: monospace;
 }
 
 /* ── Scrollbars ─────────────────────────────────────────────────────────── */

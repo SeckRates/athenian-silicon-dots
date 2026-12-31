@@ -97,6 +97,7 @@ if command -v gsettings >/dev/null 2>&1; then
         gsettings set org.gnome.desktop.interface gtk-theme 'Athenian-Silicon-Dark' 2>/dev/null || true
         gsettings set org.gnome.shell.extensions.user-theme name 'Athenian-Silicon-Dark' 2>/dev/null || true
     fi
+    gsettings set org.gnome.desktop.interface icon-theme 'Athenian-Silicon' 2>/dev/null || true
     gsettings set org.gnome.desktop.interface accent-color 'teal' 2>/dev/null || true
     gsettings set org.gnome.desktop.interface document-font-name 'EB Garamond 12' 2>/dev/null || true
     gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font 10' 2>/dev/null || true

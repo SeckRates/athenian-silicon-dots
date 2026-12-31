@@ -1,0 +1,14 @@
+[Icon Theme]
+Name=Athenian-Silicon
+Comment=Athenian Silicon Greco-Silicon medallion app icons
+Inherits=Adwaita
+Example=google-chrome
+
+Directories=256x256/apps
+
+[256x256/apps]
+Size=256
+Context=Applications
+Type=Scalable
+MinSize=16
+MaxSize=512

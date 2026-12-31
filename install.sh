@@ -41,6 +41,17 @@ if [[ -d "${REPO_DIR}/themes" ]]; then
     done
 fi
 
+# Install Athenian-Silicon custom icon theme into ~/.local/share/icons/
+if [[ -d "${REPO_DIR}/icons/Athenian-Silicon" ]]; then
+    mkdir -p "${HOME}/.local/share/icons"
+    rm -rf "${HOME}/.local/share/icons/Athenian-Silicon"
+    cp -a "${REPO_DIR}/icons/Athenian-Silicon" "${HOME}/.local/share/icons/Athenian-Silicon"
+    if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+        gtk-update-icon-cache -f -t "${HOME}/.local/share/icons/Athenian-Silicon" 2>/dev/null || true
+    fi
+    echo "  [icons] Installed Athenian-Silicon -> ${HOME}/.local/share/icons/Athenian-Silicon"
+fi
+
 # Ensure scripts are executable
 chmod +x "${CONFIG_DST}/hypr/scripts/"*.sh 2>/dev/null || true
 chmod +x "${CONFIG_DST}/athenian/install_sddm_theme.sh" 2>/dev/null || true
