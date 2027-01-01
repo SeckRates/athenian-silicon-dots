@@ -28,6 +28,7 @@ PanelWindow {
 
     readonly property var catalog: [
         { name: "Chrome", sub: "WEB BROWSER", exec: "google-chrome-stable", ws: "02: SEO", gpu: "VA-API Ready", icon: "󰖟", iconFile: "chrome.png" },
+        { name: "LibreWolf", sub: "PRIVACY WEB BROWSER", exec: "librewolf", ws: "02: SEO", gpu: "VA-API / Wayland", icon: "󰈹", iconFile: "" },
         { name: "Kitty", sub: "TERMINAL EMULATOR", exec: "kitty", ws: "Active", gpu: "OpenGL / Wayland", icon: "", iconFile: "kitty.png" },
         { name: "OBS Studio", sub: "STREAMING", exec: "obs", ws: "04: GFX", gpu: "NVENC Ready", icon: "󰕧", iconFile: "obs.png" },
         { name: "VS Code", sub: "CODE EDITOR", exec: "code", ws: "01: DEV (240Hz)", gpu: "Wayland Ready", icon: "󰨞", iconFile: "vscode.png" },
@@ -42,6 +43,7 @@ PanelWindow {
         { name: "Aseprite", sub: "PIXEL ART • PIN 04:GFX", exec: "aseprite", ws: "04: GFX", gpu: "RTX 3070 Ready", icon: "󰏘", iconFile: "" },
         { name: "Blender", sub: "3D MODELING • PIN 04:GFX", exec: "blender", ws: "04: GFX", gpu: "CUDA / OptiX", icon: "󰂫", iconFile: "" },
         { name: "btop++", sub: "SYSTEM MONITOR", exec: "kitty btop", ws: "03: LAB", gpu: "CUDA Probe", icon: "󰍛", iconFile: "" },
+        { name: "Steam", sub: "GAMING • DIRECT SCANOUT", exec: "steam", ws: "05: PLAY (Tearing)", gpu: "RTX 3070 240Hz", icon: "", iconFile: "" },
         { name: "Albion Online", sub: "GAMING • DIRECT SCANOUT", exec: "albion-online", ws: "05: PLAY (Tearing)", gpu: "RTX 3070 240Hz", icon: "󰊗", iconFile: "" }
     ]
 

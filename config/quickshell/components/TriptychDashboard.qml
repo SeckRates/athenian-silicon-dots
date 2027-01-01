@@ -111,6 +111,7 @@ PanelWindow {
 
     readonly property var pinnedApps: [
         { name: "Chrome", sub: "WEB BROWSER", cmd: ["google-chrome-stable"], iconFile: "chrome.png" },
+        { name: "LibreWolf", sub: "PRIVACY WEB BROWSER", cmd: ["librewolf"], icon: "󰈹", iconFile: "" },
         { name: "Kitty", sub: "TERMINAL EMULATOR", cmd: ["kitty"], iconFile: "kitty.png" },
         { name: "OBS Studio", sub: "STREAMING", cmd: ["obs"], iconFile: "obs.png" },
         { name: "VS Code", sub: "CODE EDITOR", cmd: ["code"], iconFile: "vscode.png" },
@@ -120,7 +121,8 @@ PanelWindow {
         { name: "Hubstaff", sub: "TIME TRACKER", cmd: ["sh", "-c", "cd \"$HOME/.local/bin/hubstaff\" && ./HubstaffClient.bin.x86_64"], iconFile: "hubstaff.png" },
         { name: "Slack", sub: "TEAM COMMUNICATION", cmd: ["flatpak", "run", "com.slack.Slack"], iconFile: "slack.png" },
         { name: "Spotify", sub: "MUSIC STREAMING", cmd: ["flatpak", "run", "com.spotify.Client"], icon: "", iconFile: "spotify.png" },
-        { name: "YouTube Music", sub: "ATHENIAN MPV PLAYER", cmd: [Quickshell.env("HOME") + "/.local/bin/athenian-music"], icon: "󰝚", iconFile: "ytmusic.png" }
+        { name: "YouTube Music", sub: "ATHENIAN MPV PLAYER", cmd: [Quickshell.env("HOME") + "/.local/bin/athenian-music"], icon: "󰝚", iconFile: "ytmusic.png" },
+        { name: "Steam", sub: "GAMING • DIRECT SCANOUT", cmd: ["steam"], icon: "", iconFile: "" }
     ]
 
     function filteredApps() {
